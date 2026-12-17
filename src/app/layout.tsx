@@ -31,9 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${instrumentSans.variable} ${openSans.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col overflow-x-clip">
-        {children}
-      </body>
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }
