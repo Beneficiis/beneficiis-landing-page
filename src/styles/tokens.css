@@ -17,9 +17,13 @@
   --amarelo-950: #201e02;
   --preto: #000000;
   --grafite-950: #141414;
+  --grafite-925: #181818;
   --grafite-900: #1f1f1f;
+  --grafite-875: #242424;
   --grafite-850: #262626;
+  --grafite-825: #2c2c2c;
   --grafite-800: #323232;
+  --grafite-775: #363636;
   --grafite-700: #434343;
   --grafite-600: #575757;
   --grafite-500: #6f6f6f;
@@ -30,12 +34,14 @@
   --grafite-50: #f7f7f5;
   --branco: #ffffff;
 
-  --fundo: var(--grafite-900);
+  --fundo: var(--grafite-925);
   --fundo-profundo: var(--grafite-950);
-  --superficie: var(--grafite-850);
+  --superficie: var(--grafite-875);
+  --superficie-sutil: var(--grafite-900);
+  --superficie-hover: var(--grafite-825);
   --superficie-2: var(--grafite-800);
   --superficie-3: var(--grafite-700);
-  --borda: var(--grafite-600);
+  --borda: var(--grafite-775);
   --borda-controle: var(--grafite-500);
   --texto: var(--branco);
   --texto-suave: var(--grafite-300);
@@ -54,4 +60,18 @@
   --erro: #f07167;
   --erro-fundo: #3b2220;
   --sombra-flutuante: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Espaçamento (base de 4px). */
+:root {
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+  --espaco-24: 96px;
+  --espaco-32: 128px;
 }

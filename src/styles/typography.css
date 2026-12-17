@@ -6,12 +6,12 @@
   font-weight: 500;
   letter-spacing: -0.015em;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 40px;
     line-height: 44px;
   }
 
-  @media (width >= 861px) {
+  @media (width >= theme(--breakpoint-md)) {
     font-size: 56px;
     line-height: 60px;
     letter-spacing: -0.02em;
@@ -25,12 +25,17 @@
   font-weight: 500;
   letter-spacing: -0.015em;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 32px;
     line-height: 38px;
   }
 
-  @media (width >= 861px) {
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  @media (width >= theme(--breakpoint-xl)) {
     font-size: 40px;
     line-height: 44px;
   }
@@ -43,7 +48,7 @@
   font-weight: 500;
   letter-spacing: -0.01em;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 32px;
     line-height: 38px;
   }
@@ -55,7 +60,7 @@
   line-height: 24px;
   font-weight: 500;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 24px;
     line-height: 30px;
   }
@@ -75,7 +80,7 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 28px;
     line-height: 32px;
   }
@@ -87,7 +92,7 @@
   line-height: 26px;
   font-weight: 400;
 
-  @media (width >= 641px) {
+  @media (width >= theme(--breakpoint-sm)) {
     font-size: 18px;
     line-height: 28px;
   }

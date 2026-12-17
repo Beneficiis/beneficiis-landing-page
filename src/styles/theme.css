@@ -13,6 +13,8 @@
   --color-fundo: var(--fundo);
   --color-fundo-profundo: var(--fundo-profundo);
   --color-superficie: var(--superficie);
+  --color-superficie-sutil: var(--superficie-sutil);
+  --color-superficie-hover: var(--superficie-hover);
   --color-superficie-2: var(--superficie-2);
   --color-superficie-3: var(--superficie-3);
   --color-borda: var(--borda);
@@ -44,4 +46,40 @@
   --radius-xl: 12px;
 
   --shadow-flutuante: var(--sombra-flutuante);
+}
+
+/*
+ * Breakpoints do protótipo. Cada nome vale "a partir de" (min-width) e é 1px
+ * acima do max-width usado no protótipo: xs 521 (520), sm 641 (640),
+ * md 861 (860), lg 1061 (1060). Substituem os do Tailwind (640/768/1024).
+ * wrap-md e wrap-lg são os bp-md e bp-lg do design system (768 e 1024),
+ * usados só nas margens laterais do utilitário wrap.
+ */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 521px;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 861px;
+  --breakpoint-lg: 1061px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-wrap-md: 768px;
+  --breakpoint-wrap-lg: 1024px;
+}
+
+/*
+ * Espaçamento: a escala padrão do Tailwind (múltiplos de 4px) já coincide com
+ * o design system (p-6 = 24px = espaco-6). Os nomes do design system também
+ * ficam disponíveis, ex.: p-espaco-6.
+ */
+@theme inline {
+  --spacing-espaco-1: var(--espaco-1);
+  --spacing-espaco-2: var(--espaco-2);
+  --spacing-espaco-3: var(--espaco-3);
+  --spacing-espaco-4: var(--espaco-4);
+  --spacing-espaco-6: var(--espaco-6);
+  --spacing-espaco-8: var(--espaco-8);
+  --spacing-espaco-12: var(--espaco-12);
+  --spacing-espaco-16: var(--espaco-16);
+  --spacing-espaco-24: var(--espaco-24);
+  --spacing-espaco-32: var(--espaco-32);
 }
