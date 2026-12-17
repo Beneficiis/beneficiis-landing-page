@@ -98,10 +98,10 @@
     var(--font-instrument-sans), "Open Sans", system-ui, sans-serif;
   --font-sans: var(--font-open-sans), system-ui, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 12px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
 
   --shadow-flutuante: var(--sombra-flutuante);
 }
