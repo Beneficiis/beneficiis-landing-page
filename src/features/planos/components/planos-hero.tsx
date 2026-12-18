@@ -61,7 +61,7 @@ export function PlanosHero() {
           <ButtonLink
             href={preCadastro.href}
             size="lg"
-            className="group max-md:w-full"
+            className="group max-sm:w-full"
           >
             {preCadastro.label}
             <ArrowIcon />
