@@ -1,0 +1,85 @@
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-preto: var(--preto);
+  --color-branco: var(--branco);
+  --color-amarelo-100: var(--amarelo-100);
+  --color-amarelo-300: var(--amarelo-300);
+  --color-amarelo-700: var(--amarelo-700);
+  --color-grafite-950: var(--grafite-950);
+  --color-grafite-900: var(--grafite-900);
+  --color-grafite-50: var(--grafite-50);
+
+  --color-fundo: var(--fundo);
+  --color-fundo-profundo: var(--fundo-profundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-sutil: var(--superficie-sutil);
+  --color-superficie-hover: var(--superficie-hover);
+  --color-superficie-2: var(--superficie-2);
+  --color-superficie-3: var(--superficie-3);
+  --color-borda: var(--borda);
+  --color-borda-controle: var(--borda-controle);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-texto-sutil: var(--texto-sutil);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --color-destaque-texto: var(--destaque-texto);
+  --color-titulo-destaque: var(--titulo-destaque);
+  --color-campo-fundo: var(--campo-fundo);
+  --color-primaria: var(--primaria);
+  --color-primaria-hover: var(--primaria-hover);
+  --color-sobre-primaria: var(--sobre-primaria);
+  --color-foco: var(--foco);
+  --color-sucesso: var(--sucesso);
+  --color-alerta: var(--alerta);
+  --color-erro: var(--erro);
+  --color-erro-fundo: var(--erro-fundo);
+
+  --font-display:
+    var(--font-instrument-sans), "Open Sans", system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), system-ui, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+
+  --shadow-flutuante: var(--sombra-flutuante);
+}
+
+/*
+ * Breakpoints do protótipo. Cada nome vale "a partir de" (min-width) e é 1px
+ * acima do max-width usado no protótipo: xs 521 (520), sm 641 (640),
+ * md 861 (860), lg 1061 (1060). Substituem os do Tailwind (640/768/1024).
+ * wrap-md e wrap-lg são os bp-md e bp-lg do design system (768 e 1024),
+ * usados só nas margens laterais do utilitário wrap.
+ */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 521px;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 861px;
+  --breakpoint-lg: 1061px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-wrap-md: 768px;
+  --breakpoint-wrap-lg: 1024px;
+}
+
+/*
+ * Espaçamento: a escala padrão do Tailwind (múltiplos de 4px) já coincide com
+ * o design system (p-6 = 24px = espaco-6). Os nomes do design system também
+ * ficam disponíveis, ex.: p-espaco-6.
+ */
+@theme inline {
+  --spacing-espaco-1: var(--espaco-1);
+  --spacing-espaco-2: var(--espaco-2);
+  --spacing-espaco-3: var(--espaco-3);
+  --spacing-espaco-4: var(--espaco-4);
+  --spacing-espaco-6: var(--espaco-6);
+  --spacing-espaco-8: var(--espaco-8);
+  --spacing-espaco-12: var(--espaco-12);
+  --spacing-espaco-16: var(--espaco-16);
+  --spacing-espaco-24: var(--espaco-24);
+  --spacing-espaco-32: var(--espaco-32);
+}

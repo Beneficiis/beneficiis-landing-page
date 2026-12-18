@@ -1,0 +1,77 @@
+/*
+ * BENEFICIIS - Design System v1
+ * Tokens copiados do protótipo (ds/beneficiis/tokens.css). Por enquanto só o
+ * tema escuro, que é o usado em todas as telas.
+ */
+:root {
+  --amarelo-50: #fdfce2;
+  --amarelo-100: #fbf8c6;
+  --amarelo-200: #f8f39d;
+  --amarelo-300: #f5ec66;
+  --amarelo-400: #e3da52;
+  --amarelo-500: #c8bf3e;
+  --amarelo-600: #9d9628;
+  --amarelo-700: #6b6608;
+  --amarelo-800: #514d00;
+  --amarelo-900: #383400;
+  --amarelo-950: #201e02;
+  --preto: #000000;
+  --grafite-950: #141414;
+  --grafite-925: #181818;
+  --grafite-900: #1f1f1f;
+  --grafite-875: #242424;
+  --grafite-850: #262626;
+  --grafite-825: #2c2c2c;
+  --grafite-800: #323232;
+  --grafite-775: #363636;
+  --grafite-700: #434343;
+  --grafite-600: #575757;
+  --grafite-500: #6f6f6f;
+  --grafite-400: #a6a6a6;
+  --grafite-300: #bfbfbf;
+  --grafite-200: #dbdbdb;
+  --grafite-100: #ededeb;
+  --grafite-50: #f7f7f5;
+  --branco: #ffffff;
+
+  --fundo: var(--grafite-925);
+  --fundo-profundo: var(--grafite-950);
+  --superficie: var(--grafite-875);
+  --superficie-sutil: var(--grafite-900);
+  --superficie-hover: var(--grafite-825);
+  --superficie-2: var(--grafite-800);
+  --superficie-3: var(--grafite-700);
+  --borda: var(--grafite-775);
+  --borda-controle: var(--grafite-500);
+  --texto: var(--branco);
+  --texto-suave: var(--grafite-300);
+  --texto-sutil: var(--grafite-400);
+  --destaque: var(--amarelo-300);
+  --sobre-destaque: var(--grafite-900);
+  --destaque-texto: var(--amarelo-300);
+  --titulo-destaque: var(--amarelo-300);
+  --campo-fundo: var(--grafite-800);
+  --primaria: var(--amarelo-300);
+  --primaria-hover: #f6ee74;
+  --sobre-primaria: var(--grafite-900);
+  --foco: var(--amarelo-300);
+  --sucesso: #6cc287;
+  --alerta: #f2a541;
+  --erro: #f07167;
+  --erro-fundo: #3b2220;
+  --sombra-flutuante: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Espaçamento (base de 4px). */
+:root {
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+  --espaco-24: 96px;
+  --espaco-32: 128px;
+}
