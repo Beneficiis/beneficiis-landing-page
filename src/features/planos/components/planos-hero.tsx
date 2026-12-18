@@ -13,6 +13,7 @@ export function PlanosHero() {
       image="/images/planos-hero.jpg"
       imagePosition="75% 50%"
       bottomVeil
+      unoptimized
     >
       <div className="flex flex-col gap-espaco-3">
         <h1 id="h-hero" className="m-0 display text-texto">
