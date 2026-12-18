@@ -1,11 +1,10 @@
 import { PlansTable } from "@/components/plans";
 import { Section } from "@/components/section";
 import { compareRows, plans } from "../api/planos-data";
-import { secao } from "./planos-styles";
 
 export function PlanosComparacaoSection() {
   return (
-    <Section aria-labelledby="h-compare" className={secao}>
+    <Section aria-labelledby="h-compare" spacing="compacto">
       <h2
         data-reveal
         id="h-compare"

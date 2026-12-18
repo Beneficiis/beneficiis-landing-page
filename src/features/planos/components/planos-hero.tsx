@@ -1,8 +1,8 @@
+import { ArrowIcon } from "@/components/arrow-icon";
 import { ButtonLink } from "@/components/button";
 import { Realce } from "@/components/frase-realce";
 import { HeroFoto } from "@/components/hero-foto";
 import { preCadastro } from "@/components/site-navigation";
-import { ArrowIcon } from "./arrow-icon";
 import { subtitulo } from "./planos-styles";
 
 export function PlanosHero() {
@@ -26,7 +26,7 @@ export function PlanosHero() {
       </div>
       <div
         data-reveal
-        className="flex max-w-[62ch] flex-col gap-espaco-3 text-[color:var(--grafite-200)]"
+        className="flex max-w-[62ch] flex-col gap-espaco-3 text-grafite-200"
       >
         <p className="m-0 corpo-lg">
           Cada empresa possui desafios, prioridades e necessidades diferentes na
