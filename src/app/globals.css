@@ -217,3 +217,29 @@
     transform: translateY(12px);
   }
 }
+
+/* Barra de rolagem horizontal fina e amarela (tabela de planos). */
+.rolagem-amarela {
+  padding-bottom: 10px;
+}
+
+.rolagem-amarela::-webkit-scrollbar {
+  height: 6px;
+}
+
+.rolagem-amarela::-webkit-scrollbar-track {
+  background: var(--superficie);
+  border-radius: 9999px;
+}
+
+.rolagem-amarela::-webkit-scrollbar-thumb {
+  background: var(--destaque);
+  border-radius: 9999px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .rolagem-amarela {
+    scrollbar-width: thin;
+    scrollbar-color: var(--destaque) var(--superficie);
+  }
+}

@@ -15,6 +15,7 @@ type HeroFotoProps = {
   imagePosition?: string;
   /** Véu escuro na base da foto (usado em Planos). */
   bottomVeil?: boolean;
+  unoptimized?: boolean;
   children: ReactNode;
 };
 
@@ -40,6 +41,7 @@ export function HeroFoto({
   image,
   imagePosition = "50% 45%",
   bottomVeil = false,
+  unoptimized = false,
   children,
 }: HeroFotoProps) {
   const isServico = variant === "servico";
@@ -61,6 +63,7 @@ export function HeroFoto({
             alt=""
             fill
             priority
+            unoptimized={unoptimized}
             sizes="100vw"
             className={`object-cover ${isServico ? "-scale-x-100" : ""}`}
             style={{ objectPosition: imagePosition }}

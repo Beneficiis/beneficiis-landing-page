@@ -53,3 +53,25 @@ beneficiis-landing-page/
 ```
 
 As pastas são criadas conforme a necessidade, sem manter pastas vazias.
+
+## Padrões de layout
+
+<!--provisório, passar para outro lugar depois-->
+
+### Botão principal da hero
+
+O botão de chamada da hero (ex.: "Faça seu pré-cadastro") segue esta regra em
+todas as páginas, mesmo quando o protótipo do Claude Design mostra outra
+disposição:
+
+| Tela                        | Disposição do botão                   |
+| --------------------------- | ------------------------------------- |
+| Celular (até 640px)         | Largura total                         |
+| Tablet (641px a 860px)      | Largura do texto, **centralizado**    |
+| Desktop (a partir de 861px) | Largura do texto, alinhado à esquerda |
+
+Em Tailwind: `max-sm:w-full` no botão e `max-md:text-center` no elemento que o
+envolve.
+
+Exceção: na hero de **Planos**, o botão fica alinhado à esquerda também no
+tablet (só `max-sm:w-full`, sem `max-md:text-center`).
