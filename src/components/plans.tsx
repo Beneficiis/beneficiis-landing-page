@@ -23,7 +23,7 @@ export function PlanCard({
   description,
 }: PlanCardProps) {
   return (
-    <li className="ease-abrir flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-borda-controle motion-reduce:hover:translate-y-0">
+    <li className="ease-abrir flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0">
       <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
         {name}
       </h3>
@@ -64,6 +64,8 @@ export function PlanGrid({ className = "", ...props }: ComponentProps<"ul">) {
 
 type PlansTableProps = {
   caption: string;
+  /** Fundo da seção onde a tabela está (usado na coluna fixa e na sombra de rolagem). */
+  tone?: "fundo" | "profundo";
   /** Nomes dos planos (colunas). */
   columns: string[];
   rows: {
@@ -78,50 +80,61 @@ type PlansTableProps = {
  * Tabela comparativa de planos (`.plano-tab`). Rola na horizontal em telas
  * pequenas e a primeira coluna fica fixa.
  */
-export function PlansTable({ caption, columns, rows }: PlansTableProps) {
+export function PlansTable({
+  caption,
+  tone = "profundo",
+  columns,
+  rows,
+}: PlansTableProps) {
+  const fundo = tone === "fundo" ? "var(--fundo)" : "var(--fundo-profundo)";
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-160 border-collapse max-md:min-w-160 md:min-w-190">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <td className="sticky left-0 border-b border-borda-controle bg-fundo-profundo p-espaco-4 max-md:w-30 md:w-52" />
-            {columns.map((column) => (
-              <th
-                key={column}
-                scope="col"
-                className="border-b border-borda-controle p-espaco-4 text-center font-display text-base leading-[22px] font-medium text-texto"
-              >
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label} className="[&:last-child>*]:border-b-0">
-              <th
-                scope="row"
-                className="sticky left-0 border-b border-borda bg-fundo-profundo p-espaco-4 text-left text-sm leading-5 font-normal text-texto-sutil max-md:w-30 md:w-52"
-              >
-                {row.label}
-              </th>
-              {row.values.map((value, i) => (
-                <td
-                  key={i}
-                  className={`border-b border-borda p-espaco-4 text-center ${
-                    row.highlight
-                      ? "font-display text-xl leading-[26px] font-medium text-titulo-destaque"
-                      : "text-[15px] leading-[22px] text-texto-suave"
-                  }`}
+    <div>
+      <div
+        className="rolagem-amarela w-full overflow-x-auto"
+        style={{ ["--tabela-fundo" as string]: fundo }}
+      >
+        <table className="w-full min-w-160 border-separate border-spacing-0 max-md:min-w-160 md:min-w-190">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr>
+              <td className="sticky left-0 border-b border-borda-controle bg-[var(--tabela-fundo)] p-espaco-3 max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4" />
+              {columns.map((column) => (
+                <th
+                  key={column}
+                  scope="col"
+                  className="border-b border-borda-controle p-espaco-3 text-center font-display text-base leading-[22px] font-medium text-texto md:p-espaco-4"
                 >
-                  {value}
-                </td>
+                  {column}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label} className="[&:last-child>*]:border-b-0">
+                <th
+                  scope="row"
+                  className="sticky left-0 border-b border-borda bg-[var(--tabela-fundo)] p-espaco-3 text-left text-[13px] leading-[18px] font-normal text-texto-sutil max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4 md:text-sm md:leading-5"
+                >
+                  {row.label}
+                </th>
+                {row.values.map((value, i) => (
+                  <td
+                    key={i}
+                    className={`border-b border-borda p-espaco-3 text-center md:p-espaco-4 ${
+                      row.highlight
+                        ? "font-display text-xl leading-[26px] font-medium text-titulo-destaque"
+                        : "text-[15px] leading-[22px] text-texto-suave"
+                    }`}
+                  >
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
