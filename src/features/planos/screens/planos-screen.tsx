@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { PlanosAnalisesSection } from "../components/planos-analises-section";
 import { PlanosComparacaoSection } from "../components/planos-comparacao-section";
 import { PlanosExperimenteSection } from "../components/planos-experimente-section";
@@ -14,6 +15,7 @@ export function PlanosScreen() {
       <PlanosExperimenteSection />
       <PlanosAnalisesSection />
       <PlanosFinalSection />
+      <ScrollReveal />
     </>
   );
 }

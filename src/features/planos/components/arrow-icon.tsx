@@ -1,4 +1,3 @@
-/** Seta dos botões e links de chamada (desliza no hover do elemento pai). */
 export function ArrowIcon({ size = 20 }: { size?: number }) {
   return (
     <svg
