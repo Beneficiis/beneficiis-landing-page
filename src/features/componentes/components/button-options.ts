@@ -9,4 +9,4 @@ export const buttonVariants: ButtonVariant[] = [
   "texto-destaque",
 ];
 
-export const buttonSizes: ButtonSize[] = ["sm", "md", "lg"];
+export const buttonSizes: ButtonSize[] = ["sm", "md", "lg", "xl"];
