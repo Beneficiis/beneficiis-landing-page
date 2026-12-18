@@ -4,53 +4,83 @@ import { Section } from "./section";
 import { preCadastro } from "./site-navigation";
 
 type CtaSectionProps = {
-  /** Foto à direita (a partir de 861px), com véu escuro sobre o texto. */
   image?: string | StaticImageData;
 };
 
-export function CtaSection({ image }: CtaSectionProps) {
+const heading = (
+  <h2 data-reveal id="h-chamada" className="h1">
+    Decisões melhores começam com informações mais claras.
+  </h2>
+);
+
+const description =
+  "Realize o pré-cadastro da sua empresa e garanta acesso gratuito à plataforma da BENEFICIIS por um período experimental de 30 dias, sem compromisso de contratação futura.";
+
+const desktopVeil =
+  "linear-gradient(90deg, color-mix(in srgb, var(--grafite-950) 90%, transparent) 0%, color-mix(in srgb, var(--grafite-950) 74%, transparent) 42%, color-mix(in srgb, var(--grafite-950) 42%, transparent) 70%, color-mix(in srgb, var(--grafite-950) 18%, transparent) 100%)";
+
+const mobileVeil = "color-mix(in srgb, var(--grafite-950) 72%, transparent)";
+
+function PhotoCtaSection({ image }: { image: string | StaticImageData }) {
   return (
-    <Section
-      tone="superficie"
+    <section
       aria-labelledby="h-chamada"
-      className={
-        image
-          ? "relative isolate overflow-hidden bg-fundo-profundo md:flex md:min-h-[min(58vw,880px)] md:items-center"
-          : ""
-      }
+      className="relative isolate flex min-h-120 items-center overflow-hidden bg-grafite-950 min-[761px]:min-h-135"
     >
-      {image && (
-        <div aria-hidden="true" className="absolute inset-0 z-0 max-md:hidden">
-          <Image
-            src={image}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[50%_30%]"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(270deg, transparent 34%, color-mix(in srgb, var(--fundo-profundo) 60%, transparent) 50%, color-mix(in srgb, var(--fundo-profundo) 90%, transparent) 62%, var(--fundo-profundo) 68%, var(--fundo-profundo) 100%)",
-            }}
-          />
+      <div aria-hidden="true" className="absolute inset-0 z-0">
+        <Image
+          src={image}
+          alt=""
+          fill
+          unoptimized
+          className="object-cover object-[50%_30%] brightness-105 contrast-105"
+        />
+        <Image
+          src={image}
+          alt=""
+          fill
+          unoptimized
+          className="scale-103 object-cover object-[50%_30%] blur-[4px] brightness-60 grayscale-60"
+          style={{
+            maskImage: "linear-gradient(90deg, #000 10%, transparent 38%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 min-[761px]:hidden"
+          style={{ background: mobileVeil }}
+        />
+        <div
+          className="absolute inset-0 max-[760px]:hidden"
+          style={{ background: desktopVeil }}
+        />
+      </div>
+      <div className="relative z-2 wrap py-espaco-8">
+        <div className="flex flex-col items-start gap-espaco-12 min-[761px]:max-w-150">
+          <div className="flex flex-col gap-espaco-6">
+            {heading}
+            <p className="corpo-lg text-(--grafite-100)">{description}</p>
+          </div>
+          <ButtonLink
+            href={preCadastro.href}
+            className="h-auto min-h-13 w-full text-base sm:h-11 sm:min-h-11 sm:w-auto sm:text-sm"
+          >
+            {preCadastro.label}
+          </ButtonLink>
         </div>
-      )}
-      <div
-        className={`flex flex-col items-start gap-espaco-12 max-sm:items-center ${
-          image ? "relative z-2 md:max-w-[calc(50%_-_24px)]" : ""
-        }`}
-      >
+      </div>
+    </section>
+  );
+}
+
+export function CtaSection({ image }: CtaSectionProps) {
+  if (image) return <PhotoCtaSection image={image} />;
+
+  return (
+    <Section tone="superficie" aria-labelledby="h-chamada">
+      <div className="flex flex-col items-start gap-espaco-12 max-sm:items-center">
         <div className="flex max-w-[64ch] flex-col gap-espaco-6">
-          <h2 id="h-chamada" className="h1">
-            Decisões melhores começam com informações mais claras.
-          </h2>
-          <p className="corpo-lg text-texto-suave">
-            Realize o pré-cadastro da sua empresa e garanta acesso gratuito à
-            plataforma da BENEFICIIS por um período experimental de 30 dias, sem
-            compromisso de contratação futura.
-          </p>
+          {heading}
+          <p className="corpo-lg text-texto-suave">{description}</p>
         </div>
         <ButtonLink href={preCadastro.href} size="lg" className="max-sm:w-full">
           {preCadastro.label}
