@@ -15,7 +15,7 @@ export function PlanosListaSection() {
       </h2>
       <PlanGrid className="xl:ml-[50%] xl:w-[min(1440px,calc(100vw-128px))] xl:-translate-x-1/2 min-[541px]:max-[820px]:[&>li:last-child:nth-child(odd)]:col-span-full min-[541px]:max-[820px]:[&>li:last-child:nth-child(odd)]:w-[calc((100%-12px)/2)] min-[541px]:max-[820px]:[&>li:last-child:nth-child(odd)]:justify-self-center">
         {plans.map((plan) => (
-          <PlanCard data-reveal key={plan.name} {...plan} />
+          <PlanCard data-reveal data-reveal-pending key={plan.name} {...plan} />
         ))}
       </PlanGrid>
     </Section>

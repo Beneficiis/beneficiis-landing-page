@@ -1,27 +1,43 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 const STAGGER_MS = 60;
 const MAX_DELAY_MS = 240;
 const CLEANUP_MS = 1800;
 
-function reset(element: HTMLElement) {
-  delete element.dataset.revealState;
-  element.style.removeProperty("--reveal-delay");
-}
-
 export function useScrollReveal() {
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
+  useLayoutEffect(() => {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll("[data-reveal-pending]").forEach((element) => {
+        element.removeAttribute("data-reveal-pending");
+      });
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
     const timers: number[] = [];
+    const originalInert = new Map<HTMLElement, boolean>();
+
+    function reset(element: HTMLElement) {
+      element.removeAttribute("data-reveal-pending");
+      delete element.dataset.revealState;
+      element.style.removeProperty("--reveal-delay");
+      const wasInert = originalInert.get(element);
+      if (wasInert !== undefined) element.inert = wasInert;
+      originalInert.delete(element);
+    }
 
     for (const element of elements) {
+      if (element.contains(document.activeElement)) {
+        reset(element);
+        continue;
+      }
+      originalInert.set(element, element.inert);
+      element.inert = true;
       const siblings = Array.from(element.parentElement?.children ?? []).filter(
         (child) => child.hasAttribute("data-reveal"),
       );
@@ -54,7 +70,7 @@ export function useScrollReveal() {
       { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
     );
 
-    for (const element of elements) observer.observe(element);
+    for (const element of originalInert.keys()) observer.observe(element);
 
     return () => {
       observer.disconnect();
