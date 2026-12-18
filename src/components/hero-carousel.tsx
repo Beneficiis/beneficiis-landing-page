@@ -4,17 +4,14 @@ import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 export type CarouselSlide = {
-  /** Foto de fundo (decorativa). Sem ela, aparece um fundo neutro. */
   image?: string | StaticImageData;
   imagePosition?: string;
-  /** Conteúdo do slide: título, texto e botão. */
   children: ReactNode;
 };
 
 type HeroCarouselProps = {
   label: string;
   slides: CarouselSlide[];
-  /** Tempo de cada slide, em ms. */
   interval?: number;
 };
 
@@ -24,11 +21,6 @@ const veil =
 const arrow =
   "flex size-11 cursor-pointer items-center justify-center rounded-full text-branco transition-colors duration-150 hover:text-destaque max-md:border max-md:border-branco/30 max-md:hover:border-destaque";
 
-/**
- * Carrossel do topo da página inicial. Troca sozinho a cada `interval` ms
- * (pausa com o mouse/foco em cima e não roda com "reduzir movimento").
- * Acima de 860px a foto fica ao fundo; abaixo, em cima do texto.
- */
 export function HeroCarousel({
   label,
   slides,
@@ -39,8 +31,13 @@ export function HeroCarousel({
   const [reduceMotion, setReduceMotion] = useState(true);
   const count = slides.length;
 
+  const [cycle, setCycle] = useState(0);
+
   const go = useCallback(
-    (index: number) => setActive((index + count) % count),
+    (index: number) => {
+      setActive((index + count) % count);
+      setCycle((value) => value + 1);
+    },
     [count],
   );
 
@@ -56,9 +53,9 @@ export function HeroCarousel({
 
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => go(active + 1), interval);
+    const timer = setTimeout(() => setActive((active + 1) % count), interval);
     return () => clearTimeout(timer);
-  }, [running, active, interval, go]);
+  }, [running, active, cycle, interval, count]);
 
   return (
     <section
@@ -66,8 +63,6 @@ export function HeroCarousel({
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       className="relative isolate grid overflow-hidden bg-fundo"
     >
       {slides.map((slide, i) => (
@@ -113,7 +108,7 @@ export function HeroCarousel({
         </div>
       ))}
 
-      <div className="pb-espaco-10 pointer-events-none z-5 [grid-area:2/1] md:self-end md:pb-espaco-4 md:[grid-area:1/1] lg:pb-espaco-8">
+      <div className="pointer-events-none z-5 pb-10 [grid-area:2/1] md:self-end md:pb-espaco-8 md:[grid-area:1/1]">
         <div className="wrap flex items-center gap-espaco-2">
           <button
             type="button"
@@ -126,7 +121,7 @@ export function HeroCarousel({
           <div
             role="group"
             aria-label="Escolher slide"
-            className="flex items-center gap-0.5 max-md:order-1"
+            className="flex items-center gap-0.5 max-md:order-1 max-md:mr-auto"
           >
             {slides.map((_, i) => (
               <button
@@ -140,15 +135,17 @@ export function HeroCarousel({
                 <span
                   aria-hidden="true"
                   className={`ease-abrir relative block h-1 w-3.5 overflow-hidden rounded-full transition-[width,background-color] duration-200 ${
-                    active === i ? "bg-titulo-destaque" : "bg-branco/45"
+                    active === i
+                      ? "bg-titulo-destaque max-md:w-7"
+                      : "bg-branco/45"
                   }`}
                 >
                   {running && i === (active + 1) % count && (
                     <span
-                      key={active}
-                      className="absolute inset-0 origin-left scale-x-0 bg-destaque"
+                      key={`${active}-${cycle}`}
+                      className="absolute inset-0 origin-left bg-destaque"
                       style={{
-                        animation: `barra-enche ${interval}ms linear forwards`,
+                        animation: `progress-fill ${interval}ms linear forwards`,
                       }}
                     />
                   )}
