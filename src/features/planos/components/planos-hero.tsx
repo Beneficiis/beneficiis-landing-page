@@ -15,15 +15,19 @@ export function PlanosHero() {
       bottomVeil
       unoptimized
     >
-      <div className="flex flex-col gap-espaco-3">
+      <div data-reveal className="flex flex-col gap-espaco-3">
         <h1 id="h-hero" className="m-0 display text-texto">
-          Planos <Realce tone="titulo">BENEFICIIS</Realce>
+          Planos{" "}
+          <Realce tone="titulo">BENEFICIIS</Realce>
         </h1>
         <p className={subtitulo}>
           Inteligência econômica que acompanha as necessidades da sua empresa.
         </p>
       </div>
-      <div className="flex max-w-[62ch] flex-col gap-espaco-3 text-[color:var(--grafite-200)]">
+      <div
+        data-reveal
+        className="flex max-w-[62ch] flex-col gap-espaco-3 text-[color:var(--grafite-200)]"
+      >
         <p className="m-0 corpo-lg">
           Cada empresa possui desafios, prioridades e necessidades diferentes na
           hora de tomar decisões.
@@ -38,7 +42,10 @@ export function PlanosHero() {
           se adapta à sua operação.
         </p>
       </div>
-      <div className="mt-espaco-2 flex flex-col items-start gap-espaco-3 max-md:items-stretch">
+      <div
+        data-reveal
+        className="mt-espaco-2 flex flex-col items-start gap-espaco-3 max-md:items-stretch"
+      >
         <p className="m-0 inline-flex items-center gap-espaco-2 text-sm leading-5 font-medium text-texto-suave">
           <svg
             aria-hidden="true"

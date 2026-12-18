@@ -204,6 +204,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    [data-reveal-pending]:not([data-reveal-state]) {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
   [data-reveal-state] {
     backface-visibility: hidden;
     transition:

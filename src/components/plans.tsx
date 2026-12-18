@@ -1,10 +1,8 @@
 import type { ComponentProps } from "react";
 
-type PlanCardProps = {
+type PlanCardProps = Omit<ComponentProps<"li">, "children"> & {
   name: string;
-  /** Quantidade de análises, ex.: "11". */
   amount: string;
-  /** Unidade da quantidade, ex.: "análises". */
   unit: string;
   period: string;
   renewal: string;
@@ -12,7 +10,6 @@ type PlanCardProps = {
   description: string;
 };
 
-/** Cartão de plano (`.plano`). Use dentro de `PlanGrid`. */
 export function PlanCard({
   name,
   amount,
@@ -21,9 +18,14 @@ export function PlanCard({
   renewal,
   tagline,
   description,
+  className = "",
+  ...props
 }: PlanCardProps) {
   return (
-    <li className="ease-abrir flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0">
+    <li
+      {...props}
+      className={`ease-abrir row-span-6 grid grid-rows-subgrid gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0 ${className}`.trim()}
+    >
       <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
         {name}
       </h3>
@@ -52,7 +54,6 @@ export function PlanCard({
   );
 }
 
-/** Grade de planos: 5 colunas, 3 até 1180px, 2 até 820px e 1 até 540px. */
 export function PlanGrid({ className = "", ...props }: ComponentProps<"ul">) {
   return (
     <ul
@@ -64,22 +65,15 @@ export function PlanGrid({ className = "", ...props }: ComponentProps<"ul">) {
 
 type PlansTableProps = {
   caption: string;
-  /** Fundo da seção onde a tabela está (usado na coluna fixa e na sombra de rolagem). */
   tone?: "fundo" | "profundo";
-  /** Nomes dos planos (colunas). */
   columns: string[];
   rows: {
     label: string;
     values: string[];
-    /** Destaca a linha (números grandes em amarelo). */
     highlight?: boolean;
   }[];
 };
 
-/**
- * Tabela comparativa de planos (`.plano-tab`). Rola na horizontal em telas
- * pequenas e a primeira coluna fica fixa.
- */
 export function PlansTable({
   caption,
   tone = "profundo",
@@ -90,6 +84,9 @@ export function PlansTable({
   return (
     <div>
       <div
+        role="region"
+        aria-label={caption}
+        tabIndex={0}
         className="rolagem-amarela w-full overflow-x-auto"
         style={{ ["--tabela-fundo" as string]: fundo }}
       >
@@ -97,7 +94,12 @@ export function PlansTable({
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
-              <td className="sticky left-0 border-b border-borda-controle bg-[var(--tabela-fundo)] p-espaco-3 max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4" />
+              <th
+                scope="col"
+                className="sticky left-0 border-b border-borda-controle bg-[var(--tabela-fundo)] p-espaco-3 max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4"
+              >
+                <span className="sr-only">Característica</span>
+              </th>
               {columns.map((column) => (
                 <th
                   key={column}
