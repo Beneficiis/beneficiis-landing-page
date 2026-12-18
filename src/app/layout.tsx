@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Open_Sans } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -31,7 +33,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${instrumentSans.variable} ${openSans.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#conteudo"
+          className="absolute -top-20 left-4 z-40 rounded-md bg-primaria px-espaco-4 py-espaco-2 text-sobre-primaria no-underline focus:top-3"
+        >
+          Pular para o conteúdo
+        </a>
+        <Header />
+        <main id="conteudo" className="flex flex-1 flex-col">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

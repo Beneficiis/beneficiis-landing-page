@@ -29,6 +29,12 @@
     touch-action: manipulation;
   }
 
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3 {
@@ -65,5 +71,131 @@
   @media (width >= theme(--breakpoint-wrap-lg)) {
     max-width: 1328px;
     padding-inline: 64px;
+  }
+}
+
+/* Medidas do header e movimento do menu mobile (protótipo). */
+:root {
+  /* 72px de nav + 1px de borda. O menu mobile abre logo abaixo. */
+  --altura-nav: 72px;
+  --altura-topo: 73px;
+
+  --duracao-abrir: 460ms;
+  --duracao-fechar: 380ms;
+  --ease-abrir: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fechar: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+/* Easing do sublinhado e da seta dos botões de texto (ease-sublinhado). */
+@theme {
+  --ease-sublinhado: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * Menu mobile (copiado do protótipo). Celular: tela cheia, abre/fecha de cima
+ * para baixo (clip-path). Tablet: painel à direita com fundo escurecido.
+ */
+@layer components {
+  .menu-tela {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--altura-topo);
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--fundo-profundo);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path var(--duracao-fechar) var(--ease-fechar),
+      visibility 0s linear var(--duracao-fechar);
+  }
+
+  .menu-tela[data-open="true"] {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path var(--duracao-abrir) var(--ease-abrir),
+      visibility 0s linear 0s;
+  }
+
+  .menu-tela-links {
+    transform: translateY(-16px);
+    opacity: 0;
+    transition:
+      transform var(--duracao-fechar) var(--ease-fechar),
+      opacity 240ms ease;
+  }
+
+  .menu-tela[data-open="true"] .menu-tela-links {
+    transform: none;
+    opacity: 1;
+    transition:
+      transform var(--duracao-abrir) var(--ease-abrir) 60ms,
+      opacity 300ms ease 60ms;
+  }
+
+  .menu-fundo {
+    display: none;
+  }
+
+  @media (width >= theme(--breakpoint-sm)) and (width < theme(--breakpoint-lg)) {
+    .menu-tela {
+      left: auto;
+      width: min(400px, 100%);
+      border-left: 1px solid var(--borda);
+      clip-path: none;
+      transform: translateX(100%);
+      transition:
+        transform var(--duracao-fechar) var(--ease-fechar),
+        visibility 0s linear var(--duracao-fechar);
+    }
+
+    .menu-tela[data-open="true"] {
+      clip-path: none;
+      transform: none;
+      transition:
+        transform var(--duracao-abrir) var(--ease-abrir),
+        visibility 0s linear 0s;
+    }
+
+    .menu-fundo {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      top: var(--altura-topo);
+      bottom: 0;
+      z-index: 999;
+      background: rgb(0 0 0 / 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 300ms ease,
+        visibility 0s linear 300ms;
+    }
+
+    .menu-fundo[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 300ms ease,
+        visibility 0s linear 0s;
+    }
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    .menu-tela {
+      display: none;
+    }
+  }
+}
+
+/* Barra de progresso do ponto do carrossel (preenche durante o intervalo). */
+@keyframes barra-enche {
+  to {
+    transform: scaleX(1);
   }
 }
