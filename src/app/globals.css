@@ -193,9 +193,12 @@
   }
 }
 
-/* Barra de progresso do ponto do carrossel (preenche durante o intervalo). */
-@keyframes barra-enche {
+@keyframes progress-fill {
+  from {
+    scale: 0 1;
+  }
+
   to {
-    transform: scaleX(1);
+    scale: 1 1;
   }
 }
