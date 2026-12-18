@@ -22,7 +22,6 @@ const additionalMessages: Record<AdditionalField, string> = {
   telefone_adicional: "Informe o telefone do responsável adicional.",
 };
 
-/** O responsável adicional só existe quando o formulário dele foi aberto. */
 export function hasAdditionalResponsible(data: FormData) {
   return data.get("adicional_ativo") === "sim";
 }
@@ -33,7 +32,6 @@ function digits(value: string) {
   return value.replace(/\D/g, "");
 }
 
-/** Valida os campos obrigatórios do pré-cadastro (só no cliente, por enquanto). */
 export function validatePreCadastro(data: FormData): FormErrors {
   const get = (name: string) => String(data.get(name) ?? "").trim();
   const errors: FormErrors = {};
@@ -46,7 +44,6 @@ export function validatePreCadastro(data: FormData): FormErrors {
     errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
   }
 
-  // Aberto, o responsável adicional tem os 4 campos obrigatórios.
   if (hasAdditionalResponsible(data)) {
     for (const field of additionalFields) {
       if (!get(field)) errors[field] = additionalMessages[field];

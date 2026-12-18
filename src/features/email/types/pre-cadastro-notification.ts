@@ -5,7 +5,6 @@ export type NotificationResponsible = {
   telephone: string;
 };
 
-/** Dados do pré-cadastro que vão no e-mail de aviso. */
 export type PreCadastroNotification = {
   company: string;
   cnpj: string;

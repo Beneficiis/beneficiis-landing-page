@@ -1,8 +1,3 @@
-/**
- * Emblema da BENEFICIIS em PNG (110x168), embutido nos e-mails como anexo
- * `cid:`. Clientes de e-mail não exibem SVG, por isso o PNG em base64.
- * Gerado a partir de public/logos/beneficiis-emblema.svg.
- */
 export const emailLogoBase64 =
   "iVBORw0KGgoAAAANSUhEUgAAAG4AAACoCAYAAAAB6ttSAAAABmJLR0QA/wD/AP+gvaeTAAAgAElEQVR4nO2deWATVdfGf5OkbZqk" +
   "dEtpadlKyw6yg4IgIIooLsiigqigAu6vvm4gKoq44au4gMqqoIggiAgqyr7LTpGlFCiUFkrpvjfLzPdH0knSpm3SpviV5vmnzcyd" +

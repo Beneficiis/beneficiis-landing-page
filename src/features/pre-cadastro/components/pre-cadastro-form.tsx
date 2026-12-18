@@ -12,7 +12,6 @@ import { PrivacyPolicy } from "./privacy-policy";
 const lgpdNotice =
   "Os dados fornecidos serão utilizados para o pré-cadastro, a comunicação sobre o lançamento da plataforma e a disponibilização do acesso gratuito. Mediante autorização, os dados do responsável principal também poderão ser utilizados para o envio de newsletters, informações institucionais e conteúdos explicativos e comerciais sobre os serviços da BENEFICIIS. O tratamento observará a Lei nº 13.709/2018, a Lei Geral de Proteção de Dados Pessoais (LGPD).";
 
-/** Aplica a máscara ao digitar, direto no campo (os campos não são controlados). */
 const mask = (format: (value: string) => string) => ({
   onChange: (e: ChangeEvent<HTMLInputElement>) => {
     e.currentTarget.value = format(e.currentTarget.value);
@@ -62,7 +61,6 @@ function ChevronIcon() {
   );
 }
 
-/** Botão (i) do responsável principal; o aviso da LGPD abre ao clicar. */
 function LgpdInfo() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
@@ -109,7 +107,6 @@ function LgpdInfo() {
   );
 }
 
-/** Formulário de pré-cadastro. Por enquanto valida e confirma só no cliente. */
 export function PreCadastroForm() {
   const {
     errors,

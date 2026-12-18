@@ -13,7 +13,6 @@ function P({ children }: { children: ReactNode }) {
   return <p className="m-0 corpo-sm text-texto-suave">{children}</p>;
 }
 
-/** Texto da Política de Privacidade exibido no diálogo do pré-cadastro. */
 export function PrivacyPolicy() {
   return (
     <div className="flex flex-col gap-espaco-4">

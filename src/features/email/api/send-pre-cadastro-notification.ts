@@ -27,10 +27,6 @@ function responsibleText(label: string, r: NotificationResponsible) {
   ].join("\n");
 }
 
-/**
- * Avisa o e-mail fixo (MAIL_TO) de que um pré-cadastro foi feito, com os dados
- * da empresa e dos responsáveis.
- */
 export async function sendPreCadastroNotification(
   info: PreCadastroNotification,
 ) {

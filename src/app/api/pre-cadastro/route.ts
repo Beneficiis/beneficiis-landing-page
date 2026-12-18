@@ -5,11 +5,6 @@ import {
   validatePreCadastro,
 } from "@/utils/validate-pre-cadastro";
 
-/**
- * POST /api/pre-cadastro
- * Recebe o formulário (multipart/form-data), valida, grava no Supabase e envia
- * um aviso por e-mail ao endereço fixo MAIL_TO, com os dados da empresa e dos responsáveis.
- */
 export async function POST(request: Request) {
   const data = await request.formData();
 
@@ -37,7 +32,6 @@ export async function POST(request: Request) {
   const field = (name: string) => String(data.get(name) ?? "").trim();
   const digits = (value: string) => value.replace(/\D/g, "");
 
-  // O cadastro já está salvo: falha no e-mail é registrada, mas não derruba o envio.
   try {
     await sendPreCadastroNotification({
       company: field("empresa"),

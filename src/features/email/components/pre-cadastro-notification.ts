@@ -4,23 +4,21 @@ import type {
   PreCadastroNotification,
 } from "../types/pre-cadastro-notification";
 
-/** Cores do design system (tema escuro do site). */
 const c = {
-  page: "#141414", // --fundo-profundo
-  card: "#242424", // --superficie
-  inner: "#2c2c2c", // --superficie-hover
-  border: "#363636", // --borda
+  page: "#141414",
+  card: "#242424",
+  inner: "#2c2c2c",
+  border: "#363636",
   text: "#ffffff",
-  soft: "#bfbfbf", // --texto-suave
-  subtle: "#a6a6a6", // --texto-sutil
-  accent: "#f5ec66", // --destaque
+  soft: "#bfbfbf",
+  subtle: "#a6a6a6",
+  accent: "#f5ec66",
   onAccent: "#1f1f1f",
   ok: "#6cc287",
 };
 
 const font = "Arial, Helvetica, sans-serif";
 
-/** Escapa o texto digitado pelo usuário antes de colocá-lo no HTML. */
 export function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -30,7 +28,6 @@ export function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-/** Rótulo pequeno em cima e valor embaixo; empilha bem em qualquer largura. */
 function field(label: string, valueHtml: string, cls = "col field") {
   return `<td class="${cls}" width="50%" valign="top" style="padding:0 16px 20px 0;">
 <div style="font-family:${font};font-size:12px;line-height:18px;letter-spacing:0.06em;text-transform:uppercase;color:${c.subtle};">${label}</div>
@@ -38,17 +35,14 @@ function field(label: string, valueHtml: string, cls = "col field") {
 </td>`;
 }
 
-/** Duas colunas no desktop, uma embaixo da outra no celular. */
 function pair(a: string, b: string) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${a}${b}</tr></table>`;
 }
 
-/** Um campo por linha (para cartões em meia largura). */
 function single(label: string, valueHtml: string) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${field(label, valueHtml, "field").replace('width="50%"', 'width="100%"')}</tr></table>`;
 }
 
-/** Cartão (a própria célula tem o fundo, então cartões lado a lado têm a mesma altura). */
 function card(title: string, bodyHtml: string, half = false) {
   return `<td class="col card" width="${half ? "49%" : "100%"}" valign="top" bgcolor="${c.inner}" style="background-color:${c.inner};border-radius:12px;padding:24px 24px 4px 24px;">
 <div style="padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid ${c.border};font-family:${font};font-size:18px;line-height:24px;font-weight:bold;color:${c.accent};">${title}</div>
@@ -58,7 +52,6 @@ ${bodyHtml}
 
 const gap = `<td class="gap" width="2%" style="width:2%;font-size:0;line-height:0;">&nbsp;</td>`;
 
-/** Linha de cartões: lado a lado no desktop, empilhados no celular. */
 function cards(...cells: string[]) {
   return `<tr><td class="px" style="padding:0 40px 16px 40px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cells.join(gap)}</tr></table>
@@ -70,7 +63,6 @@ function mailto(email: string) {
   return `<a href="mailto:${safe}" style="color:${c.accent};text-decoration:underline;">${safe}</a>`;
 }
 
-/** Cartão do responsável: 4 campos em coluna (meia largura) ou 2x2 (largura total). */
 function responsibleCard(
   title: string,
   r: NotificationResponsible,
@@ -95,7 +87,6 @@ function badge(allowed: boolean) {
     : `<span style="display:inline-block;padding:2px 12px;border-radius:999px;background-color:${c.border};color:${c.soft};font-weight:bold;font-size:13px;">Não</span>`;
 }
 
-/** HTML do aviso de novo pré-cadastro: 720px no desktop, 1 coluna no celular. */
 export function preCadastroNotificationHtml(
   info: PreCadastroNotification,
   logoCid: string,

@@ -2,7 +2,6 @@ function onlyDigits(value: string) {
   return value.replace(/\D/g, "");
 }
 
-/** CNPJ: 00.000.000/0000-00 (14 números). */
 export function formatCnpj(value: string) {
   const d = onlyDigits(value).slice(0, 14);
   return d
@@ -12,7 +11,6 @@ export function formatCnpj(value: string) {
     .replace(/(\d{4})(\d)/, "$1-$2");
 }
 
-/** Telefone com DDD: (00) 0000-0000 ou (00) 00000-0000 (10 ou 11 números). */
 export function formatPhone(value: string) {
   const d = onlyDigits(value).slice(0, 11);
   if (d.length === 0) return "";

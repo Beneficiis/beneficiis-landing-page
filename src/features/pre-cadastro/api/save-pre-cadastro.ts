@@ -6,11 +6,6 @@ export type SavePreCadastroResult =
 
 const digits = (value: string) => value.replace(/\D/g, "");
 
-/**
- * Grava o pré-cadastro: uma linha em `leads` (empresa e autorizações) e uma
- * em `responsible` para cada responsável informado. Os dados já devem ter sido
- * validados. CNPJ e telefones são guardados só com números.
- */
 export async function savePreCadastro(
   data: FormData,
 ): Promise<SavePreCadastroResult> {
@@ -37,7 +32,6 @@ export async function savePreCadastro(
     .select("id")
     .single();
   if (leadError) {
-    // 23505: CNPJ repetido, se a coluna tiver restrição de unicidade.
     if (leadError.code === "23505") {
       return { ok: false, reason: "duplicate-cnpj" };
     }
@@ -67,7 +61,6 @@ export async function savePreCadastro(
     .from("responsible")
     .insert(responsibles);
   if (responsibleError) {
-    // Sem transação no supabase-js: desfaz a empresa para não deixá-la órfã.
     await supabase.from("leads").delete().eq("id", lead.id);
     throw responsibleError;
   }

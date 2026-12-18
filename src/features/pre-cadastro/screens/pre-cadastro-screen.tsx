@@ -41,7 +41,6 @@ function ClockIcon() {
   );
 }
 
-/** Página de pré-cadastro: apresentação à esquerda e formulário à direita. */
 export function PreCadastroScreen() {
   return (
     <Section aria-labelledby="h-hero" className="flex-1">
