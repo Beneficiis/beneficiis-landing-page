@@ -35,6 +35,23 @@ Abra [http://localhost:3000](http://localhost:3000) no navegador.
 | `pnpm format`       | Formata o código com o Prettier.      |
 | `pnpm format:check` | Verifica se o código está formatado.  |
 
+## E-mail (Nodemailer)
+
+Ao concluir o pré-cadastro, a rota `POST /api/pre-cadastro` envia um aviso ao
+e-mail fixo `MAIL_TO`, com os dados da empresa e dos responsáveis. Quem fez o
+pré-cadastro não recebe e-mail.
+
+Copie `.env.example` para `.env.local` e preencha as variáveis `SMTP_*`,
+`MAIL_TO` e, se quiser, `MAIL_FROM`.
+
+## Banco de dados (Supabase)
+
+O pré-cadastro é gravado no Supabase pela rota `POST /api/pre-cadastro`
+(`leads` para a empresa e `responsible` para cada responsável). Instale
+`pnpm add @supabase/supabase-js` e preencha `SUPABASE_URL` e
+`SUPABASE_SERVICE_ROLE_KEY` no `.env.local`. A chave `service_role` só pode
+ser usada no servidor.
+
 ## Estrutura de pastas
 
 O projeto segue a organização **Feature-first** definida pela NTI-SATC em
