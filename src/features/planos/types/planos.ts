@@ -8,6 +8,11 @@ export type Plan = {
   description: string;
 };
 
+export type PlanSource = Omit<Plan, "period" | "renewal"> & {
+  duration: string;
+  autoRenewal: boolean;
+};
+
 export type CompareRow = {
   label: string;
   values: string[];
