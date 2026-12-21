@@ -1,4 +1,75 @@
-import type { GrupoBeneficios } from "../types/solucoes";
+import type { GrupoBeneficios, Pergunta, Transicao } from "../types/solucoes";
+
+/**
+ * Textos de transição entre as seções, em layout de título centralizado com
+ * duas colunas de apoio (a última linha da direita em destaque).
+ */
+export const transicoes: Record<"perguntas" | "resultados", Transicao> = {
+  perguntas: {
+    id: "h-transicao-perguntas",
+    titulo: "Quantas dessas perguntas você consegue responder com segurança?",
+    esquerda: [
+      "As ferramentas de inteligência econômica desenvolvidas pela BENEFICIIS auxiliam sua empresa a encontrar essas e outras respostas.",
+    ],
+    direita: [
+      "Confira todas elas nos benefícios de cada uma das nossas soluções.",
+    ],
+    realceDireita: true,
+  },
+  resultados: {
+    id: "h-transicao-resultados",
+    titulo:
+      "Com as soluções da BENEFICIIS, os resultados em números se transformam em benefícios diretos.",
+    esquerda: [
+      "Suas decisões se tornam claras e vantajosas economicamente.",
+    ],
+    direita: [
+      "E sua empresa passa então a reduzir custos e a identificar ineficiências se colocando à frente no mercado.",
+    ],
+    realceDireita: true,
+  },
+};
+
+/**
+ * As cinco perguntas da seção "Algumas perguntas que toda empresa deveria
+ * fazer": a pergunta é o cabeçalho clicável e a resposta é revelada ao expandir
+ * (mesmo comportamento dos benefícios das soluções).
+ */
+export const perguntas: Pergunta[] = [
+  {
+    numero: "01",
+    pergunta: "Você conhece o custo total dos seus produtos?",
+    resposta:
+      "O preço de aquisição de um insumo representa apenas uma parte dos custos envolvidos em uma operação. Fornecimento, produção, armazenagem e transporte também podem influenciar esse resultado.",
+  },
+  {
+    numero: "02",
+    pergunta:
+      "Seus fornecedores representam as alternativas economicamente mais vantajosas?",
+    resposta:
+      "O menor preço de compra nem sempre corresponde ao menor custo total. Analisar diferentes condições de fornecimento pode revelar novas possibilidades.",
+  },
+  {
+    numero: "03",
+    pergunta:
+      "Todos os seus produtos apresentam um desempenho econômico satisfatório?",
+    resposta:
+      "Um produto com alto volume de vendas não necessariamente apresenta a melhor relação entre custo e preço de venda. Você conhece essa relação em cada produto?",
+  },
+  {
+    numero: "04",
+    pergunta:
+      "Você conhece o desempenho econômico de cada unidade da sua empresa?",
+    resposta:
+      "Diferentes unidades operacionais podem apresentar diferentes relações entre despesas e receitas. Compreender essas diferenças ajuda a identificar oportunidades de melhoria.",
+  },
+  {
+    numero: "05",
+    pergunta: "Suas decisões consideram a operação como um todo?",
+    resposta:
+      "Uma escolha vantajosa para determinado setor pode gerar custos adicionais em outra etapa. Analisar essas relações é fundamental para compreender o desempenho econômico do negócio.",
+  },
+];
 
 /** Fotos dos blocos (compartilhadas entre as duas configurações de porte). */
 const fotos = {

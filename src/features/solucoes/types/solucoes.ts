@@ -16,6 +16,27 @@ export type FeatBloco = {
   beneficios: Beneficio[];
 };
 
+export type Pergunta = {
+  /** Número exibido no rótulo, ex.: "01". */
+  numero: string;
+  /** Pergunta exibida como cabeçalho clicável do card. */
+  pergunta: string;
+  /** Resposta revelada ao expandir o card. */
+  resposta: string;
+};
+
+export type Transicao = {
+  id: string;
+  /** Título grande, centralizado. */
+  titulo: string;
+  /** Parágrafos da coluna da esquerda. */
+  esquerda: string[];
+  /** Parágrafos da coluna da direita. */
+  direita: string[];
+  /** Destaca em amarelo o último parágrafo da coluna direita. */
+  realceDireita?: boolean;
+};
+
 export type GrupoBeneficios = {
   id: string;
   /** Rótulo da aba (porte da empresa). */
