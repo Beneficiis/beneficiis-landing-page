@@ -49,7 +49,7 @@ export function CoordenacaoFinalSection() {
             <Link
               key={href}
               href={href}
-              className="group flex items-center justify-between gap-espaco-4 border-b border-borda py-espaco-3 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-200 first:border-t hover:text-destaque-texto focus-visible:text-destaque-texto"
+              className="group flex items-center justify-between gap-espaco-4 border-b border-borda py-espaco-4 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-200 first:border-t hover:text-destaque-texto focus-visible:text-destaque-texto"
             >
               <Traduzir>{label}</Traduzir>
               <span className="flex-none text-destaque">
