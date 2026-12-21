@@ -51,6 +51,7 @@ export function FormPlayground() {
 
       <div className="grid gap-espaco-2">
         <Checkbox
+          className="sm:text-base sm:leading-6"
           checked={accepted}
           onChange={(e) => setAccepted(e.target.checked)}
         >

@@ -1,17 +1,20 @@
 /** Página Pré-cadastro: textos, formulário, mensagens de erro e política. */
 export const preCadastro: Record<string, string> = {
   // Apresentação
-  "Faça o pré-cadastro da sua empresa para acompanhar o lançamento da plataforma e garantir 30 dias de acesso gratuito.":
-    "Pre-register your company to follow the platform launch and secure 30 days of free access.",
+  "Enquanto os planos de assinatura da BENEFICIIS estão em desenvolvimento, faça o pré-cadastro da sua empresa para acompanhar o lançamento da plataforma e garantir 30 dias de acesso gratuito.":
+    "While the BENEFICIIS subscription plans are under development, pre-register your company to follow the platform launch and secure 30 days of free access.",
   "de acesso gratuito": "of free access",
-  "Nesse período, você poderá realizar análises e explorar as nossas ferramentas, sem compromisso de contratação futura.":
-    "During this period, you will be able to carry out analyses and explore our tools, with no commitment to a future subscription.",
+  "Nesse período, você poderá realizar análises e explorar gratuitamente as diferentes aplicações das nossas ferramentas.":
+    "During this period, you will be able to carry out analyses and explore, free of charge, the different applications of our tools.",
+  "Descubra como elas podem ajudar você a tomar decisões mais vantajosas para o seu negócio.":
+    "Discover how they can help you make more advantageous decisions for your business.",
+  "Tudo isso sem compromisso de contratação futura.":
+    "All of this with no commitment to a future subscription.",
   Lançamento: "Launch",
 
   // Formulário
   "Pré-cadastro enviado": "Pre-registration submitted",
   "Formulário de pré-cadastro": "Pre-registration form",
-  "Confira os campos destacados": "Check the highlighted fields",
   "Dados da empresa": "Company details",
   "Nome da empresa": "Company name",
   "Ex.: Empresa Exemplo Ltda": "E.g.: Example Company Ltd",
@@ -65,7 +68,8 @@ export const preCadastro: Record<string, string> = {
     "Enter a valid e-mail for the additional contact.",
   "Informe o telefone com DDD, com 10 ou 11 números.":
     "Enter the phone number with area code, 10 or 11 digits.",
-  "O CNPJ precisa ter 14 números.": "The CNPJ must have 14 digits.",
+  "O CNPJ precisa ter 14 caracteres.": "The CNPJ must have 14 characters.",
+  "O CNPJ informado não é válido.": "The CNPJ provided is not valid.",
   "Para fazer o pré-cadastro, aceite a Política de Privacidade.":
     "To pre-register, accept the Privacy Policy.",
   "Não foi possível concluir o pré-cadastro agora. Tente novamente em instantes.":

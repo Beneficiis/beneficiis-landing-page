@@ -12,6 +12,8 @@ type FieldProps = Omit<ComponentProps<"input">, "id"> & {
   help?: string;
   /** Texto fixo antes do valor, ex.: "R$". */
   prefix?: ReactNode;
+  /** Controle de 48px com texto de 16px, usado nos formulários. */
+  large?: boolean;
 };
 
 /**
@@ -24,6 +26,7 @@ export function Field({
   error,
   help,
   prefix,
+  large,
   required,
   placeholder,
   className = "",
@@ -47,7 +50,7 @@ export function Field({
         )}
       </label>
       <div
-        className={`flex h-10 items-stretch overflow-hidden rounded-md border bg-campo-fundo transition-[border-color,box-shadow] duration-150 focus-within:border-foco focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--foco)_30%,transparent)] ${
+        className={`flex ${large ? "h-12" : "h-10"} items-stretch overflow-hidden rounded-md border bg-campo-fundo transition-[border-color,box-shadow] duration-150 focus-within:border-foco focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--foco)_30%,transparent)] ${
           error
             ? "border-erro"
             : "border-borda-controle hover:border-texto-sutil"
@@ -65,7 +68,7 @@ export function Field({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           placeholder={placeholder && t(placeholder)}
-          className="h-full min-w-0 flex-1 border-0 bg-campo-fundo px-espaco-3 text-sm leading-[22px] text-texto outline-none placeholder:text-texto-sutil"
+          className={`h-full min-w-0 flex-1 border-0 bg-campo-fundo px-espaco-3 ${large ? "text-base" : "text-sm"} leading-[22px] text-texto outline-none placeholder:text-texto-sutil`}
           {...props}
         />
       </div>
@@ -73,7 +76,9 @@ export function Field({
         <p
           id={messageId}
           role={error ? "alert" : undefined}
-          className={`m-0 legenda ${error ? "text-erro" : "text-texto-sutil"}`}
+          className={`m-0 ${
+            large ? "text-sm leading-5" : "legenda"
+          } ${error ? "text-erro" : "text-texto-sutil"}`}
         >
           <Traduzir>{message}</Traduzir>
         </p>
@@ -82,19 +87,30 @@ export function Field({
   );
 }
 
-/** Caixa de seleção com texto (`.aut`). `children` é o texto, pode ter links. */
+const checkboxBox =
+  "relative m-0 grid flex-none cursor-pointer appearance-none place-content-center rounded-[6px] border border-borda-controle bg-campo-fundo transition-[background-color,border-color,box-shadow] duration-150 before:h-1.5 before:w-2.5 before:-mt-0.5 before:-rotate-45 before:scale-0 before:border-b-2 before:border-l-2 before:border-sobre-destaque before:transition-transform before:duration-150 before:ease-abrir before:content-[''] not-checked:group-hover:border-texto-sutil checked:border-destaque checked:bg-destaque checked:before:scale-100 focus-visible:border-foco focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--foco)_30%,transparent)] focus-visible:outline-none";
+
+/**
+ * Caixa de seleção com texto (`.aut`). `children` é o texto, pode ter links.
+ * `large` é a versão do aceite: caixa de 22px e texto de 16px.
+ */
 export function Checkbox({
   children,
   className = "",
+  large,
   ...props
-}: Omit<ComponentProps<"input">, "type">) {
+}: Omit<ComponentProps<"input">, "type"> & { large?: boolean }) {
   return (
     <label
-      className={`flex cursor-pointer items-start gap-espaco-3 text-sm leading-5 text-texto-suave sm:text-base sm:leading-6 ${className}`.trim()}
+      className={`group flex cursor-pointer items-start gap-espaco-3 ${
+        large
+          ? "py-espaco-3 text-base leading-6 text-texto"
+          : "text-sm leading-5 text-texto-suave"
+      } ${className}`.trim()}
     >
       <input
         type="checkbox"
-        className="mt-0.5 size-5 flex-none cursor-pointer accent-destaque"
+        className={`${checkboxBox} ${large ? "mt-px size-[22px]" : "size-5"}`}
         {...props}
       />
       <span>

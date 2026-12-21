@@ -3,6 +3,12 @@ import { Section } from "@/components/section";
 import { PreCadastroForm } from "../components/pre-cadastro-form";
 import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
+const benefits = [
+  "Nesse período, você poderá realizar análises e explorar gratuitamente as diferentes aplicações das nossas ferramentas.",
+  "Descubra como elas podem ajudar você a tomar decisões mais vantajosas para o seu negócio.",
+  "Tudo isso sem compromisso de contratação futura.",
+];
+
 function CheckIcon() {
   return (
     <svg
@@ -12,10 +18,9 @@ function CheckIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.4"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mt-0.5 flex-none text-destaque"
     >
       <path d="M20 6 9 17l-5-5" />
     </svg>
@@ -69,8 +74,10 @@ export function PreCadastroScreen() {
           </h1>
           <p className="max-w-[36ch] font-display text-lg leading-7 font-medium text-texto-suave">
             <Traduzir>
-              Faça o pré-cadastro da sua empresa para acompanhar o lançamento da
-              plataforma e garantir 30 dias de acesso gratuito.
+              Enquanto os planos de assinatura da BENEFICIIS estão em
+              desenvolvimento, faça o pré-cadastro da sua empresa para
+              acompanhar o lançamento da plataforma e garantir 30 dias de acesso
+              gratuito.
             </Traduzir>
           </p>
 
@@ -83,15 +90,28 @@ export function PreCadastroScreen() {
                 <Traduzir>de acesso gratuito</Traduzir>
               </span>
             </p>
-            <p className="m-0 flex items-start gap-espaco-2 corpo-sm text-texto-suave">
-              <CheckIcon />
-              <span>
-                <Traduzir>
-                  Nesse período, você poderá realizar análises e explorar as
-                  nossas ferramentas, sem compromisso de contratação futura.
-                </Traduzir>
-              </span>
-            </p>
+            <ul className="m-0 flex list-none flex-col gap-espaco-3 p-0">
+              {benefits.map((text, i) => (
+                <li
+                  key={text}
+                  className={`flex items-start gap-espaco-2 corpo-sm ${
+                    i === benefits.length - 1
+                      ? "font-semibold text-texto"
+                      : "text-texto-suave"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid h-[22px] w-5 flex-none place-items-center text-destaque"
+                  >
+                    <CheckIcon />
+                  </span>
+                  <span>
+                    <Traduzir>{text}</Traduzir>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </Card>
 
           <div
