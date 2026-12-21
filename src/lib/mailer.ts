@@ -13,6 +13,9 @@ export function createMailer() {
     host: requireEnv("SMTP_HOST"),
     port,
     secure: port === 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 15000,
     auth: {
       user: requireEnv("SMTP_USER"),
       pass: requireEnv("SMTP_PASS"),

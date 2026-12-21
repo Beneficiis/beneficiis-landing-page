@@ -1,5 +1,7 @@
 import { sendPreCadastroNotification } from "@/features/email/api/send-pre-cadastro-notification";
 import { savePreCadastro } from "@/features/pre-cadastro/api/save-pre-cadastro";
+import { normalizeCnpj } from "@/utils/cnpj";
+import { retry } from "@/utils/retry";
 import {
   hasAdditionalResponsible,
   validatePreCadastro,
@@ -33,28 +35,33 @@ export async function POST(request: Request) {
   const digits = (value: string) => value.replace(/\D/g, "");
 
   try {
-    await sendPreCadastroNotification({
-      company: field("empresa"),
-      cnpj: digits(field("cnpj")),
-      principal: {
-        name: field("responsavel"),
-        role: field("cargo"),
-        email: field("email"),
-        telephone: digits(field("telefone")),
-      },
-      additional: hasAdditionalResponsible(data)
-        ? {
-            name: field("nome_adicional"),
-            role: field("cargo_adicional"),
-            email: field("email_adicional"),
-            telephone: digits(field("telefone_adicional")),
-          }
-        : undefined,
-      receiveEmail: data.get("autoriza_email") === "sim",
-      receiveWhatsapp: data.get("autoriza_whatsapp") === "sim",
-    });
+    await retry(() =>
+      sendPreCadastroNotification({
+        company: field("empresa"),
+        cnpj: normalizeCnpj(field("cnpj")),
+        principal: {
+          name: field("responsavel"),
+          role: field("cargo"),
+          email: field("email"),
+          telephone: digits(field("telefone")),
+        },
+        additional: hasAdditionalResponsible(data)
+          ? {
+              name: field("nome_adicional"),
+              role: field("cargo_adicional"),
+              email: field("email_adicional"),
+              telephone: digits(field("telefone_adicional")),
+            }
+          : undefined,
+        receiveEmail: data.get("autoriza_email") === "sim",
+        receiveWhatsapp: data.get("autoriza_whatsapp") === "sim",
+      }),
+    );
   } catch (error) {
-    console.error("Falha ao enviar o aviso do pré-cadastro:", error);
+    console.error(
+      "Falha ao enviar o aviso do pré-cadastro após 3 tentativas:",
+      error,
+    );
   }
 
   return Response.json({ ok: true });
