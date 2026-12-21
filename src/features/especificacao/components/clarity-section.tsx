@@ -1,6 +1,5 @@
 import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
-import { Kicker } from "./kicker";
 import { editorialTitle, paragraph } from "./text-styles";
 
 export function ClaritySection() {
@@ -11,7 +10,6 @@ export function ClaritySection() {
       className="md:pt-espaco-16"
     >
       <div className="mx-auto flex max-w-[70ch] flex-col items-center gap-espaco-6 text-center">
-        <Kicker />
         <p data-reveal className={`${editorialTitle} max-w-[26ch]`}>
           Mais clareza sobre seus resultados.
           <br />
