@@ -1,11 +1,10 @@
 import { PlanCard, PlanGrid } from "@/components/plans";
 import { Section } from "@/components/section";
 import { plans } from "../api/planos-data";
-import { secao } from "./planos-styles";
 
 export function PlanosListaSection() {
   return (
-    <Section aria-labelledby="h-planos" className={secao}>
+    <Section aria-labelledby="h-planos" spacing="compacto">
       <h2
         data-reveal
         id="h-planos"

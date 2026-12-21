@@ -1,9 +1,9 @@
 import { Section } from "@/components/section";
-import { frase, paragrafo, secao, subtitulo } from "./planos-styles";
+import { frase, paragrafo, subtitulo } from "./planos-styles";
 
 export function PlanosExperimenteSection() {
   return (
-    <Section tone="profundo" aria-labelledby="h-experimente" className={secao}>
+    <Section tone="profundo" aria-labelledby="h-experimente" spacing="compacto">
       <div className="grid items-start gap-espaco-6 md:grid-cols-2 md:gap-espaco-12">
         <div data-reveal className="flex flex-col gap-espaco-4">
           <span

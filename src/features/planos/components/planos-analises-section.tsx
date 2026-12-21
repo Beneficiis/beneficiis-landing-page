@@ -1,9 +1,9 @@
 import { Section } from "@/components/section";
-import { frase, paragrafo, secao } from "./planos-styles";
+import { frase, paragrafo } from "./planos-styles";
 
 export function PlanosAnalisesSection() {
   return (
-    <Section aria-labelledby="h-naousadas" className={secao}>
+    <Section aria-labelledby="h-naousadas" spacing="compacto">
       <div className="mx-auto flex max-w-215 flex-col items-center gap-espaco-4 text-center">
         <h2 data-reveal id="h-naousadas" className="m-0 h1">
           E se você não utilizar todas as suas análises?

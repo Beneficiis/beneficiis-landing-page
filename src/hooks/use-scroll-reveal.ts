@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 
-const STAGGER_MS = 60;
+const STAGGER_MS = 50;
 const MAX_DELAY_MS = 240;
 const CLEANUP_MS = 1800;
 
@@ -67,7 +67,7 @@ export function useScrollReveal() {
           timers.push(window.setTimeout(() => reset(element), CLEANUP_MS));
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
 
     for (const element of originalInert.keys()) observer.observe(element);

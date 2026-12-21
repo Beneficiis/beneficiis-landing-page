@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { ArrowIcon } from "./arrow-icon";
 
 export type ButtonVariant =
   | "primaria"
@@ -8,13 +9,13 @@ export type ButtonVariant =
   | "destrutiva"
   | "texto"
   | "texto-destaque";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const base =
-  "cursor-pointer inline-flex items-center justify-center gap-espaco-2 whitespace-nowrap font-sans font-semibold transition-[background-color,border-color,color,transform] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45";
+  "cursor-pointer inline-flex items-center justify-center gap-espaco-2 whitespace-nowrap font-sans font-semibold transition-[background-color,border-color,color,translate] duration-160 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-45";
 
 /** Variantes com fundo: caixa com borda e raio do design system. */
-const box = "rounded-md border border-transparent";
+const box = "rounded-md border border-transparent ease-abrir";
 
 /**
  * Variantes de texto: sem fundo, com sublinhado que cresce da esquerda no
@@ -39,12 +40,14 @@ const sizes: Record<ButtonSize, string> = {
   sm: "rotulo h-8 px-espaco-3",
   md: "h-10 px-espaco-4 text-sm",
   lg: "h-12 px-espaco-6 text-base",
+  xl: "h-14 gap-2.5 px-espaco-6 text-base md:px-espaco-12",
 };
 
 const textSizes: Record<ButtonSize, string> = {
   sm: "rotulo h-8",
   md: "h-10 text-sm",
   lg: "h-12 text-lg",
+  xl: "h-14 text-lg",
 };
 
 type StyleProps = {
@@ -66,26 +69,6 @@ function buttonClasses({
   return `${base} ${variants[variant]} ${sizeClasses} ${className}`.trim();
 }
 
-function Arrow({ size }: { size: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="flex-none transition-transform duration-400 ease-sublinhado group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5"
-    >
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
-}
-
 /** Conteúdo do botão: as variantes de texto ganham a seta no fim. */
 function content(
   variant: ButtonVariant,
@@ -96,7 +79,9 @@ function content(
   return (
     <>
       {children}
-      <Arrow size={variant === "texto-destaque" || size === "sm" ? 16 : 18} />
+      <ArrowIcon
+        size={variant === "texto-destaque" || size === "sm" ? 16 : 18}
+      />
     </>
   );
 }

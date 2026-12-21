@@ -24,7 +24,7 @@ export function PlanCard({
   return (
     <li
       {...props}
-      className={`ease-abrir row-span-6 grid grid-rows-subgrid gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0 ${className}`.trim()}
+      className={`relative row-span-6 grid grid-rows-subgrid gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,translate] duration-200 ease-abrir after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-0.75 hover:-translate-y-0.75 hover:border-destaque/40 hover:after:pointer-events-auto motion-reduce:hover:translate-y-0 ${className}`.trim()}
     >
       <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
         {name}

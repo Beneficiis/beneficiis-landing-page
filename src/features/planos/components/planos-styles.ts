@@ -5,5 +5,3 @@ export const subtitulo =
   "m-0 font-display text-lg leading-[26px] font-medium text-texto sm:text-xl sm:leading-7";
 
 export const paragrafo = "m-0 corpo-lg text-texto-suave";
-
-export const secao = "md:py-espaco-16!";

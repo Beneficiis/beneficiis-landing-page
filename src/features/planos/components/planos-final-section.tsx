@@ -1,14 +1,14 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/arrow-icon";
 import { ButtonLink } from "@/components/button";
 import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
 import { nextLinks } from "../api/planos-data";
-import { ArrowIcon } from "./arrow-icon";
-import { paragrafo, secao } from "./planos-styles";
+import { paragrafo } from "./planos-styles";
 
 export function PlanosFinalSection() {
   return (
-    <Section aria-labelledby="h-fim" className={secao}>
+    <Section aria-labelledby="h-fim" spacing="compacto">
       <div className="grid items-start gap-espaco-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] md:gap-espaco-16">
         <div className="flex max-w-[52ch] flex-col items-start gap-espaco-3 max-md:max-w-none max-md:items-stretch">
           <h2
@@ -29,8 +29,8 @@ export function PlanosFinalSection() {
           <ButtonLink
             data-reveal
             href={preCadastro.href}
-            size="lg"
-            className="group mt-espaco-3 h-14 gap-2.5 px-espaco-12 max-md:self-start max-md:px-espaco-6 max-sm:w-full max-sm:self-stretch"
+            size="xl"
+            className="group mt-espaco-3 max-md:self-start max-sm:w-full max-sm:self-stretch"
           >
             {preCadastro.label}
             <ArrowIcon />
