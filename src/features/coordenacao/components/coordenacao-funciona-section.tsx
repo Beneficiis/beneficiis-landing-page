@@ -1,6 +1,7 @@
 import { NumberedCard, NumberedCardGrid } from "@/components/numbered-card";
 import { Section } from "@/components/section";
 import { elementos } from "../api/coordenacao-data";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 /** "Como funciona o Serviço de Coordenação?" */
 export function CoordenacaoFuncionaSection() {
@@ -12,10 +13,12 @@ export function CoordenacaoFuncionaSection() {
       <div className="flex flex-col gap-espaco-12">
         <div className="flex flex-col gap-espaco-3">
           <h2 data-reveal id="h-funciona" className="m-0 h1">
-            Como funciona o Serviço de Coordenação?
+            <Traduzir>Como funciona o Serviço de Coordenação?</Traduzir>
           </h2>
           <p data-reveal className="m-0 corpo-lg text-texto-suave">
-            A BENEFICIIS analisa três elementos fundamentais da operação:
+            <Traduzir>
+              A BENEFICIIS analisa três elementos fundamentais da operação:
+            </Traduzir>
           </p>
         </div>
         <NumberedCardGrid>

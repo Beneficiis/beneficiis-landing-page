@@ -5,6 +5,7 @@ import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { botaoPreCadastro } from "./coordenacao-styles";
+import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
 const textoDisplay = "m-0 corpo-lg font-display text-texto";
 const cardTitulo =
@@ -18,46 +19,90 @@ export function CoordenacaoEstruturasSection() {
       <div className="flex flex-col items-center gap-espaco-12">
         <div className="flex w-full max-w-250 flex-col items-center gap-espaco-6 text-center md:gap-espaco-16">
           <h2 data-reveal id="h-estruturas" className="m-0 max-w-[22ch] h1">
-            Soluções para diferentes estruturas de operação.
+            <Traduzir>
+              Soluções para diferentes estruturas de operação.
+            </Traduzir>
           </h2>
           <div className="grid w-full grid-cols-1 gap-espaco-4 text-left md:grid-cols-2 md:gap-espaco-12">
             <p data-reveal className={textoDisplay}>
-              Sua empresa possui uma <Realce>única unidade</Realce> de produção
-              ou armazenagem? Ou administra <Realce>diferentes unidades</Realce>
-              , fornecedores e destinos?
+              <PorIdioma
+                pt={
+                  <>
+                    Sua empresa possui uma <Realce>única unidade</Realce> de
+                    produção ou armazenagem?
+                  </>
+                }
+                en={
+                  <>
+                    Does your company have a single{" "}
+                    <Realce>production or storage unit</Realce>?
+                  </>
+                }
+              />{" "}
+              <Traduzir>
+                Ou administra{" "}
+                <Realce>
+                  <Traduzir>diferentes unidades</Traduzir>
+                </Realce>
+                , fornecedores e destinos?
+              </Traduzir>
             </p>
             <p data-reveal className={textoDisplay}>
-              O Serviço de Coordenação possui{" "}
-              <Realce>seis configurações de análise</Realce>, organizadas
-              conforme as <Realce>relações entre os lugares</Realce> envolvidos.
+              <Traduzir>
+                O Serviço de Coordenação possui{" "}
+                <Realce>
+                  <Traduzir>seis configurações de análise</Traduzir>
+                </Realce>
+                , organizadas conforme as{" "}
+                <Realce>
+                  <Traduzir>relações entre os lugares</Traduzir>
+                </Realce>{" "}
+                envolvidos.
+              </Traduzir>
             </p>
           </div>
         </div>
         <ul className="m-0 grid w-full max-w-250 list-none grid-cols-1 gap-espaco-6 p-0 md:grid-cols-2">
           <Card data-reveal as="li" className="p-espaco-6 md:p-espaco-8">
             <h3 className={cardTitulo}>
-              Para empresas com <Realce>uma unidade</Realce>
+              <Traduzir>
+                Para empresas com{" "}
+                <Realce>
+                  <Traduzir>uma unidade</Traduzir>
+                </Realce>
+              </Traduzir>
             </h3>
             <div className="mt-espaco-1 flex flex-col gap-espaco-3 border-t border-borda pt-espaco-4">
               <p className={cardTexto}>
-                As análises podem considerar diferentes fornecedores que
-                abastecem uma mesma unidade ou diferentes destinos que recebem
-                seus produtos.
+                <Traduzir>
+                  As análises podem considerar diferentes fornecedores que
+                  abastecem uma mesma unidade ou diferentes destinos que recebem
+                  seus produtos.
+                </Traduzir>
               </p>
             </div>
           </Card>
           <Card data-reveal as="li" className="p-espaco-6 md:p-espaco-8">
             <h3 className={cardTitulo}>
-              Para empresas com <Realce>duas ou mais unidades</Realce>
+              <Traduzir>
+                Para empresas com{" "}
+                <Realce>
+                  <Traduzir>duas ou mais unidades</Traduzir>
+                </Realce>
+              </Traduzir>
             </h3>
             <div className="mt-espaco-1 flex flex-col gap-espaco-3 border-t border-borda pt-espaco-4">
               <p className={cardTexto}>
-                As ferramentas permitem coordenar múltiplos fornecedores,
-                unidades de produção ou armazenagem e locais receptores.
+                <Traduzir>
+                  As ferramentas permitem coordenar múltiplos fornecedores,
+                  unidades de produção ou armazenagem e locais receptores.
+                </Traduzir>
               </p>
               <p className={cardTexto}>
-                É possível analisar toda a estrutura ou concentrar a avaliação
-                em relações específicas.
+                <Traduzir>
+                  É possível analisar toda a estrutura ou concentrar a avaliação
+                  em relações específicas.
+                </Traduzir>
               </p>
             </div>
           </Card>
@@ -66,16 +111,18 @@ export function CoordenacaoEstruturasSection() {
           data-reveal
           className="m-0 max-w-[64ch] text-center corpo-lg text-texto"
         >
-          Se a sua empresa possui uma ou várias unidades, as configurações
-          permitem analisar diferentes relações de compra, produção, armazenagem
-          e distribuição.
+          <Traduzir>
+            Se a sua empresa possui uma ou várias unidades, as configurações
+            permitem analisar diferentes relações de compra, produção,
+            armazenagem e distribuição.
+          </Traduzir>
         </p>
         <ButtonLink
           href={preCadastro.href}
           size="lg"
           className={botaoPreCadastro}
         >
-          {preCadastro.label}
+          <Traduzir>{preCadastro.label}</Traduzir>
           <ArrowIcon />
         </ButtonLink>
       </div>

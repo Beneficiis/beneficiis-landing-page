@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { informacoes } from "../api/coordenacao-data";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 /** Véu da direita para a esquerda: o texto fica à direita, sobre o escuro. */
 const desktopVeil =
@@ -43,11 +44,13 @@ export function CoordenacaoIntegradaSection() {
         <div className="flex flex-col gap-espaco-6 md:ml-auto md:max-w-150">
           <div className="flex flex-col gap-espaco-4">
             <h2 data-reveal id="h-integrada" className="m-0 h1">
-              Uma visão integrada de toda a operação
+              <Traduzir>Uma visão integrada de toda a operação</Traduzir>
             </h2>
             <p data-reveal className="m-0 corpo-lg text-texto">
-              Ao conectar fornecedores, unidades e destinos, a BENEFICIIS
-              considera quatro informações essenciais:
+              <Traduzir>
+                Ao conectar fornecedores, unidades e destinos, a BENEFICIIS
+                considera quatro informações essenciais:
+              </Traduzir>
             </p>
           </div>
           <ul
@@ -60,13 +63,17 @@ export function CoordenacaoIntegradaSection() {
                   aria-hidden="true"
                   className="mt-[9px] size-2 flex-none rounded-full bg-destaque"
                 />
-                <span>{item}</span>
+                <span>
+                  <Traduzir>{item}</Traduzir>
+                </span>
               </li>
             ))}
           </ul>
           <p data-reveal className="m-0 corpo-lg text-texto">
-            O resultado é uma análise integrada que permite identificar
-            alternativas para reduzir o custo total da empresa.
+            <Traduzir>
+              O resultado é uma análise integrada que permite identificar
+              alternativas para reduzir o custo total da empresa.
+            </Traduzir>
           </p>
         </div>
       </div>

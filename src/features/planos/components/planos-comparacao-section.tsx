@@ -1,6 +1,7 @@
 import { PlansTable } from "@/components/plans";
 import { Section } from "@/components/section";
 import { compareRows, plans } from "../api/planos-data";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 export function PlanosComparacaoSection() {
   return (
@@ -10,7 +11,7 @@ export function PlanosComparacaoSection() {
         id="h-compare"
         className="m-0 mb-espaco-6 h1 sm:mb-espaco-8"
       >
-        Compare os planos
+        <Traduzir>Compare os planos</Traduzir>
       </h2>
       <div data-reveal>
         <PlansTable
@@ -21,8 +22,10 @@ export function PlanosComparacaoSection() {
         />
       </div>
       <p className="m-0 mt-espaco-6 text-texto-suave">
-        Os planos com renovação automática poderão ser cancelados a qualquer
-        momento.
+        <Traduzir>
+          Os planos com renovação automática poderão ser cancelados a qualquer
+          momento.
+        </Traduzir>
       </p>
     </Section>
   );

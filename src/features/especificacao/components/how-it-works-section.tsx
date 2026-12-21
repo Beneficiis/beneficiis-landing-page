@@ -1,6 +1,7 @@
 import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 import { paragraph, sectionHeader } from "./text-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const analyses = [
   {
@@ -25,11 +26,13 @@ export function HowItWorksSection() {
       <div className="flex flex-col gap-espaco-12">
         <div className={sectionHeader}>
           <h2 data-reveal id="h-how-it-works" className="m-0 h1">
-            Como funciona o Serviço de Especificação?
+            <Traduzir>Como funciona o Serviço de Especificação?</Traduzir>
           </h2>
           <p data-reveal className={`${paragraph} max-w-[64ch]`}>
-            A ferramenta unifica informações econômicas de diferentes produtos
-            ou espaços da sua empresa em um motor de cálculo próprio.
+            <Traduzir>
+              A ferramenta unifica informações econômicas de diferentes produtos
+              ou espaços da sua empresa em um motor de cálculo próprio.
+            </Traduzir>
           </p>
         </div>
         <div className="flex flex-col gap-espaco-8">
@@ -37,7 +40,7 @@ export function HowItWorksSection() {
             {analyses.map(({ title, paragraphs }) => (
               <Card as="li" data-reveal key={title}>
                 <h3 className="m-0 font-display text-xl leading-7 font-medium text-titulo-destaque">
-                  {title}
+                  <Traduzir>{title}</Traduzir>
                 </h3>
                 {paragraphs.map((text, index) => (
                   <p
@@ -48,7 +51,7 @@ export function HowItWorksSection() {
                         : ""
                     }`}
                   >
-                    {text}
+                    <Traduzir>{text}</Traduzir>
                   </p>
                 ))}
               </Card>
@@ -59,18 +62,22 @@ export function HowItWorksSection() {
               data-reveal
               className="m-0 max-w-[16ch] font-display text-[22px] leading-7 font-medium text-titulo-destaque"
             >
-              Resultados que orientam melhorias
+              <Traduzir>Resultados que orientam melhorias</Traduzir>
             </h3>
             <div data-reveal className="flex flex-col gap-espaco-4">
               <p className={paragraph}>
-                Além de apresentar os índices de ineficiência econômica, a
-                ferramenta fornece valores de referência de custos, despesas,
-                preços ou receitas necessários para atingir a máxima eficiência
-                econômica.
+                <Traduzir>
+                  Além de apresentar os índices de ineficiência econômica, a
+                  ferramenta fornece valores de referência de custos, despesas,
+                  preços ou receitas necessários para atingir a máxima
+                  eficiência econômica.
+                </Traduzir>
               </p>
               <p className={paragraph}>
-                Esses resultados ajudam a estabelecer metas e identificar onde
-                ações corretivas podem ser necessárias.
+                <Traduzir>
+                  Esses resultados ajudam a estabelecer metas e identificar onde
+                  ações corretivas podem ser necessárias.
+                </Traduzir>
               </p>
             </div>
           </div>

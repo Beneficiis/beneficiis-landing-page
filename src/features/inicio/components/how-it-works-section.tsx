@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/button";
 import { NumberedCard, NumberedCardGrid } from "@/components/numbered-card";
 import { Section } from "@/components/section";
 import { responsiveLinkClass } from "./responsive-link";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const steps = [
   {
@@ -23,7 +24,9 @@ export function HowItWorksSection() {
     <Section aria-labelledby="h-how-it-works" className="md:py-espaco-32!">
       <div className="flex flex-col gap-espaco-12">
         <h2 data-reveal id="h-how-it-works" className="max-w-161 h1">
-          Como transformamos informações em decisões melhores?
+          <Traduzir>
+            Como transformamos informações em decisões melhores?
+          </Traduzir>
         </h2>
         <NumberedCardGrid>
           {steps.map(({ title, text }, i) => (
@@ -40,7 +43,9 @@ export function HowItWorksSection() {
             data-reveal
             className="m-0 max-w-[40ch] font-display text-lg leading-[26px] font-medium text-titulo-destaque sm:text-[22px] sm:leading-[30px]"
           >
-            Porque decidir melhor começa por compreender o todo.
+            <Traduzir>
+              Porque decidir melhor começa por compreender o todo.
+            </Traduzir>
           </p>
           <ButtonLink
             href="/planos"
@@ -48,7 +53,7 @@ export function HowItWorksSection() {
             size="lg"
             className={responsiveLinkClass}
           >
-            Conheça nossos planos
+            <Traduzir>Conheça nossos planos</Traduzir>
           </ButtonLink>
         </div>
       </div>

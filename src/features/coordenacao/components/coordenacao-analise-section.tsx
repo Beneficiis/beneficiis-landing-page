@@ -1,6 +1,7 @@
 import { Realce } from "@/components/frase-realce";
 import { ganhos } from "../api/coordenacao-data";
 import { risco } from "./coordenacao-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 /** "Todas as variáveis em uma só análise." (`.ajuda-ed`) */
 export function CoordenacaoAnaliseSection() {
@@ -14,20 +15,29 @@ export function CoordenacaoAnaliseSection() {
           <div className="flex flex-col gap-espaco-4">
             <span aria-hidden="true" className={risco} />
             <h2 data-reveal id="h-analise" className="m-0 display text-texto">
-              Todas as variáveis{" "}
-              <Realce tone="titulo">em uma só análise.</Realce>
+              <Traduzir>
+                Todas as variáveis{" "}
+                <Realce tone="titulo">
+                  <Traduzir>em uma só análise.</Traduzir>
+                </Realce>
+              </Traduzir>
             </h2>
           </div>
           <div className="flex max-w-[56ch] flex-col gap-espaco-4">
             <p data-reveal className="m-0 corpo-lg text-texto-suave">
-              Mas como identificar a alternativa mais econômica quando
-              diferentes fornecedores, unidades, rotas e custos precisam ser
-              considerados ao mesmo tempo?
+              <Traduzir>
+                Mas como identificar a alternativa mais econômica quando
+                diferentes fornecedores, unidades, rotas e custos precisam ser
+                considerados ao mesmo tempo?
+              </Traduzir>
             </p>
             <p data-reveal className="m-0 corpo-lg text-texto-suave">
-              A BENEFICIIS integra essas informações por meio de ferramentas
-              próprias de análise, permitindo identificar as melhores
-              alternativas econômicas para coordenar a produção e a armazenagem.
+              <Traduzir>
+                A BENEFICIIS integra essas informações por meio de ferramentas
+                próprias de análise, permitindo identificar as melhores
+                alternativas econômicas para coordenar a produção e a
+                armazenagem.
+              </Traduzir>
             </p>
           </div>
         </div>
@@ -46,7 +56,9 @@ export function CoordenacaoAnaliseSection() {
               <span aria-hidden="true" className="inline-flex text-destaque">
                 {icon}
               </span>
-              <p className="m-0 titulo text-texto">{text}</p>
+              <p className="m-0 titulo text-texto">
+                <Traduzir>{text}</Traduzir>
+              </p>
             </li>
           ))}
         </ul>

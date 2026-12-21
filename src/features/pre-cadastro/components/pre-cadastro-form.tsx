@@ -8,6 +8,11 @@ import { Checkbox, Field } from "@/components/field";
 import { formatCnpj, formatPhone } from "@/utils/masks";
 import { usePreCadastroForm } from "../hooks/use-pre-cadastro-form";
 import { PrivacyPolicy } from "./privacy-policy";
+import {
+  PorIdioma,
+  Traduzir,
+  useTraduzir,
+} from "@/features/idioma/components/traduzir";
 
 const lgpdNotice =
   "Os dados fornecidos serão utilizados para o pré-cadastro, a comunicação sobre o lançamento da plataforma e a disponibilização do acesso gratuito. Mediante autorização, os dados do responsável principal também poderão ser utilizados para o envio de newsletters, informações institucionais e conteúdos explicativos e comerciais sobre os serviços da BENEFICIIS. O tratamento observará a Lei nº 13.709/2018, a Lei Geral de Proteção de Dados Pessoais (LGPD).";
@@ -62,6 +67,7 @@ function ChevronIcon() {
 }
 
 function LgpdInfo() {
+  const t = useTraduzir();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -78,7 +84,7 @@ function LgpdInfo() {
     <span ref={ref} className="relative inline-flex normal-case">
       <button
         type="button"
-        aria-label="Como os dados pessoais serão usados"
+        aria-label={t("Como os dados pessoais serão usados")}
         aria-expanded={open}
         aria-controls="pc-tip-lgpd"
         onClick={() => setOpen((v) => !v)}
@@ -101,7 +107,7 @@ function LgpdInfo() {
             : "pointer-events-none invisible translate-y-1 opacity-0"
         }`}
       >
-        {lgpdNotice}
+        <Traduzir>{lgpdNotice}</Traduzir>
       </span>
     </span>
   );
@@ -124,13 +130,28 @@ export function PreCadastroForm() {
   if (company !== null) {
     return (
       <Panel as="div" role="status" className="min-w-0 items-start">
-        <h2 className="m-0 h2">Pré-cadastro enviado</h2>
+        <h2 className="m-0 h2">
+          <Traduzir>Pré-cadastro enviado</Traduzir>
+        </h2>
         <p className="m-0 corpo-lg text-texto-suave">
-          Recebemos os dados da {company || "sua empresa"}. Vamos avisar sobre o
-          lançamento da plataforma pelo e-mail informado.
+          <PorIdioma
+            pt={
+              <>
+                Recebemos os dados da {company || "sua empresa"}. Vamos avisar
+                sobre o lançamento da plataforma pelo e-mail informado.
+              </>
+            }
+            en={
+              <>
+                We have received the details for {company || "your company"}. We
+                will notify you about the platform launch at the e-mail
+                provided.
+              </>
+            }
+          />
         </p>
         <ButtonLink href="/" variant="secundaria">
-          Retorne à página inicial
+          <Traduzir>Retorne à página inicial</Traduzir>
         </ButtonLink>
       </Panel>
     );
@@ -145,7 +166,7 @@ export function PreCadastroForm() {
         className="flex flex-col gap-espaco-6"
       >
         <h2 id="h-form" className="m-0 h2">
-          Formulário de pré-cadastro
+          <Traduzir>Formulário de pré-cadastro</Traduzir>
         </h2>
 
         {errorList.length > 0 && (
@@ -156,7 +177,7 @@ export function PreCadastroForm() {
             className="rounded-md border border-erro bg-erro-fundo px-espaco-6 py-espaco-4 text-texto outline-none"
           >
             <h3 id="h-erros" className="m-0 mb-espaco-2 titulo">
-              Confira os campos destacados
+              <Traduzir>Confira os campos destacados</Traduzir>
             </h3>
             <ul className="m-0 flex list-disc flex-col gap-espaco-1 pl-5">
               {errorList.map(([field, msg]) => (
@@ -167,7 +188,7 @@ export function PreCadastroForm() {
                     }
                     className="text-erro"
                   >
-                    {msg}
+                    <Traduzir>{msg}</Traduzir>
                   </a>
                 </li>
               ))}
@@ -176,7 +197,9 @@ export function PreCadastroForm() {
         )}
 
         <fieldset className={group}>
-          <legend className={groupTitle}>Dados da empresa</legend>
+          <legend className={groupTitle}>
+            <Traduzir>Dados da empresa</Traduzir>
+          </legend>
           <div
             className={`${grid} sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]`}
           >
@@ -208,7 +231,9 @@ export function PreCadastroForm() {
           <legend
             className={`${groupTitle} flex items-center justify-between gap-espaco-3`}
           >
-            <span>Responsável principal</span>
+            <span>
+              <Traduzir>Responsável principal</Traduzir>
+            </span>
             <LgpdInfo />
           </legend>
           <div className={grid}>
@@ -264,7 +289,7 @@ export function PreCadastroForm() {
           onToggle={(e) => setAdditionalOpen(e.currentTarget.open)}
         >
           <summary className="inline-flex min-h-11 list-none items-center gap-espaco-2 font-sans font-semibold text-texto marker:content-none [&::-webkit-details-marker]:hidden">
-            Adicionar responsável adicional (opcional)
+            <Traduzir>Adicionar responsável adicional (opcional)</Traduzir>
             <ChevronIcon />
           </summary>
           <div className={`${grid} mt-espaco-4`}>
@@ -317,25 +342,31 @@ export function PreCadastroForm() {
         <div className="flex flex-col gap-espaco-4">
           <fieldset className="m-0 flex min-w-0 flex-col gap-espaco-3 rounded-md border-0 bg-superficie-2 p-espaco-6">
             <legend className="float-left mb-espaco-3 w-full p-0 font-sans text-base leading-6 font-semibold text-texto">
-              Autorizações para recebimento de conteúdos
+              <Traduzir>Autorizações para recebimento de conteúdos</Traduzir>
             </legend>
             <div className="clear-both flex flex-col gap-espaco-3">
               <Checkbox name="autoriza_email" value="sim">
-                Autorizo o recebimento de conteúdos informativos e comerciais da
-                BENEFICIIS por e-mail.
+                <Traduzir>
+                  Autorizo o recebimento de conteúdos informativos e comerciais
+                  da BENEFICIIS por e-mail.
+                </Traduzir>
               </Checkbox>
               <Checkbox name="autoriza_whatsapp" value="sim">
-                Autorizo o recebimento de conteúdos informativos e comerciais da
-                BENEFICIIS pelo WhatsApp.
+                <Traduzir>
+                  Autorizo o recebimento de conteúdos informativos e comerciais
+                  da BENEFICIIS pelo WhatsApp.
+                </Traduzir>
               </Checkbox>
             </div>
           </fieldset>
           <p className="m-0 px-espaco-2 legenda text-[12px] leading-[18px] text-texto-suave">
-            As autorizações são facultativas, não condicionam o pré-cadastro,
-            aplicam-se apenas ao responsável principal e podem ser revogadas a
-            qualquer momento. As caixas são apresentadas desmarcadas, sendo
-            necessária a marcação pelo usuário para que a autorização seja
-            válida.
+            <Traduzir>
+              As autorizações são facultativas, não condicionam o pré-cadastro,
+              aplicam-se apenas ao responsável principal e podem ser revogadas a
+              qualquer momento. As caixas são apresentadas desmarcadas, sendo
+              necessária a marcação pelo usuário para que a autorização seja
+              válida.
+            </Traduzir>
           </p>
         </div>
 
@@ -359,7 +390,7 @@ export function PreCadastroForm() {
                 onClick={() => setPolicyOpen(true)}
                 className="font-semibold text-titulo-destaque underline underline-offset-3 hover:decoration-2"
               >
-                Política de Privacidade
+                <Traduzir>Política de Privacidade</Traduzir>
               </button>
               .{" "}
               <span aria-hidden="true" className="font-semibold text-erro">
@@ -372,17 +403,19 @@ export function PreCadastroForm() {
                 role="alert"
                 className="pl-8 legenda text-erro"
               >
-                {errors.politica}
+                <Traduzir>{errors.politica}</Traduzir>
               </span>
             )}
           </div>
           {submitError && (
             <p role="alert" className="m-0 corpo-sm text-erro">
-              {submitError}
+              <Traduzir>{submitError}</Traduzir>
             </p>
           )}
           <Button type="submit" size="lg" className="w-full" disabled={sending}>
-            {sending ? "Enviando..." : "Fazer pré-cadastro"}
+            <Traduzir>
+              {sending ? "Enviando..." : "Fazer pré-cadastro"}
+            </Traduzir>
           </Button>
         </div>
       </form>

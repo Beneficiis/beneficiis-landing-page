@@ -2,6 +2,8 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useTraduzir } from "@/features/idioma/components/traduzir";
+import { useIdioma } from "@/features/idioma/hooks/use-idioma";
 
 export type CarouselSlide = {
   image?: string | StaticImageData;
@@ -26,6 +28,8 @@ export function HeroCarousel({
   slides,
   interval = 9000,
 }: HeroCarouselProps) {
+  const t = useTraduzir();
+  const idioma = useIdioma();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(true);
@@ -60,7 +64,7 @@ export function HeroCarousel({
   return (
     <section
       aria-roledescription="carrossel"
-      aria-label={label}
+      aria-label={t(label)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative isolate grid overflow-hidden bg-fundo"
@@ -70,7 +74,11 @@ export function HeroCarousel({
           key={i}
           role="group"
           aria-roledescription="slide"
-          aria-label={`Slide ${i + 1} de ${count}`}
+          aria-label={
+            idioma === "en"
+              ? `Slide ${i + 1} of ${count}`
+              : `Slide ${i + 1} de ${count}`
+          }
           aria-hidden={active !== i}
           inert={active !== i}
           className={`relative z-1 flex flex-col [grid-area:1/1] md:items-center md:pb-22 ${
@@ -112,7 +120,7 @@ export function HeroCarousel({
         <div className="wrap flex items-center gap-espaco-2">
           <button
             type="button"
-            aria-label="Slide anterior"
+            aria-label={t("Slide anterior")}
             onClick={() => go(active - 1)}
             className={`${arrow} pointer-events-auto max-md:order-2`}
           >
@@ -120,14 +128,18 @@ export function HeroCarousel({
           </button>
           <div
             role="group"
-            aria-label="Escolher slide"
+            aria-label={t("Escolher slide")}
             className="flex items-center gap-0.5 max-md:order-1 max-md:mr-auto"
           >
             {slides.map((_, i) => (
               <button
                 key={i}
                 type="button"
-                aria-label={`Ir para o slide ${i + 1}`}
+                aria-label={
+                  idioma === "en"
+                    ? `Go to slide ${i + 1}`
+                    : `Ir para o slide ${i + 1}`
+                }
                 aria-current={active === i}
                 onClick={() => go(i)}
                 className="pointer-events-auto flex h-11 min-w-7 cursor-pointer items-center justify-center"
@@ -155,7 +167,7 @@ export function HeroCarousel({
           </div>
           <button
             type="button"
-            aria-label="Próximo slide"
+            aria-label={t("Próximo slide")}
             onClick={() => go(active + 1)}
             className={`${arrow} pointer-events-auto max-md:order-3`}
           >

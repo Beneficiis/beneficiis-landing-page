@@ -6,6 +6,7 @@ import {
   SlidersIcon,
   TargetIcon,
 } from "./icons";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const benefits = [
   {
@@ -40,7 +41,7 @@ export function BenefitsSection() {
     <Section tone="profundo" aria-labelledby="h-benefits">
       <div className="flex flex-col gap-espaco-12">
         <h2 data-reveal id="h-benefits" className="m-0 h1">
-          Quais benefícios sua empresa pode obter?
+          <Traduzir>Quais benefícios sua empresa pode obter?</Traduzir>
         </h2>
         <ul className="m-0 grid list-none grid-cols-1 p-0 md:grid-cols-2 md:gap-x-espaco-16">
           {benefits.map(({ icon, title, text }) => (
@@ -57,10 +58,12 @@ export function BenefitsSection() {
                   {icon}
                 </span>
                 <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
-                  {title}
+                  <Traduzir>{title}</Traduzir>
                 </h3>
               </div>
-              <p className="m-0 max-w-[48ch] text-texto-suave">{text}</p>
+              <p className="m-0 max-w-[48ch] text-texto-suave">
+                <Traduzir>{text}</Traduzir>
+              </p>
             </li>
           ))}
         </ul>

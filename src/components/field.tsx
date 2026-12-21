@@ -1,4 +1,7 @@
+"use client";
+
 import type { ComponentProps, ReactNode } from "react";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 
 type FieldProps = Omit<ComponentProps<"input">, "id"> & {
   id: string;
@@ -22,9 +25,11 @@ export function Field({
   help,
   prefix,
   required,
+  placeholder,
   className = "",
   ...props
 }: FieldProps) {
+  const t = useTraduzir();
   const messageId = `${id}-msg`;
   const message = error ?? help;
 
@@ -34,7 +39,7 @@ export function Field({
         htmlFor={id}
         className={`rotulo ${error ? "text-erro" : "text-texto"}`}
       >
-        {label}
+        <Traduzir>{label}</Traduzir>
         {required && (
           <span aria-hidden="true" className="ml-1 text-erro">
             *
@@ -59,6 +64,7 @@ export function Field({
           aria-required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
+          placeholder={placeholder && t(placeholder)}
           className="h-full min-w-0 flex-1 border-0 bg-campo-fundo px-espaco-3 text-sm leading-[22px] text-texto outline-none placeholder:text-texto-sutil"
           {...props}
         />
@@ -69,7 +75,7 @@ export function Field({
           role={error ? "alert" : undefined}
           className={`m-0 legenda ${error ? "text-erro" : "text-texto-sutil"}`}
         >
-          {message}
+          <Traduzir>{message}</Traduzir>
         </p>
       )}
     </div>
@@ -91,7 +97,9 @@ export function Checkbox({
         className="mt-0.5 size-5 flex-none cursor-pointer accent-destaque"
         {...props}
       />
-      <span>{children}</span>
+      <span>
+        <Traduzir>{children}</Traduzir>
+      </span>
     </label>
   );
 }

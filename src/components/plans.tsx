@@ -1,4 +1,7 @@
+"use client";
+
 import type { ComponentProps } from "react";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 
 type PlanCardProps = Omit<ComponentProps<"li">, "children"> & {
   name: string;
@@ -34,21 +37,23 @@ export function PlanCard({
           {amount}
         </span>
         <span className="text-[15px] leading-5 font-medium text-texto-suave">
-          {unit}
+          <Traduzir>{unit}</Traduzir>
         </span>
       </p>
       <p className="m-0 text-[13px] leading-[19px] font-semibold text-texto">
-        {period}
+        <Traduzir>{period}</Traduzir>
       </p>
       <p className="m-0 text-[13px] leading-[18px] text-texto-sutil">
-        {renewal}
+        <Traduzir>{renewal}</Traduzir>
       </p>
       <div aria-hidden="true" className="h-px w-full bg-borda" />
       <div className="flex flex-col gap-espaco-2">
         <p className="m-0 text-sm leading-5 font-semibold text-texto">
-          {tagline}
+          <Traduzir>{tagline}</Traduzir>
         </p>
-        <p className="m-0 corpo-sm text-texto-suave">{description}</p>
+        <p className="m-0 corpo-sm text-texto-suave">
+          <Traduzir>{description}</Traduzir>
+        </p>
       </div>
     </li>
   );
@@ -80,25 +85,30 @@ export function PlansTable({
   columns,
   rows,
 }: PlansTableProps) {
+  const t = useTraduzir();
   const fundo = tone === "fundo" ? "var(--fundo)" : "var(--fundo-profundo)";
   return (
     <div>
       <div
         role="region"
-        aria-label={caption}
+        aria-label={t(caption)}
         tabIndex={0}
         className="rolagem-amarela w-full overflow-x-auto"
         style={{ ["--tabela-fundo" as string]: fundo }}
       >
         <table className="w-full min-w-160 border-separate border-spacing-0 max-md:min-w-160 md:min-w-190">
-          <caption className="sr-only">{caption}</caption>
+          <caption className="sr-only">
+            <Traduzir>{caption}</Traduzir>
+          </caption>
           <thead>
             <tr>
               <th
                 scope="col"
                 className="sticky left-0 border-b border-borda-controle bg-[var(--tabela-fundo)] p-espaco-3 max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4"
               >
-                <span className="sr-only">Característica</span>
+                <span className="sr-only">
+                  <Traduzir>Característica</Traduzir>
+                </span>
               </th>
               {columns.map((column) => (
                 <th
@@ -118,7 +128,7 @@ export function PlansTable({
                   scope="row"
                   className="sticky left-0 border-b border-borda bg-[var(--tabela-fundo)] p-espaco-3 text-left text-[13px] leading-[18px] font-normal text-texto-sutil max-md:w-30 max-md:min-w-30 max-md:shadow-[1px_0_0_var(--borda),6px_0_0_var(--tabela-fundo),-4px_0_0_var(--tabela-fundo)] md:w-52 md:p-espaco-4 md:text-sm md:leading-5"
                 >
-                  {row.label}
+                  <Traduzir>{row.label}</Traduzir>
                 </th>
                 {row.values.map((value, i) => (
                   <td
@@ -129,7 +139,7 @@ export function PlansTable({
                         : "text-[15px] leading-[22px] text-texto-suave"
                     }`}
                   >
-                    {value}
+                    <Traduzir>{value}</Traduzir>
                   </td>
                 ))}
               </tr>

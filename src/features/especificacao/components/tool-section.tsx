@@ -1,5 +1,6 @@
 import { Section } from "@/components/section";
 import { paragraph } from "./text-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const outputs = [
   {
@@ -21,9 +22,11 @@ export function ToolSection() {
     <Section tone="profundo" aria-labelledby="h-tool">
       <div className="flex flex-col gap-espaco-8">
         <h2 data-reveal id="h-tool" className="m-0 h1">
-          Uma ferramenta.
-          <br />
-          Diferentes possibilidades de análise.
+          <Traduzir>
+            Uma ferramenta.
+            <br />
+            Diferentes possibilidades de análise.
+          </Traduzir>
         </h2>
         <div className="grid grid-cols-1 items-start gap-y-espaco-8 md:grid-cols-2 md:gap-x-espaco-16">
           <div className="flex flex-col gap-espaco-6">
@@ -31,23 +34,29 @@ export function ToolSection() {
               data-reveal
               className="m-0 font-display text-[30px] leading-9 font-medium tracking-[-0.01em] text-titulo-destaque md:text-4xl md:leading-[42px]"
             >
-              Desempenho
+              <Traduzir>Desempenho</Traduzir>
             </h3>
             <p data-reveal className={paragraph}>
-              A ferramenta Desempenho foi desenvolvida para avaliar
-              comparativamente a eficiência econômica de produtos e espaços.
+              <Traduzir>
+                A ferramenta Desempenho foi desenvolvida para avaliar
+                comparativamente a eficiência econômica de produtos e espaços.
+              </Traduzir>
             </p>
             <p
               data-reveal
               className="m-0 border-l-3 border-destaque pl-espaco-4 text-[15px] leading-[23px] text-texto-suave"
             >
-              Para realizar a análise, é necessário considerar, no mínimo, dois
-              produtos ou dois espaços.
+              <Traduzir>
+                Para realizar a análise, é necessário considerar, no mínimo,
+                dois produtos ou dois espaços.
+              </Traduzir>
             </p>
           </div>
           <div className="flex flex-col gap-espaco-4">
             <p data-reveal className="m-0 corpo-lg">
-              Com base nas informações fornecidas pela empresa, ela apresenta:
+              <Traduzir>
+                Com base nas informações fornecidas pela empresa, ela apresenta:
+              </Traduzir>
             </p>
             <ul
               data-reveal
@@ -60,9 +69,9 @@ export function ToolSection() {
                 >
                   <span>
                     <strong className="mb-espaco-1 block font-semibold text-texto">
-                      {term}
+                      <Traduzir>{term}</Traduzir>
                     </strong>{" "}
-                    {text}
+                    <Traduzir>{text}</Traduzir>
                   </span>
                 </li>
               ))}

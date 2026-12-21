@@ -2,6 +2,7 @@ import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { Kicker } from "./kicker";
 import { editorialTitle, paragraph } from "./text-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 export function DifferentialSection() {
   return (
@@ -13,24 +14,34 @@ export function DifferentialSection() {
             id="h-differential"
             className={`${editorialTitle} max-w-[20ch] md:max-w-[18ch]`}
           >
-            O diferencial está em{" "}
-            <Realce tone="titulo">saber onde melhorar.</Realce>
+            <Traduzir>
+              O diferencial está em{" "}
+              <Realce tone="titulo">
+                <Traduzir>saber onde melhorar.</Traduzir>
+              </Realce>
+            </Traduzir>
           </h2>
         </div>
         <div className="flex max-w-[72ch] flex-col gap-espaco-4">
           <p data-reveal className={paragraph}>
-            Nem sempre é simples identificar quais produtos ou unidades precisam
-            de atenção quando cada um apresenta custos, despesas e
-            características diferentes.
+            <Traduzir>
+              Nem sempre é simples identificar quais produtos ou unidades
+              precisam de atenção quando cada um apresenta custos, despesas e
+              características diferentes.
+            </Traduzir>
           </p>
           <p data-reveal className={paragraph}>
-            A BENEFICIIS transforma essas informações em índices comparáveis,
-            permitindo reconhecer ineficiências e estabelecer metas econômicas
-            com maior precisão.
+            <Traduzir>
+              A BENEFICIIS transforma essas informações em índices comparáveis,
+              permitindo reconhecer ineficiências e estabelecer metas econômicas
+              com maior precisão.
+            </Traduzir>
           </p>
           <p data-reveal className={paragraph}>
-            Assim, sua empresa deixa de olhar apenas para os resultados e passa
-            a compreender onde estão as oportunidades de melhoria.
+            <Traduzir>
+              Assim, sua empresa deixa de olhar apenas para os resultados e
+              passa a compreender onde estão as oportunidades de melhoria.
+            </Traduzir>
           </p>
         </div>
       </div>

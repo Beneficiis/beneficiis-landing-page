@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 type AccordionItemProps = {
   title: string;
@@ -20,7 +21,7 @@ export function AccordionItem({
     <details open={defaultOpen} className="group">
       <summary className="flex min-h-11 list-none items-center justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
         <h3 className="m-0 min-w-0 font-display text-lg leading-6 font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque">
-          {title}
+          <Traduzir>{title}</Traduzir>
         </h3>
         <svg
           aria-hidden="true"

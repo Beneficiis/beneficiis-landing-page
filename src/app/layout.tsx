@@ -3,6 +3,7 @@ import { Instrument_Sans, Open_Sans } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./globals.css";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#conteudo"
           className="absolute -top-20 left-4 z-40 rounded-md bg-primaria px-espaco-4 py-espaco-2 text-sobre-primaria no-underline focus:top-3"
         >
-          Pular para o conteúdo
+          <Traduzir>Pular para o conteúdo</Traduzir>
         </a>
         <Header />
         <main id="conteudo" className="flex flex-1 flex-col">
