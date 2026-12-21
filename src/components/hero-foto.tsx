@@ -5,7 +5,8 @@ type HeroFotoProps = {
   /** Aponta para o título (`id` do h1) para o leitor de tela nomear a região. */
   labelledBy: string;
   /**
-   * `servico` (Coordenação, Especificação): foto espelhada e linha embaixo.
+   * `servico` (Coordenação, Especificação): foto espelhada, sem linha embaixo
+   * (o protótipo remove as bordas entre as seções).
    * `pagina` (Soluções, Planos): foto normal, com véu inferior opcional.
    */
   variant?: "servico" | "pagina";
@@ -54,9 +55,7 @@ export function HeroFoto({
   return (
     <section
       aria-labelledby={labelledBy}
-      className={`relative isolate overflow-hidden bg-fundo-profundo md:flex md:min-h-195 md:items-center ${
-        isServico ? "border-b border-borda" : ""
-      }`}
+      className="relative isolate overflow-hidden bg-fundo-profundo md:flex md:min-h-195 md:items-center"
     >
       <div
         aria-hidden="true"

@@ -32,7 +32,7 @@ export function AccordionItem({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="ease-abrir flex-none text-destaque transition-transform duration-200 group-open:rotate-180"
+          className="flex-none text-destaque transition-transform duration-200 ease-abrir group-open:rotate-180"
         >
           <path d="m6 9 6 6 6-6" />
         </svg>

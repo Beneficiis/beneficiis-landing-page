@@ -134,7 +134,7 @@ export function HeroCarousel({
               >
                 <span
                   aria-hidden="true"
-                  className={`ease-abrir relative block h-1 w-3.5 overflow-hidden rounded-full transition-[width,background-color] duration-200 ${
+                  className={`relative block h-1 w-3.5 overflow-hidden rounded-full transition-[width,background-color] duration-200 ease-abrir ${
                     active === i
                       ? "bg-titulo-destaque max-md:w-7"
                       : "bg-branco/45"
