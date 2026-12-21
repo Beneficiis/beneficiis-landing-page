@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { ArrowIcon } from "./arrow-icon";
 import { ButtonLink } from "./button";
 import { Section } from "./section";
 import { preCadastro } from "./site-navigation";
@@ -62,9 +63,10 @@ function PhotoCtaSection({ image }: { image: string | StaticImageData }) {
           </div>
           <ButtonLink
             href={preCadastro.href}
-            className="h-auto min-h-13 w-full text-base sm:h-11 sm:min-h-11 sm:w-auto sm:text-sm"
+            className="group h-auto min-h-13 w-full text-base sm:h-11 sm:min-h-11 sm:w-auto sm:text-sm"
           >
             {preCadastro.label}
+            <ArrowIcon />
           </ButtonLink>
         </div>
       </div>
@@ -82,8 +84,13 @@ export function CtaSection({ image }: CtaSectionProps) {
           {heading}
           <p className="corpo-lg text-texto-suave">{description}</p>
         </div>
-        <ButtonLink href={preCadastro.href} size="lg" className="max-sm:w-full">
+        <ButtonLink
+          href={preCadastro.href}
+          size="lg"
+          className="group max-sm:w-full"
+        >
           {preCadastro.label}
+          <ArrowIcon />
         </ButtonLink>
       </div>
     </Section>

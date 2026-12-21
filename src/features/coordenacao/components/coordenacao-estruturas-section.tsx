@@ -3,7 +3,7 @@ import { Card } from "@/components/card";
 import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
-import { ArrowIcon } from "@/features/planos/components/arrow-icon";
+import { ArrowIcon } from "@/components/arrow-icon";
 import { botaoPreCadastro } from "./coordenacao-styles";
 
 const textoDisplay = "m-0 corpo-lg font-display text-texto";

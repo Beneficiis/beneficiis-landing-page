@@ -11,8 +11,12 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 
 const surface = "rounded-md border border-borda bg-superficie";
 
+/**
+ * Elevação no hover. O pseudo-elemento só recebe o mouse com o card em hover e
+ * cobre a faixa de 3px que o card deixa ao subir, evitando o hover piscar.
+ */
 const hover =
-  "transition-[border-color,translate] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0";
+  "relative after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-0.75 hover:after:pointer-events-auto transition-[border-color,translate] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0";
 
 /** Cartão base (`.cartao`): superfície com borda, coluna com espaço de 12px. */
 export function Card({

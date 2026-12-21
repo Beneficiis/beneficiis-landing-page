@@ -84,10 +84,10 @@ export function HeroFoto({
 
       <div className="relative z-2 wrap md:w-full">
         <div
-          className={`flex flex-col gap-espaco-6 pt-espaco-6 pb-espaco-12 md:max-w-[calc(52vw_-_32px)] md:py-espaco-16 ${
+          className={`flex flex-col gap-espaco-6 pt-espaco-6 pb-espaco-12 ${
             isServico
-              ? "lg:max-w-[min(760px,calc(52vw_-_64px),calc(600px_+_2vw))]"
-              : "lg:max-w-[min(640px,calc(48vw_-_64px),calc(600px_-_2vw))]"
+              ? "md:max-w-[calc(52vw_-_32px)] md:py-espaco-16 lg:max-w-[min(760px,calc(52vw_-_64px),calc(600px_+_2vw))]"
+              : "md:max-w-[calc(50vw_-_32px)] md:py-espaco-12 min-[1024px]:max-w-[min(660px,calc(46vw_-_64px),calc(600px_-_4vw))]"
           }`}
         >
           {children}

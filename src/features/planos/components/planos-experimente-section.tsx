@@ -1,11 +1,11 @@
 import { Section } from "@/components/section";
-import { frase, secao, subtitulo } from "./planos-styles";
+import { frase, paragrafo, subtitulo } from "./planos-styles";
 
 export function PlanosExperimenteSection() {
   return (
-    <Section tone="profundo" aria-labelledby="h-experimente" className={secao}>
+    <Section tone="profundo" aria-labelledby="h-experimente" spacing="compacto">
       <div className="grid items-start gap-espaco-6 md:grid-cols-2 md:gap-espaco-12">
-        <div className="flex flex-col gap-espaco-4">
+        <div data-reveal className="flex flex-col gap-espaco-4">
           <span
             aria-hidden="true"
             className="block h-[3px] w-11 rounded-xs bg-destaque"
@@ -23,12 +23,12 @@ export function PlanosExperimenteSection() {
             </span>
           </p>
         </div>
-        <div className="flex max-w-[62ch] flex-col gap-espaco-4">
-          <p className="m-0 corpo-lg text-texto-suave">
+        <div data-reveal className="flex max-w-[62ch] flex-col gap-espaco-4">
+          <p className={paragrafo}>
             A BENEFICIIS prevê um período experimental de 30 dias, com análises
             gratuitas para novos clientes.
           </p>
-          <p className="m-0 corpo-lg text-texto-suave">
+          <p className={paragrafo}>
             Uma oportunidade para conhecer as ferramentas, explorar suas
             aplicações e compreender como elas podem contribuir para as decisões
             econômicas da sua empresa.

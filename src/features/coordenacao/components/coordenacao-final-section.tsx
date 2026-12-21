@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/button";
 import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
-import { ArrowIcon } from "@/features/planos/components/arrow-icon";
+import { ArrowIcon } from "@/components/arrow-icon";
 import { nextLinks } from "../api/coordenacao-data";
 
 /** Chamada final e "Continue navegando" (`.fim`). */

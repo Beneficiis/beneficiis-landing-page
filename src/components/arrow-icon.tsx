@@ -1,4 +1,4 @@
-/** Seta dos botões e links de chamada (desliza no hover do elemento pai). */
+/** Seta dos botões de chamada (desliza no hover do elemento pai com `group`). */
 export function ArrowIcon({ size = 20 }: { size?: number }) {
   return (
     <svg

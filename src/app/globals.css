@@ -82,13 +82,13 @@
 
   --duracao-abrir: 460ms;
   --duracao-fechar: 380ms;
-  --ease-abrir: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-fechar: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 /*
- * Easings como utilitários do Tailwind: ease-abrir (hover dos cartões, igual ao
- * protótipo) e ease-sublinhado (sublinhado e seta dos botões de texto).
+ * Easings com classe própria: ease-abrir (cards, botões, acordeão) e
+ * ease-sublinhado (sublinhado e seta dos botões de texto). O menu mobile usa
+ * --ease-abrir direto no CSS.
  */
 @theme {
   --ease-abrir: cubic-bezier(0.16, 1, 0.3, 1);
@@ -208,6 +208,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    [data-reveal-pending]:not([data-reveal-state]) {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
   [data-reveal-state] {
     backface-visibility: hidden;
     transition:
@@ -219,6 +226,50 @@
   [data-reveal-state="hidden"] {
     opacity: 0;
     transform: translateY(12px);
+  }
+}
+
+/* Texto selecionado em amarelo, como no protótipo. */
+::selection {
+  background: var(--amarelo-300);
+  color: var(--grafite-900);
+}
+
+/* Barra de rolagem global (protótipo): 14px, polegar cinza que fica amarelo no hover. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fundo-profundo);
+  border-left: 1px solid var(--borda);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 3px solid var(--fundo-profundo);
+  border-radius: 9999px;
+  background: var(--grafite-500);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amarelo-500, var(--destaque));
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--destaque);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--fundo-profundo);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  .menu-tela {
+    scrollbar-color: var(--grafite-500) var(--fundo-profundo);
+    scrollbar-width: auto;
   }
 }
 

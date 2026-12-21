@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/button";
 import { Realce } from "@/components/frase-realce";
 import { HeroFoto } from "@/components/hero-foto";
 import { preCadastro } from "@/components/site-navigation";
-import { ArrowIcon } from "@/features/planos/components/arrow-icon";
+import { ArrowIcon } from "@/components/arrow-icon";
 import { botaoPreCadastro, subtitulo } from "./coordenacao-styles";
 
 export function CoordenacaoHero() {
