@@ -4,6 +4,7 @@ import { Realce } from "@/components/frase-realce";
 import { HeroFoto } from "@/components/hero-foto";
 import { preCadastro } from "@/components/site-navigation";
 import { subtitulo } from "./planos-styles";
+import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
 export function PlanosHero() {
   return (
@@ -17,11 +18,23 @@ export function PlanosHero() {
     >
       <div data-reveal className="flex flex-col gap-espaco-3">
         <h1 id="h-hero" className="m-0 display text-texto">
-          Planos{" "}
-          <Realce tone="titulo">BENEFICIIS</Realce>
+          <PorIdioma
+            pt={
+              <>
+                Planos <Realce tone="titulo">BENEFICIIS</Realce>
+              </>
+            }
+            en={
+              <>
+                <Realce tone="titulo">BENEFICIIS</Realce> Plans
+              </>
+            }
+          />
         </h1>
         <p className={subtitulo}>
-          Inteligência econômica que acompanha as necessidades da sua empresa.
+          <Traduzir>
+            Inteligência econômica que acompanha as necessidades da sua empresa.
+          </Traduzir>
         </p>
       </div>
       <div
@@ -29,17 +42,23 @@ export function PlanosHero() {
         className="flex max-w-[62ch] flex-col gap-espaco-3 text-grafite-200"
       >
         <p className="m-0 corpo-lg">
-          Cada empresa possui desafios, prioridades e necessidades diferentes na
-          hora de tomar decisões.
+          <Traduzir>
+            Cada empresa possui desafios, prioridades e necessidades diferentes
+            na hora de tomar decisões.
+          </Traduzir>
         </p>
         <p className="m-0 corpo-lg">
-          Pensando nisso, a BENEFICIIS desenvolveu cinco modalidades de
-          assinatura, com diferentes quantidades de análises e possibilidades de
-          utilização de suas ferramentas.
+          <Traduzir>
+            Pensando nisso, a BENEFICIIS desenvolveu cinco modalidades de
+            assinatura, com diferentes quantidades de análises e possibilidades
+            de utilização de suas ferramentas.
+          </Traduzir>
         </p>
         <p className="m-0 corpo-lg">
-          Do primeiro contato à utilização contínua, encontre o plano que melhor
-          se adapta à sua operação.
+          <Traduzir>
+            Do primeiro contato à utilização contínua, encontre o plano que
+            melhor se adapta à sua operação.
+          </Traduzir>
         </p>
       </div>
       <div
@@ -62,7 +81,7 @@ export function PlanosHero() {
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 2" />
           </svg>
-          Nossos planos estarão disponíveis em breve.
+          <Traduzir>Nossos planos estarão disponíveis em breve.</Traduzir>
         </p>
         <div>
           <ButtonLink
@@ -70,7 +89,7 @@ export function PlanosHero() {
             size="lg"
             className="group max-sm:w-full"
           >
-            {preCadastro.label}
+            <Traduzir>{preCadastro.label}</Traduzir>
             <ArrowIcon />
           </ButtonLink>
         </div>

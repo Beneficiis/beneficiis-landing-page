@@ -1,16 +1,23 @@
 import type { ReactNode } from "react";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-espaco-2">
-      <h3 className="m-0 titulo">{title}</h3>
+      <h3 className="m-0 titulo">
+        <Traduzir>{title}</Traduzir>
+      </h3>
       {children}
     </div>
   );
 }
 
 function P({ children }: { children: ReactNode }) {
-  return <p className="m-0 corpo-sm text-texto-suave">{children}</p>;
+  return (
+    <p className="m-0 corpo-sm text-texto-suave">
+      <Traduzir>{children}</Traduzir>
+    </p>
+  );
 }
 
 export function PrivacyPolicy() {

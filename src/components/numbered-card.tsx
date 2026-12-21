@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 type NumberedCardProps = {
   /** Número exibido no topo, ex.: "01". */
@@ -30,11 +31,11 @@ export function NumberedCard({
         {index}
       </span>
       <h3 className="m-0 mt-espaco-2 font-display text-lg leading-6 font-semibold text-texto sm:mt-espaco-4 sm:text-xl sm:leading-[26px] xl:text-2xl xl:leading-[1.25]">
-        {title}
+        <Traduzir>{title}</Traduzir>
       </h3>
       {subtitle && (
         <p className="m-0 font-sans text-[17px] leading-[1.45] font-medium text-texto">
-          {subtitle}
+          <Traduzir>{subtitle}</Traduzir>
         </p>
       )}
       <div className="mt-espaco-2 flex flex-col gap-espaco-2 border-t border-borda pt-espaco-4">
@@ -43,7 +44,7 @@ export function NumberedCard({
             key={paragraph}
             className="m-0 text-sm leading-[22px] text-texto-suave sm:text-[15px] sm:leading-6"
           >
-            {paragraph}
+            <Traduzir>{paragraph}</Traduzir>
           </p>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 import { PreCadastroForm } from "../components/pre-cadastro-form";
+import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
 function CheckIcon() {
   return (
@@ -51,28 +52,44 @@ export function PreCadastroScreen() {
             className="block h-[3px] w-11 rounded-xs bg-destaque"
           />
           <h1 id="h-hero" className="display text-titulo-destaque">
-            <span className="text-texto">Pré-Cadastro</span>{" "}
-            <span translate="no">BENEFICIIS</span>
+            <PorIdioma
+              pt={
+                <>
+                  <span className="text-texto">Pré-Cadastro</span>{" "}
+                  <span translate="no">BENEFICIIS</span>
+                </>
+              }
+              en={
+                <>
+                  <span translate="no">BENEFICIIS</span>{" "}
+                  <span className="text-texto">Pre-Registration</span>
+                </>
+              }
+            />
           </h1>
           <p className="max-w-[36ch] font-display text-lg leading-7 font-medium text-texto-suave">
-            Faça o pré-cadastro da sua empresa para acompanhar o lançamento da
-            plataforma e garantir 30 dias de acesso gratuito.
+            <Traduzir>
+              Faça o pré-cadastro da sua empresa para acompanhar o lançamento da
+              plataforma e garantir 30 dias de acesso gratuito.
+            </Traduzir>
           </p>
 
           <Card interactive={false} className="gap-espaco-4 p-5">
             <p className="m-0 flex flex-wrap items-baseline gap-espaco-2 border-b border-borda pb-espaco-3">
               <span className="font-display text-[32px] leading-[38px] font-medium tracking-[-0.015em] text-titulo-destaque">
-                30 dias
+                <Traduzir>30 dias</Traduzir>
               </span>
               <span className="font-display text-base leading-6 font-medium text-texto">
-                de acesso gratuito
+                <Traduzir>de acesso gratuito</Traduzir>
               </span>
             </p>
             <p className="m-0 flex items-start gap-espaco-2 corpo-sm text-texto-suave">
               <CheckIcon />
               <span>
-                Nesse período, você poderá realizar análises e explorar as
-                nossas ferramentas, sem compromisso de contratação futura.
+                <Traduzir>
+                  Nesse período, você poderá realizar análises e explorar as
+                  nossas ferramentas, sem compromisso de contratação futura.
+                </Traduzir>
               </span>
             </p>
           </Card>
@@ -84,10 +101,10 @@ export function PreCadastroScreen() {
             <ClockIcon />
             <span className="flex flex-col gap-0.5">
               <span className="text-xs leading-4 font-semibold tracking-[0.08em] text-texto-suave uppercase">
-                Lançamento
+                <Traduzir>Lançamento</Traduzir>
               </span>
               <span className="font-display text-[17px] leading-6 font-medium text-titulo-destaque">
-                Nossos planos estarão disponíveis em breve.
+                <Traduzir>Nossos planos estarão disponíveis em breve.</Traduzir>
               </span>
             </span>
           </div>

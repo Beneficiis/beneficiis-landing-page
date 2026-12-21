@@ -3,6 +3,7 @@ import { ArrowIcon } from "./arrow-icon";
 import { ButtonLink } from "./button";
 import { Section } from "./section";
 import { preCadastro } from "./site-navigation";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 type CtaSectionProps = {
   image?: string | StaticImageData;
@@ -10,7 +11,7 @@ type CtaSectionProps = {
 
 const heading = (
   <h2 data-reveal id="h-chamada" className="h1">
-    Decisões melhores começam com informações mais claras.
+    <Traduzir>Decisões melhores começam com informações mais claras.</Traduzir>
   </h2>
 );
 
@@ -58,14 +59,16 @@ function PhotoCtaSection({ image }: { image: string | StaticImageData }) {
       <div className="relative z-2 wrap py-espaco-8">
         <div className="flex flex-col items-start gap-espaco-12 min-[761px]:max-w-150">
           <div className="flex flex-col gap-espaco-6">
-            {heading}
-            <p className="corpo-lg text-(--grafite-100)">{description}</p>
+            <Traduzir>{heading}</Traduzir>
+            <p className="corpo-lg text-(--grafite-100)">
+              <Traduzir>{description}</Traduzir>
+            </p>
           </div>
           <ButtonLink
             href={preCadastro.href}
             className="group h-auto min-h-13 w-full text-base sm:h-11 sm:min-h-11 sm:w-auto sm:text-sm"
           >
-            {preCadastro.label}
+            <Traduzir>{preCadastro.label}</Traduzir>
             <ArrowIcon />
           </ButtonLink>
         </div>
@@ -81,15 +84,17 @@ export function CtaSection({ image }: CtaSectionProps) {
     <Section tone="superficie" aria-labelledby="h-chamada">
       <div className="flex flex-col items-start gap-espaco-12 max-sm:items-center">
         <div className="flex max-w-[64ch] flex-col gap-espaco-6">
-          {heading}
-          <p className="corpo-lg text-texto-suave">{description}</p>
+          <Traduzir>{heading}</Traduzir>
+          <p className="corpo-lg text-texto-suave">
+            <Traduzir>{description}</Traduzir>
+          </p>
         </div>
         <ButtonLink
           href={preCadastro.href}
           size="lg"
           className="group max-sm:w-full"
         >
-          {preCadastro.label}
+          <Traduzir>{preCadastro.label}</Traduzir>
           <ArrowIcon />
         </ButtonLink>
       </div>

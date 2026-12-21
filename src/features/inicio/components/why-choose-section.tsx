@@ -1,6 +1,7 @@
 import { CardGrid, IconCard } from "@/components/card";
 import { Section } from "@/components/section";
 import { GridIcon, LayersIcon, TargetIcon, TrendIcon } from "./icons";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const reasons = [
   {
@@ -30,12 +31,14 @@ export function WhyChooseSection() {
     <Section aria-labelledby="h-why-choose">
       <div className="flex flex-col gap-espaco-12">
         <h2 data-reveal id="h-why-choose" className="h1">
-          Por que escolher a <span translate="no">BENEFICIIS</span>?
+          <Traduzir>
+            Por que escolher a <span translate="no">BENEFICIIS</span>?
+          </Traduzir>
         </h2>
         <CardGrid>
           {reasons.map(({ icon, title, text }) => (
             <IconCard data-reveal key={title} as="li" icon={icon} title={title}>
-              {text}
+              <Traduzir>{text}</Traduzir>
             </IconCard>
           ))}
         </CardGrid>
