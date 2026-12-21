@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/button";
 import { Panel } from "@/components/card";
 import { Section } from "@/components/section";
-import { Termos } from "@/features/idioma/components/termos";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const services = [
   {
@@ -29,7 +29,7 @@ export function ServicesSection() {
     <Section tone="profundo" aria-labelledby="h-services">
       <div className="flex flex-col gap-espaco-12">
         <h2 data-reveal id="h-services" className="h1">
-          Nossos Serviços
+          <Traduzir>Nossos Serviços</Traduzir>
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-espaco-4">
           {services.map((service) => (
@@ -43,20 +43,20 @@ export function ServicesSection() {
                 id={service.id}
                 className="m-0 max-w-107 font-display text-xl leading-[26px] font-medium sm:text-[22px] sm:leading-7"
               >
-                <Termos>{service.title}</Termos>
+                <Traduzir>{service.title}</Traduzir>
               </h3>
               <p className="m-0 font-display text-base leading-6 font-medium text-titulo-destaque sm:text-[17px]">
-                <Termos>{service.subtitle}</Termos>
+                <Traduzir>{service.subtitle}</Traduzir>
               </p>
               <p className="m-0 mb-espaco-2 text-sm leading-[22px] text-texto-suave sm:text-[15px] sm:leading-6">
-                <Termos>{service.description}</Termos>
+                <Traduzir>{service.description}</Traduzir>
               </p>
               <ButtonLink
                 href={service.href}
                 variant="texto-destaque"
                 className="mt-auto h-auto self-start py-espaco-2 whitespace-normal"
               >
-                {service.linkLabel}
+                <Traduzir>{service.linkLabel}</Traduzir>
               </ButtonLink>
             </Panel>
           ))}

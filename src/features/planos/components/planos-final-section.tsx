@@ -1,6 +1,7 @@
 import { ClosingSection } from "@/components/closing-section";
 import { nextLinks } from "../api/planos-data";
 import { paragrafo } from "./planos-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 export function PlanosFinalSection() {
   return (
@@ -9,12 +10,16 @@ export function PlanosFinalSection() {
       links={nextLinks}
     >
       <p data-reveal className={paragrafo}>
-        Os planos de assinatura da BENEFICIIS estão em desenvolvimento.
+        <Traduzir>
+          Os planos de assinatura da BENEFICIIS estão em desenvolvimento.
+        </Traduzir>
       </p>
       <p data-reveal className={paragrafo}>
-        Enquanto isso, você pode realizar seu pré-cadastro para acompanhar o
-        lançamento da plataforma e receber informações sobre a disponibilidade
-        das ferramentas.
+        <Traduzir>
+          Enquanto isso, você pode realizar seu pré-cadastro para acompanhar o
+          lançamento da plataforma e receber informações sobre a disponibilidade
+          das ferramentas.
+        </Traduzir>
       </p>
     </ClosingSection>
   );

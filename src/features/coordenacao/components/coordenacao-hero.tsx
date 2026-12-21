@@ -4,7 +4,7 @@ import { HeroFoto } from "@/components/hero-foto";
 import { preCadastro } from "@/components/site-navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { botaoPreCadastro, subtitulo } from "./coordenacao-styles";
-import { PorIdioma, Termos } from "@/features/idioma/components/termos";
+import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
 export function CoordenacaoHero() {
   return (
@@ -31,13 +31,15 @@ export function CoordenacaoHero() {
         />
       </h1>
       <p className={subtitulo}>
-        <Termos>
+        <Traduzir>
           Mais eficiência em cada etapa. Menos custos para sua empresa.
-        </Termos>
+        </Traduzir>
       </p>
       <p className="m-0 max-w-[72ch] corpo-lg text-texto-suave">
-        Comprar, produzir, armazenar e distribuir envolve decisões que impactam
-        diretamente os resultados de uma empresa.
+        <Traduzir>
+          Comprar, produzir, armazenar e distribuir envolve decisões que
+          impactam diretamente os resultados de uma empresa.
+        </Traduzir>
       </p>
       <div className="mt-espaco-2">
         <ButtonLink
@@ -45,7 +47,7 @@ export function CoordenacaoHero() {
           size="lg"
           className={botaoPreCadastro}
         >
-          {preCadastro.label}
+          <Traduzir>{preCadastro.label}</Traduzir>
           <ArrowIcon />
         </ButtonLink>
       </div>

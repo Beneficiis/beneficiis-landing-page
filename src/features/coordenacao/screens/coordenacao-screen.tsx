@@ -10,6 +10,7 @@ import { CoordenacaoFinalSection } from "../components/coordenacao-final-section
 import { CoordenacaoFuncionaSection } from "../components/coordenacao-funciona-section";
 import { CoordenacaoHero } from "../components/coordenacao-hero";
 import { CoordenacaoIntegradaSection } from "../components/coordenacao-integrada-section";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 export function CoordenacaoScreen() {
   return (
@@ -22,10 +23,12 @@ export function CoordenacaoScreen() {
       <CoordenacaoDestaqueSection
         id="h-diferencial"
         title={
-          <>
+          <Traduzir>
             O diferencial está{" "}
-            <Realce tone="titulo">em enxergar o todo.</Realce>
-          </>
+            <Realce tone="titulo">
+              <Traduzir>em enxergar o todo.</Traduzir>
+            </Realce>
+          </Traduzir>
         }
         lead="Uma decisão vantajosa vai além de escolher o menor preço."
         paragraphs={[
@@ -39,10 +42,12 @@ export function CoordenacaoScreen() {
       <CoordenacaoDestaqueSection
         id="h-complexa"
         title={
-          <>
+          <Traduzir>
             Quanto mais complexa a operação, mais importante{" "}
-            <Realce tone="titulo">é enxergar o todo.</Realce>
-          </>
+            <Realce tone="titulo">
+              <Traduzir>é enxergar o todo.</Traduzir>
+            </Realce>
+          </Traduzir>
         }
         lead="Empresas que trabalham com diferentes fornecedores, unidades, rotas e destinos precisam considerar inúmeras variáveis antes de tomar uma decisão."
         paragraphs={[

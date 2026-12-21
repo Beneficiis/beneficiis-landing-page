@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { definirIdioma, useIdioma, type Idioma } from "../hooks/use-idioma";
+import { useTituloTraduzido } from "../hooks/use-titulo-traduzido";
 
 const opcoes: { idioma: Idioma; sigla: string; nome: string; lang: string }[] =
   [
@@ -9,9 +10,12 @@ const opcoes: { idioma: Idioma; sigla: string; nome: string; lang: string }[] =
     { idioma: "en", sigla: "EN", nome: "English", lang: "en" },
   ];
 
-/** Alternância PT/EN no topo do site. Também ajusta o `lang` do documento. */
+/**
+ * Alternância PT/EN no topo do site. Também ajusta o `lang` e o título da aba.
+ */
 export function SeletorIdioma({ className = "" }: { className?: string }) {
   const idioma = useIdioma();
+  useTituloTraduzido(idioma);
 
   useEffect(() => {
     const atual = opcoes.find((o) => o.idioma === idioma);

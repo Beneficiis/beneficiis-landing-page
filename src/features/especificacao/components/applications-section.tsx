@@ -8,7 +8,7 @@ import {
   TruckIcon,
 } from "./icons";
 import { paragraph, sectionHeader } from "./text-styles";
-import { Termos } from "@/features/idioma/components/termos";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 const applications = [
   {
@@ -44,11 +44,13 @@ export function ApplicationsSection() {
       <div className="flex flex-col gap-espaco-12">
         <div className={sectionHeader}>
           <h2 data-reveal id="h-applications" className="m-0 h1">
-            Onde sua empresa pode aplicar essa solução?
+            <Traduzir>Onde sua empresa pode aplicar essa solução?</Traduzir>
           </h2>
           <p data-reveal className={paragraph}>
-            O Serviço de Especificação pode apoiar análises econômicas em
-            diferentes áreas da operação.
+            <Traduzir>
+              O Serviço de Especificação pode apoiar análises econômicas em
+              diferentes áreas da operação.
+            </Traduzir>
           </p>
         </div>
         <ul className="m-0 grid list-none grid-cols-1 gap-espaco-4 p-0 min-[561px]:grid-cols-2 lg:grid-cols-5 min-[561px]:max-lg:[&>li:last-child:nth-child(odd)]:col-span-full min-[561px]:max-lg:[&>li:last-child:nth-child(odd)]:w-[calc((100%-var(--espaco-4))/2)] min-[561px]:max-lg:[&>li:last-child:nth-child(odd)]:justify-self-center">
@@ -61,10 +63,10 @@ export function ApplicationsSection() {
                 {icon}
               </span>
               <h3 className="m-0 titulo text-texto">
-                <Termos>{title}</Termos>
+                <Traduzir>{title}</Traduzir>
               </h3>
               <p className="m-0 text-texto-suave">
-                <Termos>{text}</Termos>
+                <Traduzir>{text}</Traduzir>
               </p>
             </Card>
           ))}

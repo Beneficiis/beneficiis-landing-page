@@ -1,5 +1,6 @@
 import { Section } from "@/components/section";
 import { frase, paragrafo, subtitulo } from "./planos-styles";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 
 export function PlanosExperimenteSection() {
   return (
@@ -11,29 +12,37 @@ export function PlanosExperimenteSection() {
             className="block h-[3px] w-11 rounded-xs bg-destaque"
           />
           <h2 id="h-experimente" className="m-0 h1">
-            Experimente antes de contratar.
+            <Traduzir>Experimente antes de contratar.</Traduzir>
           </h2>
           <p className={subtitulo}>
-            Conheça as possibilidades da BENEFICIIS sem compromisso.
+            <Traduzir>
+              Conheça as possibilidades da BENEFICIIS sem compromisso.
+            </Traduzir>
           </p>
           <p className="m-0 mt-espaco-2 flex items-baseline gap-[0.22em] font-display text-[clamp(44px,6vw,64px)] leading-none font-medium tracking-[-0.02em] text-titulo-destaque">
             <span>30</span>
             <span className="text-[0.38em] font-medium tracking-normal text-texto-suave">
-              dias
+              <Traduzir>dias</Traduzir>
             </span>
           </p>
         </div>
         <div data-reveal className="flex max-w-[62ch] flex-col gap-espaco-4">
           <p className={paragrafo}>
-            A BENEFICIIS prevê um período experimental de 30 dias, com análises
-            gratuitas para novos clientes.
+            <Traduzir>
+              A BENEFICIIS prevê um período experimental de 30 dias, com
+              análises gratuitas para novos clientes.
+            </Traduzir>
           </p>
           <p className={paragrafo}>
-            Uma oportunidade para conhecer as ferramentas, explorar suas
-            aplicações e compreender como elas podem contribuir para as decisões
-            econômicas da sua empresa.
+            <Traduzir>
+              Uma oportunidade para conhecer as ferramentas, explorar suas
+              aplicações e compreender como elas podem contribuir para as
+              decisões econômicas da sua empresa.
+            </Traduzir>
           </p>
-          <p className={frase}>Sem compromisso de contratação futura.</p>
+          <p className={frase}>
+            <Traduzir>Sem compromisso de contratação futura.</Traduzir>
+          </p>
         </div>
       </div>
     </Section>

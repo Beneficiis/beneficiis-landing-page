@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 
 type Tab = { label: string; content: ReactNode };
 
@@ -49,6 +50,7 @@ export function Tabs({
   variant = "sublinhado",
   defaultIndex = 0,
 }: TabsProps) {
+  const t = useTraduzir();
   const id = useId();
   const [active, setActive] = useState(defaultIndex);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -75,7 +77,7 @@ export function Tabs({
     <div>
       <div
         role="tablist"
-        aria-label={label}
+        aria-label={t(label)}
         onKeyDown={onKeyDown}
         className={list[variant]}
       >
@@ -94,7 +96,7 @@ export function Tabs({
             onClick={() => setActive(i)}
             className={`${tabBase} ${tabStyles[variant]}`}
           >
-            {tab.label}
+            <Traduzir>{tab.label}</Traduzir>
           </button>
         ))}
       </div>

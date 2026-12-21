@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "./button";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 
 type DialogProps = {
   open: boolean;
@@ -23,6 +24,7 @@ export function Dialog({
   children,
   closeLabel = "Fechar",
 }: DialogProps) {
+  const t = useTraduzir();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -42,11 +44,11 @@ export function Dialog({
     >
       <div className="flex items-center justify-between gap-espaco-4 border-b border-borda px-espaco-4 pt-espaco-6 pb-espaco-4 sm:px-espaco-6">
         <h2 id="dialog-title" className="m-0 h3 text-titulo-destaque">
-          {title}
+          <Traduzir>{title}</Traduzir>
         </h2>
         <Button
           variant="secundaria"
-          aria-label="Fechar"
+          aria-label={t("Fechar")}
           onClick={onClose}
           className="min-h-11 w-11 flex-none px-0!"
         >
@@ -71,7 +73,7 @@ export function Dialog({
       </div>
       <div className="flex justify-end border-t border-borda px-espaco-4 py-espaco-4 sm:px-espaco-6">
         <Button onClick={onClose} className="max-sm:w-full">
-          {closeLabel}
+          <Traduzir>{closeLabel}</Traduzir>
         </Button>
       </div>
     </dialog>
