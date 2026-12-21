@@ -12,7 +12,7 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 const surface = "rounded-md border border-borda bg-superficie";
 
 const hover =
-  "transition-[border-color,transform] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0";
+  "transition-[border-color,translate] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0";
 
 /** Cartão base (`.cartao`): superfície com borda, coluna com espaço de 12px. */
 export function Card({

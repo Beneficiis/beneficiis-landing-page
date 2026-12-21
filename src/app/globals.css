@@ -86,8 +86,12 @@
   --ease-fechar: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
-/* Easing do sublinhado e da seta dos botões de texto (ease-sublinhado). */
+/*
+ * Easings como utilitários do Tailwind: ease-abrir (hover dos cartões, igual ao
+ * protótipo) e ease-sublinhado (sublinhado e seta dos botões de texto).
+ */
 @theme {
+  --ease-abrir: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-sublinhado: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

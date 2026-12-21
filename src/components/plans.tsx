@@ -23,7 +23,7 @@ export function PlanCard({
   description,
 }: PlanCardProps) {
   return (
-    <li className="ease-abrir flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0">
+    <li className="flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,translate] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0">
       <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
         {name}
       </h3>

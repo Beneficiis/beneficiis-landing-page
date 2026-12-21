@@ -24,7 +24,7 @@ export function NumberedCard({
 }: NumberedCardProps) {
   return (
     <li
-      className={`ease-abrir relative flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,transform] duration-200 hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0 xl:p-espaco-8 ${className}`.trim()}
+      className={`relative flex flex-col gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,translate] duration-200 ease-abrir hover:-translate-y-0.75 hover:border-destaque/40 motion-reduce:hover:translate-y-0 xl:p-espaco-8 ${className}`.trim()}
     >
       <span className="font-sans text-sm leading-none font-semibold tracking-[0.1em] text-destaque tabular-nums">
         {index}
