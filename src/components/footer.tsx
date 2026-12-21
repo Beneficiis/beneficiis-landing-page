@@ -50,11 +50,14 @@ export function Footer() {
               <h2 className={headingClass}>Contato</h2>
               <ul className={listClass}>
                 <li>
+                  {/* Quebra antes do "@" quando a coluna fica estreita (521–620px e 861–1180px). */}
                   <a
                     href="mailto:contato@beneficiis.com.br"
-                    className={linkClass}
+                    className={`${linkClass} [overflow-wrap:anywhere]`}
                   >
-                    contato@beneficiis.com.br
+                    contato
+                    <wbr />
+                    @beneficiis.com.br
                   </a>
                 </li>
                 <li>

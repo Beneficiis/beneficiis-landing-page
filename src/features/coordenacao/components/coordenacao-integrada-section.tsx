@@ -5,7 +5,11 @@ import { informacoes } from "../api/coordenacao-data";
 const desktopVeil =
   "linear-gradient(270deg, color-mix(in srgb, var(--fundo-profundo) 94%, transparent) 0%, color-mix(in srgb, var(--fundo-profundo) 86%, transparent) 40%, color-mix(in srgb, var(--fundo-profundo) 45%, transparent) 66%, color-mix(in srgb, var(--fundo-profundo) 10%, transparent) 100%)";
 
-const mobileVeil = "color-mix(in srgb, var(--fundo-profundo) 84%, transparent)";
+/**
+ * Véu uniforme até 1279px: abaixo disso o bloco de texto (600px) cobre mais da
+ * metade da foto e o degradê fica claro demais atrás dele.
+ */
+const solidVeil = "color-mix(in srgb, var(--fundo-profundo) 84%, transparent)";
 
 /**
  * Banner "Uma visão integrada de toda a operação" (`.integrada-banner`).
@@ -27,11 +31,11 @@ export function CoordenacaoIntegradaSection() {
           className="object-cover object-[20%_50%]"
         />
         <div
-          className="absolute inset-0 md:hidden"
-          style={{ background: mobileVeil }}
+          className="absolute inset-0 xl:hidden"
+          style={{ background: solidVeil }}
         />
         <div
-          className="absolute inset-0 max-md:hidden"
+          className="absolute inset-0 max-xl:hidden"
           style={{ background: desktopVeil }}
         />
       </div>
