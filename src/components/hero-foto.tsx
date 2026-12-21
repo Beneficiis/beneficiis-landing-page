@@ -15,6 +15,8 @@ type HeroFotoProps = {
   imagePosition?: string;
   /** Véu escuro na base da foto (usado em Planos). */
   bottomVeil?: boolean;
+  mirrored?: boolean;
+  veil?: string;
   unoptimized?: boolean;
   children: ReactNode;
 };
@@ -41,10 +43,13 @@ export function HeroFoto({
   image,
   imagePosition = "50% 45%",
   bottomVeil = false,
+  mirrored,
+  veil,
   unoptimized = false,
   children,
 }: HeroFotoProps) {
   const isServico = variant === "servico";
+  const isMirrored = mirrored ?? isServico;
 
   return (
     <section
@@ -65,7 +70,7 @@ export function HeroFoto({
             priority
             unoptimized={unoptimized}
             sizes="100vw"
-            className={`object-cover ${isServico ? "-scale-x-100" : ""}`}
+            className={`object-cover ${isMirrored ? "-scale-x-100" : ""}`}
             style={{ objectPosition: imagePosition }}
           />
         ) : (
@@ -73,7 +78,7 @@ export function HeroFoto({
         )}
         <div
           className="absolute inset-0 z-1 max-md:hidden"
-          style={{ background: veils[variant] }}
+          style={{ background: veil ?? veils[variant] }}
         />
         {bottomVeil && (
           <div
