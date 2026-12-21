@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/button";
 import { Panel } from "@/components/card";
 import { Section } from "@/components/section";
+import { Termos } from "@/features/idioma/components/termos";
 
 const services = [
   {
@@ -42,13 +43,13 @@ export function ServicesSection() {
                 id={service.id}
                 className="m-0 max-w-107 font-display text-xl leading-[26px] font-medium sm:text-[22px] sm:leading-7"
               >
-                {service.title}
+                <Termos>{service.title}</Termos>
               </h3>
               <p className="m-0 font-display text-base leading-6 font-medium text-titulo-destaque sm:text-[17px]">
-                {service.subtitle}
+                <Termos>{service.subtitle}</Termos>
               </p>
               <p className="m-0 mb-espaco-2 text-sm leading-[22px] text-texto-suave sm:text-[15px] sm:leading-6">
-                {service.description}
+                <Termos>{service.description}</Termos>
               </p>
               <ButtonLink
                 href={service.href}

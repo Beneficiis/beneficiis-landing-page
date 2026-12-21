@@ -1,6 +1,7 @@
 import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { editorialTitle, paragraph } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 export function ClaritySection() {
   return (
@@ -14,7 +15,7 @@ export function ClaritySection() {
           Mais clareza sobre seus resultados.
           <br />
           <Realce tone="titulo">
-            Mais precisão para melhorar seu desempenho.
+            <Termos>Mais precisão para melhorar seu desempenho.</Termos>
           </Realce>
         </p>
         <div
@@ -22,15 +23,19 @@ export function ClaritySection() {
           className="flex max-w-[62ch] flex-col gap-espaco-4 text-left"
         >
           <p className={paragraph}>
-            Para entender os resultados de uma empresa, é preciso olhar além dos
-            números isolados e compreender a relação entre custos, despesas,
-            preços e receitas.
+            <Termos>
+              Para entender os resultados de uma empresa, é preciso olhar além
+              dos números isolados e compreender a relação entre custos,
+              despesas, preços e receitas.
+            </Termos>
           </p>
           <p className={paragraph}>
-            A BENEFICIIS desenvolveu uma ferramenta que permite comparar o
-            desempenho econômico de diferentes produtos ou espaços,
-            identificando ineficiências e fornecendo informações para orientar
-            melhorias.
+            <Termos>
+              A BENEFICIIS desenvolveu uma ferramenta que permite comparar o
+              desempenho econômico de diferentes produtos ou espaços,
+              identificando ineficiências e fornecendo informações para orientar
+              melhorias.
+            </Termos>
           </p>
         </div>
       </div>

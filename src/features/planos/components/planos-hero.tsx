@@ -17,8 +17,7 @@ export function PlanosHero() {
     >
       <div data-reveal className="flex flex-col gap-espaco-3">
         <h1 id="h-hero" className="m-0 display text-texto">
-          Planos{" "}
-          <Realce tone="titulo">BENEFICIIS</Realce>
+          Planos <Realce tone="titulo">BENEFICIIS</Realce>
         </h1>
         <p className={subtitulo}>
           Inteligência econômica que acompanha as necessidades da sua empresa.

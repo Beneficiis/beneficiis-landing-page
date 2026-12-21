@@ -8,6 +8,7 @@ import {
   TruckIcon,
 } from "./icons";
 import { paragraph, sectionHeader } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 const applications = [
   {
@@ -59,8 +60,12 @@ export function ApplicationsSection() {
               >
                 {icon}
               </span>
-              <h3 className="m-0 titulo text-texto">{title}</h3>
-              <p className="m-0 text-texto-suave">{text}</p>
+              <h3 className="m-0 titulo text-texto">
+                <Termos>{title}</Termos>
+              </h3>
+              <p className="m-0 text-texto-suave">
+                <Termos>{text}</Termos>
+              </p>
             </Card>
           ))}
         </ul>

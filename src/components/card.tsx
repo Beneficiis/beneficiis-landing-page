@@ -1,4 +1,5 @@
 import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
+import { Termos } from "@/features/idioma/components/termos";
 
 /** Elementos que um card pode ser (li dentro de listas, article em painéis). */
 type CardTag = "div" | "li" | "article";
@@ -64,8 +65,12 @@ export function IconCard({
   return (
     <Card {...props}>
       <CardIcon>{icon}</CardIcon>
-      <h3 className={title}>{heading}</h3>
-      <p className={`m-0 corpo text-texto-suave ${divider}`}>{children}</p>
+      <h3 className={title}>
+        <Termos>{heading}</Termos>
+      </h3>
+      <p className={`m-0 corpo text-texto-suave ${divider}`}>
+        <Termos>{children}</Termos>
+      </p>
     </Card>
   );
 }
@@ -86,7 +91,9 @@ export function ThemeCard({
   return (
     <Card {...props}>
       <CardIcon>{icon}</CardIcon>
-      <h3 className={title}>{heading}</h3>
+      <h3 className={title}>
+        <Termos>{heading}</Termos>
+      </h3>
       <ul className={`m-0 flex list-none flex-col gap-espaco-3 p-0 ${divider}`}>
         {items.map((item) => (
           <li
@@ -99,7 +106,9 @@ export function ThemeCard({
             >
               ✓
             </span>
-            <span>{item}</span>
+            <span>
+              <Termos>{item}</Termos>
+            </span>
           </li>
         ))}
       </ul>

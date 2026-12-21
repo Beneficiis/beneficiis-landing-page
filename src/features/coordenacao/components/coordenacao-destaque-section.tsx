@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Section } from "@/components/section";
 import { frase, risco, tituloDestaque } from "./coordenacao-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 type CoordenacaoDestaqueSectionProps = {
   id: string;
@@ -31,12 +32,12 @@ export function CoordenacaoDestaqueSection({
         <div className="flex flex-col gap-espaco-4">
           <span aria-hidden="true" className={risco} />
           <h2 data-reveal id={id} className={`${tituloDestaque} text-texto`}>
-            {title}
+            <Termos>{title}</Termos>
           </h2>
         </div>
         <div className="flex max-w-[72ch] flex-col gap-espaco-4">
           <p data-reveal className="m-0 corpo-lg font-semibold text-texto">
-            {lead}
+            <Termos>{lead}</Termos>
           </p>
           {paragraphs.map((paragraph) => (
             <p
@@ -44,12 +45,12 @@ export function CoordenacaoDestaqueSection({
               key={paragraph}
               className="m-0 corpo-lg text-texto-suave"
             >
-              {paragraph}
+              <Termos>{paragraph}</Termos>
             </p>
           ))}
           {closing && (
             <p data-reveal className={frase}>
-              {closing}
+              <Termos>{closing}</Termos>
             </p>
           )}
         </div>

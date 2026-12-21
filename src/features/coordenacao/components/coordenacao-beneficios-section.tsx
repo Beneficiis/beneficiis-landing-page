@@ -1,6 +1,7 @@
 import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 import { beneficios } from "../api/coordenacao-data";
+import { Termos } from "@/features/idioma/components/termos";
 
 /**
  * "Quais benefícios sua empresa pode obter?" (`.esp-aplic-grade`)
@@ -26,9 +27,11 @@ export function CoordenacaoBeneficiosSection() {
                 {icon}
               </span>
               <h3 className="m-0 titulo text-texto max-sm:text-[17px]">
-                {title}
+                <Termos>{title}</Termos>
               </h3>
-              <p className="m-0 text-texto-suave">{text}</p>
+              <p className="m-0 text-texto-suave">
+                <Termos>{text}</Termos>
+              </p>
             </Card>
           ))}
         </ul>

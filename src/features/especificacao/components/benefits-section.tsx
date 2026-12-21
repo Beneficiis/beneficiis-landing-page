@@ -6,6 +6,7 @@ import {
   SlidersIcon,
   TargetIcon,
 } from "./icons";
+import { Termos } from "@/features/idioma/components/termos";
 
 const benefits = [
   {
@@ -57,10 +58,12 @@ export function BenefitsSection() {
                   {icon}
                 </span>
                 <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
-                  {title}
+                  <Termos>{title}</Termos>
                 </h3>
               </div>
-              <p className="m-0 max-w-[48ch] text-texto-suave">{text}</p>
+              <p className="m-0 max-w-[48ch] text-texto-suave">
+                <Termos>{text}</Termos>
+              </p>
             </li>
           ))}
         </ul>

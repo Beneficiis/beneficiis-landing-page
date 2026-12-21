@@ -2,6 +2,7 @@ import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { Kicker } from "./kicker";
 import { editorialTitle, paragraph } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 export function DifferentialSection() {
   return (
@@ -19,14 +20,18 @@ export function DifferentialSection() {
         </div>
         <div className="flex max-w-[72ch] flex-col gap-espaco-4">
           <p data-reveal className={paragraph}>
-            Nem sempre é simples identificar quais produtos ou unidades precisam
-            de atenção quando cada um apresenta custos, despesas e
-            características diferentes.
+            <Termos>
+              Nem sempre é simples identificar quais produtos ou unidades
+              precisam de atenção quando cada um apresenta custos, despesas e
+              características diferentes.
+            </Termos>
           </p>
           <p data-reveal className={paragraph}>
-            A BENEFICIIS transforma essas informações em índices comparáveis,
-            permitindo reconhecer ineficiências e estabelecer metas econômicas
-            com maior precisão.
+            <Termos>
+              A BENEFICIIS transforma essas informações em índices comparáveis,
+              permitindo reconhecer ineficiências e estabelecer metas econômicas
+              com maior precisão.
+            </Termos>
           </p>
           <p data-reveal className={paragraph}>
             Assim, sua empresa deixa de olhar apenas para os resultados e passa

@@ -1,5 +1,6 @@
 import { ClosingSection } from "@/components/closing-section";
 import { paragraph } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 const links = [
   { href: "/solucoes", label: "Conheça nossas soluções" },
@@ -22,10 +23,12 @@ export function SpecificationClosingSection() {
         Identificar uma ineficiência é o primeiro passo para corrigi-la.
       </p>
       <p data-reveal className={paragraph}>
-        Com o Serviço de Especificação do Desempenho Econômico, sua empresa pode
-        compreender melhor o desempenho de seus produtos e espaços, estabelecer
-        metas e orientar ações para alcançar resultados economicamente mais
-        eficientes.
+        <Termos>
+          Com o Serviço de Especificação do Desempenho Econômico, sua empresa
+          pode compreender melhor o desempenho de seus produtos e espaços,
+          estabelecer metas e orientar ações para alcançar resultados
+          economicamente mais eficientes.
+        </Termos>
       </p>
       <p
         data-reveal

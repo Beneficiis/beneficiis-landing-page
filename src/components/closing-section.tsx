@@ -4,6 +4,7 @@ import { ArrowIcon } from "./arrow-icon";
 import { ButtonLink } from "./button";
 import { Section } from "./section";
 import { preCadastro } from "./site-navigation";
+import { Termos } from "@/features/idioma/components/termos";
 
 export type ClosingLink = {
   href: string;
@@ -30,7 +31,7 @@ export function ClosingSection({
             id="h-closing"
             className="m-0 font-display text-[22px] leading-7 font-medium text-texto sm:text-[26px] sm:leading-[33px]"
           >
-            {title}
+            <Termos>{title}</Termos>
           </h2>
           {children}
           <ButtonLink
@@ -51,7 +52,7 @@ export function ClosingSection({
                   href={href}
                   className="group flex items-center justify-between gap-espaco-4 py-espaco-3 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-240 hover:text-texto focus-visible:text-destaque-texto"
                 >
-                  {label}
+                  <Termos>{label}</Termos>
                   <span className="flex-none text-destaque">
                     <ArrowIcon size={18} />
                   </span>

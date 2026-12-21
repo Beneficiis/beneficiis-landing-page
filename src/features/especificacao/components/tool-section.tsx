@@ -1,5 +1,6 @@
 import { Section } from "@/components/section";
 import { paragraph } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 const outputs = [
   {
@@ -31,18 +32,22 @@ export function ToolSection() {
               data-reveal
               className="m-0 font-display text-[30px] leading-9 font-medium tracking-[-0.01em] text-titulo-destaque md:text-4xl md:leading-[42px]"
             >
-              Desempenho
+              <Termos>Desempenho</Termos>
             </h3>
             <p data-reveal className={paragraph}>
-              A ferramenta Desempenho foi desenvolvida para avaliar
-              comparativamente a eficiência econômica de produtos e espaços.
+              <Termos>
+                A ferramenta Desempenho foi desenvolvida para avaliar
+                comparativamente a eficiência econômica de produtos e espaços.
+              </Termos>
             </p>
             <p
               data-reveal
               className="m-0 border-l-3 border-destaque pl-espaco-4 text-[15px] leading-[23px] text-texto-suave"
             >
-              Para realizar a análise, é necessário considerar, no mínimo, dois
-              produtos ou dois espaços.
+              <Termos>
+                Para realizar a análise, é necessário considerar, no mínimo,
+                dois produtos ou dois espaços.
+              </Termos>
             </p>
           </div>
           <div className="flex flex-col gap-espaco-4">
@@ -60,9 +65,9 @@ export function ToolSection() {
                 >
                   <span>
                     <strong className="mb-espaco-1 block font-semibold text-texto">
-                      {term}
+                      <Termos>{term}</Termos>
                     </strong>{" "}
-                    {text}
+                    <Termos>{text}</Termos>
                   </span>
                 </li>
               ))}

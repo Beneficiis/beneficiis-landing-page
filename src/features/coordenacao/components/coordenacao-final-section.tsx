@@ -4,6 +4,7 @@ import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { nextLinks } from "../api/coordenacao-data";
+import { Termos } from "@/features/idioma/components/termos";
 
 /** Chamada final e "Continue navegando" (`.fim`). */
 export function CoordenacaoFinalSection() {
@@ -23,9 +24,11 @@ export function CoordenacaoFinalSection() {
             não identificou.
           </h2>
           <p className="m-0 corpo-lg text-texto-suave">
-            Conheça o Serviço de Coordenação da Produção e da Armazenagem e
-            descubra como a análise integrada de custos e quantidades pode
-            contribuir para decisões mais eficientes.
+            <Termos>
+              Conheça o Serviço de Coordenação da Produção e da Armazenagem e
+              descubra como a análise integrada de custos e quantidades pode
+              contribuir para decisões mais eficientes.
+            </Termos>
           </p>
           <ButtonLink
             href={preCadastro.href}
@@ -43,7 +46,7 @@ export function CoordenacaoFinalSection() {
               href={href}
               className="group flex items-center justify-between gap-espaco-4 border-b border-borda py-espaco-3 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-200 first:border-t hover:text-destaque-texto focus-visible:text-destaque-texto"
             >
-              {label}
+              <Termos>{label}</Termos>
               <span className="flex-none text-destaque">
                 <ArrowIcon size={18} />
               </span>

@@ -5,6 +5,7 @@ import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { botaoPreCadastro } from "./coordenacao-styles";
+import { PorIdioma, Termos } from "@/features/idioma/components/termos";
 
 const textoDisplay = "m-0 corpo-lg font-display text-texto";
 const cardTitulo =
@@ -22,14 +23,31 @@ export function CoordenacaoEstruturasSection() {
           </h2>
           <div className="grid w-full grid-cols-1 gap-espaco-4 text-left md:grid-cols-2 md:gap-espaco-12">
             <p data-reveal className={textoDisplay}>
-              Sua empresa possui uma <Realce>única unidade</Realce> de produção
-              ou armazenagem? Ou administra <Realce>diferentes unidades</Realce>
-              , fornecedores e destinos?
+              <PorIdioma
+                pt={
+                  <>
+                    Sua empresa possui uma <Realce>única unidade</Realce> de
+                    produção ou armazenagem?
+                  </>
+                }
+                en={
+                  <>
+                    Sua empresa possui uma única{" "}
+                    <Realce>production or storage unit</Realce>?
+                  </>
+                }
+              />{" "}
+              Ou administra <Realce>diferentes unidades</Realce>, fornecedores e
+              destinos?
             </p>
             <p data-reveal className={textoDisplay}>
               O Serviço de Coordenação possui{" "}
               <Realce>seis configurações de análise</Realce>, organizadas
-              conforme as <Realce>relações entre os lugares</Realce> envolvidos.
+              conforme as{" "}
+              <Realce>
+                <Termos>relações entre os lugares</Termos>
+              </Realce>{" "}
+              envolvidos.
             </p>
           </div>
         </div>
@@ -40,9 +58,11 @@ export function CoordenacaoEstruturasSection() {
             </h3>
             <div className="mt-espaco-1 flex flex-col gap-espaco-3 border-t border-borda pt-espaco-4">
               <p className={cardTexto}>
-                As análises podem considerar diferentes fornecedores que
-                abastecem uma mesma unidade ou diferentes destinos que recebem
-                seus produtos.
+                <Termos>
+                  As análises podem considerar diferentes fornecedores que
+                  abastecem uma mesma unidade ou diferentes destinos que recebem
+                  seus produtos.
+                </Termos>
               </p>
             </div>
           </Card>
@@ -52,12 +72,16 @@ export function CoordenacaoEstruturasSection() {
             </h3>
             <div className="mt-espaco-1 flex flex-col gap-espaco-3 border-t border-borda pt-espaco-4">
               <p className={cardTexto}>
-                As ferramentas permitem coordenar múltiplos fornecedores,
-                unidades de produção ou armazenagem e locais receptores.
+                <Termos>
+                  As ferramentas permitem coordenar múltiplos fornecedores,
+                  unidades de produção ou armazenagem e locais receptores.
+                </Termos>
               </p>
               <p className={cardTexto}>
-                É possível analisar toda a estrutura ou concentrar a avaliação
-                em relações específicas.
+                <Termos>
+                  É possível analisar toda a estrutura ou concentrar a avaliação
+                  em relações específicas.
+                </Termos>
               </p>
             </div>
           </Card>

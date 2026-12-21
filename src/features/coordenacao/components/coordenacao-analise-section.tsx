@@ -1,6 +1,7 @@
 import { Realce } from "@/components/frase-realce";
 import { ganhos } from "../api/coordenacao-data";
 import { risco } from "./coordenacao-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 /** "Todas as variáveis em uma só análise." (`.ajuda-ed`) */
 export function CoordenacaoAnaliseSection() {
@@ -20,9 +21,11 @@ export function CoordenacaoAnaliseSection() {
           </div>
           <div className="flex max-w-[56ch] flex-col gap-espaco-4">
             <p data-reveal className="m-0 corpo-lg text-texto-suave">
-              Mas como identificar a alternativa mais econômica quando
-              diferentes fornecedores, unidades, rotas e custos precisam ser
-              considerados ao mesmo tempo?
+              <Termos>
+                Mas como identificar a alternativa mais econômica quando
+                diferentes fornecedores, unidades, rotas e custos precisam ser
+                considerados ao mesmo tempo?
+              </Termos>
             </p>
             <p data-reveal className="m-0 corpo-lg text-texto-suave">
               A BENEFICIIS integra essas informações por meio de ferramentas
@@ -46,7 +49,9 @@ export function CoordenacaoAnaliseSection() {
               <span aria-hidden="true" className="inline-flex text-destaque">
                 {icon}
               </span>
-              <p className="m-0 titulo text-texto">{text}</p>
+              <p className="m-0 titulo text-texto">
+                <Termos>{text}</Termos>
+              </p>
             </li>
           ))}
         </ul>

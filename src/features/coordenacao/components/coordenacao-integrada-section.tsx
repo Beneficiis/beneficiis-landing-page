@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { informacoes } from "../api/coordenacao-data";
+import { Termos } from "@/features/idioma/components/termos";
 
 /** Véu da direita para a esquerda: o texto fica à direita, sobre o escuro. */
 const desktopVeil =
@@ -60,13 +61,17 @@ export function CoordenacaoIntegradaSection() {
                   aria-hidden="true"
                   className="mt-[9px] size-2 flex-none rounded-full bg-destaque"
                 />
-                <span>{item}</span>
+                <span>
+                  <Termos>{item}</Termos>
+                </span>
               </li>
             ))}
           </ul>
           <p data-reveal className="m-0 corpo-lg text-texto">
-            O resultado é uma análise integrada que permite identificar
-            alternativas para reduzir o custo total da empresa.
+            <Termos>
+              O resultado é uma análise integrada que permite identificar
+              alternativas para reduzir o custo total da empresa.
+            </Termos>
           </p>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { Tabs } from "@/components/tabs";
 import { Eyebrow } from "./eyebrow";
 import { BuildingIcon, ChartIcon, ClockIcon, TruckIcon } from "./icons";
 import { responsiveLinkClass } from "./responsive-link";
+import { Termos } from "@/features/idioma/components/termos";
 
 type OperationSize = "single" | "multiple";
 
@@ -142,9 +143,11 @@ export function SolutionsSection() {
 
         <div className="flex flex-col items-center gap-espaco-6 text-center">
           <p className={`max-w-[64ch] ${paragraphClass}`}>
-            Conheça as soluções da BENEFICIIS e descubra como uma análise
-            integrada pode ajudar sua empresa a identificar oportunidades de
-            economia e melhorar seu desempenho econômico.
+            <Termos>
+              Conheça as soluções da BENEFICIIS e descubra como uma análise
+              integrada pode ajudar sua empresa a identificar oportunidades de
+              economia e melhorar seu desempenho econômico.
+            </Termos>
           </p>
           <ButtonLink
             href="/solucoes"

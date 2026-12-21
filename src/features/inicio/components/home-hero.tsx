@@ -5,6 +5,7 @@ import { Realce } from "@/components/frase-realce";
 import { HeroCarousel, type CarouselSlide } from "@/components/hero-carousel";
 import { preCadastro } from "@/components/site-navigation";
 import { Eyebrow } from "./eyebrow";
+import { Termos } from "@/features/idioma/components/termos";
 
 const titleClass = "max-w-[16ch] display";
 
@@ -48,8 +49,11 @@ const slides: CarouselSlide[] = [
         }
       >
         <p className="max-w-[72ch] corpo-lg text-texto-suave">
-          Decisões importantes exigem mais do que informações isoladas. Exigem
-          uma visão clara de como custos, operações e resultados se relacionam.
+          <Termos>
+            Decisões importantes exigem mais do que informações isoladas. Exigem
+            uma visão clara de como custos, operações e resultados se
+            relacionam.
+          </Termos>
         </p>
       </SlideContent>
     ),
@@ -67,10 +71,12 @@ const slides: CarouselSlide[] = [
         }
       >
         <p className="max-w-[72ch] corpo-lg text-texto-suave">
-          A BENEFICIIS desenvolve ferramentas próprias que integram diferentes
-          informações econômicas e operacionais para ajudar empresas a tomar
-          decisões mais precisas, reduzir custos e identificar oportunidades de
-          melhoria.
+          <Termos>
+            A BENEFICIIS desenvolve ferramentas próprias que integram diferentes
+            informações econômicas e operacionais para ajudar empresas a tomar
+            decisões mais precisas, reduzir custos e identificar oportunidades
+            de melhoria.
+          </Termos>
         </p>
       </SlideContent>
     ),
@@ -92,10 +98,12 @@ const slides: CarouselSlide[] = [
           resultados?
         </p>
         <p className="max-w-[72ch] corpo-lg text-texto-suave">
-          Custos de compra, produção, armazenagem e transporte fazem parte de
-          uma mesma operação. Quando essas informações são analisadas
-          separadamente, identificar as alternativas mais vantajosas se torna um
-          desafio.
+          <Termos>
+            Custos de compra, produção, armazenagem e transporte fazem parte de
+            uma mesma operação. Quando essas informações são analisadas
+            separadamente, identificar as alternativas mais vantajosas se torna
+            um desafio.
+          </Termos>
         </p>
       </SlideContent>
     ),
@@ -114,9 +122,11 @@ const slides: CarouselSlide[] = [
       >
         <div className="flex max-w-[72ch] flex-col gap-espaco-4">
           <p className="corpo-lg text-texto-suave">
-            O mesmo acontece com o desempenho econômico de produtos e espaços:
-            sem uma análise precisa, oportunidades de melhoria podem passar
-            despercebidas.
+            <Termos>
+              O mesmo acontece com o desempenho econômico de produtos e espaços:
+              sem uma análise precisa, oportunidades de melhoria podem passar
+              despercebidas.
+            </Termos>
           </p>
           <p className="corpo-lg text-texto">
             A BENEFICIIS transforma informações dispersas em análises

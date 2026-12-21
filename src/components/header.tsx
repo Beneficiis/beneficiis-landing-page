@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { SeletorIdioma } from "@/features/idioma/components/seletor-idioma";
 import { Button, ButtonLink } from "./button";
 import { MenuMobile } from "./menu-mobile";
 import { navLinks, preCadastro } from "./site-navigation";
@@ -58,6 +59,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-espaco-2">
+          <SeletorIdioma />
           <div className={open ? "hidden" : "max-xs:hidden"}>
             <ButtonLink href={preCadastro.href} className="min-h-11">
               {preCadastro.label}

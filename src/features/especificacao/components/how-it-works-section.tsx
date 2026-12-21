@@ -1,6 +1,7 @@
 import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 import { paragraph, sectionHeader } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 const analyses = [
   {
@@ -28,8 +29,10 @@ export function HowItWorksSection() {
             Como funciona o Serviço de Especificação?
           </h2>
           <p data-reveal className={`${paragraph} max-w-[64ch]`}>
-            A ferramenta unifica informações econômicas de diferentes produtos
-            ou espaços da sua empresa em um motor de cálculo próprio.
+            <Termos>
+              A ferramenta unifica informações econômicas de diferentes produtos
+              ou espaços da sua empresa em um motor de cálculo próprio.
+            </Termos>
           </p>
         </div>
         <div className="flex flex-col gap-espaco-8">
@@ -37,7 +40,7 @@ export function HowItWorksSection() {
             {analyses.map(({ title, paragraphs }) => (
               <Card as="li" data-reveal key={title}>
                 <h3 className="m-0 font-display text-xl leading-7 font-medium text-titulo-destaque">
-                  {title}
+                  <Termos>{title}</Termos>
                 </h3>
                 {paragraphs.map((text, index) => (
                   <p
@@ -48,7 +51,7 @@ export function HowItWorksSection() {
                         : ""
                     }`}
                   >
-                    {text}
+                    <Termos>{text}</Termos>
                   </p>
                 ))}
               </Card>
@@ -63,10 +66,12 @@ export function HowItWorksSection() {
             </h3>
             <div data-reveal className="flex flex-col gap-espaco-4">
               <p className={paragraph}>
-                Além de apresentar os índices de ineficiência econômica, a
-                ferramenta fornece valores de referência de custos, despesas,
-                preços ou receitas necessários para atingir a máxima eficiência
-                econômica.
+                <Termos>
+                  Além de apresentar os índices de ineficiência econômica, a
+                  ferramenta fornece valores de referência de custos, despesas,
+                  preços ou receitas necessários para atingir a máxima
+                  eficiência econômica.
+                </Termos>
               </p>
               <p className={paragraph}>
                 Esses resultados ajudam a estabelecer metas e identificar onde

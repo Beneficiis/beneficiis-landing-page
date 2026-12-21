@@ -3,6 +3,7 @@ import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { Kicker } from "./kicker";
 import { editorialTitle, paragraph } from "./text-styles";
+import { Termos } from "@/features/idioma/components/termos";
 
 export function NumbersStorySection() {
   return (
@@ -25,24 +26,32 @@ export function NumbersStorySection() {
           </p>
           <div className="order-4 flex max-w-[62ch] flex-col gap-espaco-4">
             <p data-reveal className={paragraph}>
-              Dois produtos podem apresentar preços de venda diferentes, assim
-              como duas lojas podem gerar receitas distintas.
+              <Termos>
+                Dois produtos podem apresentar preços de venda diferentes, assim
+                como duas lojas podem gerar receitas distintas.
+              </Termos>
             </p>
             <p
               data-reveal
               className="m-0 max-w-[42ch] border-l-3 border-destaque py-espaco-1 pl-espaco-4 font-display text-[19px] leading-[27px] font-medium text-titulo-destaque sm:text-2xl sm:leading-8 md:my-espaco-2 md:pl-espaco-6 md:max-lg:text-[21px] md:max-lg:leading-[29px]"
             >
-              Mas será que essas diferenças revelam, por si só, qual deles
-              apresenta o melhor desempenho econômico?
+              <Termos>
+                Mas será que essas diferenças revelam, por si só, qual deles
+                apresenta o melhor desempenho econômico?
+              </Termos>
             </p>
             <p data-reveal className={paragraph}>
-              Avaliar apenas o faturamento, o preço de venda ou o custo
-              individual pode limitar a compreensão dos resultados.
+              <Termos>
+                Avaliar apenas o faturamento, o preço de venda ou o custo
+                individual pode limitar a compreensão dos resultados.
+              </Termos>
             </p>
             <p data-reveal className={paragraph}>
-              A BENEFICIIS permite ir além dessas comparações, gerando índices
-              que mostram o desempenho econômico relativo de cada produto ou
-              espaço analisado.
+              <Termos>
+                A BENEFICIIS permite ir além dessas comparações, gerando índices
+                que mostram o desempenho econômico relativo de cada produto ou
+                espaço analisado.
+              </Termos>
             </p>
           </div>
         </div>
