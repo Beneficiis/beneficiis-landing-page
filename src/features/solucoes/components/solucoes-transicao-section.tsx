@@ -1,4 +1,5 @@
 import { Section } from "@/components/section";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 import type { Transicao } from "../types/solucoes";
 
 /**
@@ -15,7 +16,7 @@ export function SolucoesTransicaoSection({ dados }: { dados: Transicao }) {
         id={dados.id}
         className="h1 mx-auto max-w-[24ch] text-center text-balance text-texto"
       >
-        {dados.titulo}
+        <Traduzir>{dados.titulo}</Traduzir>
       </h2>
 
       <div className="mx-auto mt-espaco-12 grid max-w-5xl gap-espaco-8 md:grid-cols-2 md:gap-espaco-16">
@@ -27,7 +28,7 @@ export function SolucoesTransicaoSection({ dados }: { dados: Transicao }) {
               data-reveal-pending
               className="m-0 corpo-lg text-texto-suave"
             >
-              {paragrafo}
+              <Traduzir>{paragrafo}</Traduzir>
             </p>
           ))}
         </div>
@@ -46,7 +47,7 @@ export function SolucoesTransicaoSection({ dados }: { dados: Transicao }) {
                     : "text-texto-suave"
                 }`}
               >
-                {paragrafo}
+                <Traduzir>{paragrafo}</Traduzir>
               </p>
             );
           })}

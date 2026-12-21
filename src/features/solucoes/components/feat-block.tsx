@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useTraduzir } from "@/features/idioma/components/traduzir";
 import type { FeatBloco } from "../types/solucoes";
 
 /**
@@ -13,6 +16,7 @@ export function FeatBlock({
   bloco: FeatBloco;
   posicao: number;
 }) {
+  const traduzir = useTraduzir();
   const imagemDireita = posicao % 2 === 1;
 
   return (
@@ -33,7 +37,7 @@ export function FeatBlock({
         <figure className="sol-feat-img relative m-0 aspect-16/10 w-full overflow-hidden max-xs:aspect-3/2 md:aspect-auto md:min-h-80 md:flex-1">
           <Image
             src={bloco.imagem.src}
-            alt={bloco.imagem.alt}
+            alt={traduzir(bloco.imagem.alt)}
             fill
             unoptimized
             sizes="(max-width: 860px) 100vw, 45vw"
@@ -61,7 +65,7 @@ export function FeatBlock({
           >
             <summary className="flex min-h-11 list-none items-center justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
               <h3 className="m-0 min-w-0 font-display text-xl leading-[27px] font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque max-sm:text-lg max-sm:leading-6">
-                {beneficio.titulo}
+                {traduzir(beneficio.titulo)}
               </h3>
               <svg
                 aria-hidden="true"
@@ -84,7 +88,7 @@ export function FeatBlock({
                   key={ponto}
                   className="relative pl-espaco-6 text-[15px] leading-[23px] text-texto-suave before:absolute before:top-2 before:left-0 before:size-1.5 before:rounded-full before:bg-destaque before:content-['']"
                 >
-                  {ponto}
+                  {traduzir(ponto)}
                 </li>
               ))}
             </ul>

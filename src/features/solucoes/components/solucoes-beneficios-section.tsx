@@ -7,6 +7,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 import { grupos } from "../api/solucoes-data";
 import { FeatBlock } from "./feat-block";
 
@@ -23,6 +24,7 @@ const tabBase =
  */
 export function SolucoesBeneficiosSection() {
   const id = useId();
+  const traduzir = useTraduzir();
   const [ativo, setAtivo] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const secaoRef = useRef<HTMLElement>(null);
@@ -98,13 +100,13 @@ export function SolucoesBeneficiosSection() {
   return (
     <section
       ref={secaoRef}
-      aria-label="Benefícios das soluções"
+      aria-label={traduzir("Benefícios das soluções")}
       className="relative bg-fundo"
     >
       <div className="wrap flex flex-col gap-espaco-4 pt-espaco-12">
         <div
           role="tablist"
-          aria-label="Porte da empresa"
+          aria-label={traduzir("Porte da empresa")}
           onKeyDown={aoTeclar}
           data-reveal
           data-reveal-pending
@@ -125,7 +127,7 @@ export function SolucoesBeneficiosSection() {
               onClick={() => setAtivo(i)}
               className={tabBase}
             >
-              {grupo.rotulo}
+              <Traduzir>{grupo.rotulo}</Traduzir>
             </button>
           ))}
         </div>
@@ -146,8 +148,9 @@ export function SolucoesBeneficiosSection() {
               data-reveal-pending
               className="m-0 max-w-none font-display text-2xl leading-[31px] font-medium text-texto max-sm:text-[19px] max-sm:leading-[26px]"
             >
-              {grupo.intro.antes}
-              <br className="max-md:hidden" /> {grupo.intro.depois}
+              <Traduzir>{grupo.intro.antes}</Traduzir>
+              <br className="max-md:hidden" />{" "}
+              <Traduzir>{grupo.intro.depois}</Traduzir>
             </h2>
           </div>
           {grupo.blocos.map((bloco, posicao) => (

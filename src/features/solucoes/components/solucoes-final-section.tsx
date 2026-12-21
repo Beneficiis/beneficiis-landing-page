@@ -1,11 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { ButtonLink } from "@/components/button";
 import { Section } from "@/components/section";
 import { preCadastro } from "@/components/site-navigation";
+import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
 import { proximosLinks } from "../api/solucoes-data";
 
 export function SolucoesFinalSection() {
+  const traduzir = useTraduzir();
   return (
     <Section
       tone="profundo"
@@ -21,16 +25,20 @@ export function SolucoesFinalSection() {
             id="h-fim"
             className="m-0 font-display text-[22px] leading-7 font-medium text-texto sm:text-[26px] sm:leading-[33px]"
           >
-            Decisões melhores começam com informações mais claras.
+            <Traduzir>
+              Decisões melhores começam com informações mais claras.
+            </Traduzir>
           </h2>
           <p
             data-reveal
             data-reveal-pending
             className="m-0 corpo-lg text-texto-suave"
           >
-            Realize o pré-cadastro da sua empresa e garanta acesso gratuito à
-            plataforma da BENEFICIIS por um período experimental de 30 dias, sem
-            compromisso de contratação futura.
+            <Traduzir>
+              Realize o pré-cadastro da sua empresa e garanta acesso gratuito à
+              plataforma da BENEFICIIS por um período experimental de 30 dias,
+              sem compromisso de contratação futura.
+            </Traduzir>
           </p>
           <ButtonLink
             data-reveal
@@ -39,11 +47,15 @@ export function SolucoesFinalSection() {
             size="xl"
             className="group mt-espaco-3 max-md:self-start max-sm:w-full max-sm:self-stretch"
           >
-            {preCadastro.label}
+            <Traduzir>{preCadastro.label}</Traduzir>
             <ArrowIcon />
           </ButtonLink>
         </div>
-        <nav data-reveal data-reveal-pending aria-label="Continue navegando">
+        <nav
+          data-reveal
+          data-reveal-pending
+          aria-label={traduzir("Continue navegando")}
+        >
           <ul className="m-0 flex list-none flex-col p-0">
             {proximosLinks.map(({ href, label }) => (
               <li key={href} className="border-b border-borda first:border-t">
@@ -51,7 +63,7 @@ export function SolucoesFinalSection() {
                   href={href}
                   className="group flex items-center justify-between gap-espaco-4 py-espaco-3 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-240 hover:text-texto focus-visible:text-destaque-texto"
                 >
-                  {label}
+                  <Traduzir>{label}</Traduzir>
                   <span className="flex-none text-destaque">
                     <ArrowIcon size={18} />
                   </span>

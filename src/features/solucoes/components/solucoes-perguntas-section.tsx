@@ -1,4 +1,5 @@
 import { Section } from "@/components/section";
+import { Traduzir } from "@/features/idioma/components/traduzir";
 import { perguntas } from "../api/solucoes-data";
 
 /**
@@ -17,14 +18,16 @@ export function SolucoesPerguntasSection() {
           id="h-perguntas"
           className="m-0 font-display text-[26px] leading-[33px] font-medium text-texto sm:text-[30px] sm:leading-[38px]"
         >
-          Algumas perguntas que toda empresa deveria fazer.
+          <Traduzir>Algumas perguntas que toda empresa deveria fazer.</Traduzir>
         </h2>
         <p
           data-reveal
           data-reveal-pending
           className="m-0 font-display text-xl leading-7 font-medium text-texto-suave max-sm:text-lg max-sm:leading-6"
         >
-          O quanto você conhece o desempenho econômico do seu negócio?
+          <Traduzir>
+            O quanto você conhece o desempenho econômico do seu negócio?
+          </Traduzir>
         </p>
       </div>
 
@@ -41,7 +44,7 @@ export function SolucoesPerguntasSection() {
           >
             <summary className="flex min-h-11 list-none items-center justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
               <h3 className="m-0 min-w-0 font-display text-xl leading-[27px] font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque max-sm:text-lg max-sm:leading-6">
-                {item.pergunta}
+                <Traduzir>{item.pergunta}</Traduzir>
               </h3>
               <svg
                 aria-hidden="true"
@@ -59,7 +62,7 @@ export function SolucoesPerguntasSection() {
               </svg>
             </summary>
             <p className="m-0 max-w-[62ch] pt-espaco-3 pb-espaco-1 text-[15px] leading-[23px] text-texto-suave">
-              {item.resposta}
+              <Traduzir>{item.resposta}</Traduzir>
             </p>
           </details>
         ))}
