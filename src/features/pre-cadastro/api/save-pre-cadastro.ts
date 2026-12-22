@@ -1,3 +1,4 @@
+import { normalizeCnpj } from "@/utils/cnpj";
 import { createSupabaseAdmin } from "@/lib/supabase";
 import { hasAdditionalResponsible } from "@/utils/validate-pre-cadastro";
 
@@ -11,7 +12,7 @@ export async function savePreCadastro(
 ): Promise<SavePreCadastroResult> {
   const field = (name: string) => String(data.get(name) ?? "").trim();
   const supabase = createSupabaseAdmin();
-  const cnpj = digits(field("cnpj"));
+  const cnpj = normalizeCnpj(field("cnpj"));
 
   const { data: existing, error: lookupError } = await supabase
     .from("leads")

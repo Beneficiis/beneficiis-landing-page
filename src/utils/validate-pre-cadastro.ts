@@ -1,3 +1,4 @@
+import { isValidCnpj, normalizeCnpj } from "@/utils/cnpj";
 import {
   additionalFields,
   requiredFields,
@@ -62,8 +63,12 @@ export function validatePreCadastro(data: FormData): FormErrors {
     }
   }
 
-  if (get("cnpj") && digits(get("cnpj")).length !== 14) {
-    errors.cnpj = "O CNPJ precisa ter 14 números.";
+  if (get("cnpj")) {
+    if (normalizeCnpj(get("cnpj")).length !== 14) {
+      errors.cnpj = "O CNPJ precisa ter 14 caracteres.";
+    } else if (!isValidCnpj(get("cnpj"))) {
+      errors.cnpj = "O CNPJ informado não é válido.";
+    }
   }
 
   const phone = digits(get("telefone"));

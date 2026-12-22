@@ -26,7 +26,7 @@ const mask = (format: (value: string) => string) => ({
 const groupTitle =
   "float-left mb-espaco-4 w-full p-0 rotulo tracking-[0.06em] text-texto-suave uppercase";
 const group = "m-0 min-w-0 border-0 border-t border-borda p-0 pt-espaco-6";
-const grid = "clear-both grid gap-x-espaco-6 gap-y-espaco-5 sm:grid-cols-2";
+const grid = "clear-both grid gap-x-espaco-6 gap-y-5 sm:grid-cols-2";
 
 function InfoIcon() {
   return (
@@ -69,45 +69,65 @@ function ChevronIcon() {
 function LgpdInfo() {
   const t = useTraduzir();
   const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [open]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      setDismissed(true);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const shown =
+    "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-has-focus-visible:visible group-has-focus-visible:translate-y-0 group-has-focus-visible:opacity-100";
+  const hoverButton =
+    "group-hover:text-texto group-hover:shadow-[inset_0_0_0_1px_var(--texto-sutil)]";
 
   return (
-    <span ref={ref} className="relative inline-flex normal-case">
+    <span
+      ref={ref}
+      onMouseLeave={() => setDismissed(false)}
+      onBlur={() => setDismissed(false)}
+      className="group relative inline-flex normal-case"
+    >
       <button
         type="button"
         aria-label={t("Como os dados pessoais serão usados")}
+        aria-describedby="pc-tip-lgpd"
         aria-expanded={open}
-        aria-controls="pc-tip-lgpd"
-        onClick={() => setOpen((v) => !v)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && open) {
-            e.preventDefault();
-            setOpen(false);
-          }
+        onClick={() => {
+          setDismissed(false);
+          setOpen((v) => !v);
         }}
-        className="-my-2 grid size-8 place-items-center rounded-lg bg-superficie-3 tracking-normal text-destaque shadow-[inset_0_0_0_1px_var(--borda-controle)] transition-colors hover:text-texto hover:shadow-[inset_0_0_0_1px_var(--texto-sutil)] aria-expanded:text-texto aria-expanded:shadow-[inset_0_0_0_1px_var(--texto-sutil)]"
+        className={`-my-2 grid size-8 cursor-help place-items-center rounded-lg bg-superficie-3 tracking-normal transition-colors ${hoverButton} ${
+          open
+            ? "text-texto shadow-[inset_0_0_0_1px_var(--texto-sutil)]"
+            : "text-destaque shadow-[inset_0_0_0_1px_var(--borda-controle)]"
+        }`}
       >
         <InfoIcon />
       </button>
       <span
         id="pc-tip-lgpd"
         role="note"
-        className={`absolute right-[-4px] bottom-[calc(100%+12px)] z-30 w-[min(380px,80vw)] rounded-md bg-superficie-3 px-espaco-4 py-espaco-3 text-left text-xs leading-[18px] font-normal tracking-normal text-texto shadow-flutuante transition-[opacity,transform] duration-150 ${
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "pointer-events-none invisible translate-y-1 opacity-0"
+        className={`invisible absolute right-[-4px] bottom-full z-30 w-[min(380px,80vw)] translate-y-1 pb-3 opacity-0 transition-[opacity,transform] duration-150 ${dismissed ? "" : shown} ${
+          open ? "visible translate-y-0 opacity-100" : ""
         }`}
       >
-        <Traduzir>{lgpdNotice}</Traduzir>
+        <span className="block rounded-md bg-superficie-3 px-espaco-4 py-espaco-3 text-left text-xs leading-[18px] font-normal tracking-normal text-texto shadow-flutuante">
+          <Traduzir>{lgpdNotice}</Traduzir>
+        </span>
       </span>
     </span>
   );
@@ -116,11 +136,11 @@ function LgpdInfo() {
 export function PreCadastroForm() {
   const {
     errors,
-    errorList,
     company,
     sending,
     submitError,
-    summaryRef,
+    formRef,
+    handleChange,
     handleSubmit,
   } = usePreCadastroForm();
   const [policyOpen, setPolicyOpen] = useState(false);
@@ -160,41 +180,16 @@ export function PreCadastroForm() {
   return (
     <Panel as="div" className="min-w-0">
       <form
+        ref={formRef}
         noValidate
         aria-labelledby="h-form"
+        onChange={(e) => handleChange(e, additionalRef.current?.open ?? false)}
         onSubmit={(e) => handleSubmit(e, additionalRef.current?.open ?? false)}
         className="flex flex-col gap-espaco-6"
       >
         <h2 id="h-form" className="m-0 h2">
           <Traduzir>Formulário de pré-cadastro</Traduzir>
         </h2>
-
-        {errorList.length > 0 && (
-          <div
-            ref={summaryRef}
-            tabIndex={-1}
-            aria-labelledby="h-erros"
-            className="rounded-md border border-erro bg-erro-fundo px-espaco-6 py-espaco-4 text-texto outline-none"
-          >
-            <h3 id="h-erros" className="m-0 mb-espaco-2 titulo">
-              <Traduzir>Confira os campos destacados</Traduzir>
-            </h3>
-            <ul className="m-0 flex list-disc flex-col gap-espaco-1 pl-5">
-              {errorList.map(([field, msg]) => (
-                <li key={field}>
-                  <a
-                    href={
-                      field === "politica" ? "#pc-politica" : `#pc-${field}`
-                    }
-                    className="text-erro"
-                  >
-                    <Traduzir>{msg}</Traduzir>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <fieldset className={group}>
           <legend className={groupTitle}>
@@ -204,6 +199,7 @@ export function PreCadastroForm() {
             className={`${grid} sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]`}
           >
             <Field
+              large
               id="pc-empresa"
               name="empresa"
               label="Nome da empresa"
@@ -213,11 +209,13 @@ export function PreCadastroForm() {
               error={errors.empresa}
             />
             <Field
+              large
               id="pc-cnpj"
               name="cnpj"
               label="CNPJ"
               autoComplete="off"
-              inputMode="numeric"
+              autoCapitalize="characters"
+              spellCheck={false}
               maxLength={18}
               {...mask(formatCnpj)}
               placeholder="00.000.000/0000-00"
@@ -238,6 +236,7 @@ export function PreCadastroForm() {
           </legend>
           <div className={grid}>
             <Field
+              large
               id="pc-responsavel"
               name="responsavel"
               label="Responsável"
@@ -247,6 +246,7 @@ export function PreCadastroForm() {
               error={errors.responsavel}
             />
             <Field
+              large
               id="pc-cargo"
               name="cargo"
               label="Cargo na empresa"
@@ -256,6 +256,7 @@ export function PreCadastroForm() {
               error={errors.cargo}
             />
             <Field
+              large
               id="pc-email"
               name="email"
               label="E-mail"
@@ -268,6 +269,7 @@ export function PreCadastroForm() {
               error={errors.email}
             />
             <Field
+              large
               id="pc-telefone"
               name="telefone"
               label="Telefone"
@@ -294,6 +296,7 @@ export function PreCadastroForm() {
           </summary>
           <div className={`${grid} mt-espaco-4`}>
             <Field
+              large
               id="pc-nome_adicional"
               name="nome_adicional"
               label="Responsável adicional"
@@ -303,6 +306,7 @@ export function PreCadastroForm() {
               required={additionalOpen}
             />
             <Field
+              large
               id="pc-cargo_adicional"
               name="cargo_adicional"
               label="Cargo na empresa"
@@ -312,6 +316,7 @@ export function PreCadastroForm() {
               required={additionalOpen}
             />
             <Field
+              large
               id="pc-email_adicional"
               name="email_adicional"
               label="E-mail"
@@ -324,6 +329,7 @@ export function PreCadastroForm() {
               required={additionalOpen}
             />
             <Field
+              large
               id="pc-telefone_adicional"
               name="telefone_adicional"
               label="Telefone"
@@ -359,7 +365,7 @@ export function PreCadastroForm() {
               </Checkbox>
             </div>
           </fieldset>
-          <p className="m-0 px-espaco-2 legenda text-[12px] leading-[18px] text-texto-suave">
+          <p className="-mt-espaco-2 mb-0 px-espaco-2 legenda text-[12px] leading-[18px] text-texto-suave">
             <Traduzir>
               As autorizações são facultativas, não condicionam o pré-cadastro,
               aplicam-se apenas ao responsável principal e podem ser revogadas a
@@ -377,6 +383,7 @@ export function PreCadastroForm() {
             className="flex flex-col gap-espaco-2 outline-none"
           >
             <Checkbox
+              large
               name="aceite_politica"
               value="sim"
               required
@@ -401,7 +408,7 @@ export function PreCadastroForm() {
               <span
                 id="pc-politica-msg"
                 role="alert"
-                className="pl-8 legenda text-erro"
+                className="pl-[34px] text-sm leading-5 text-erro"
               >
                 <Traduzir>{errors.politica}</Traduzir>
               </span>
@@ -412,7 +419,12 @@ export function PreCadastroForm() {
               <Traduzir>{submitError}</Traduzir>
             </p>
           )}
-          <Button type="submit" size="lg" className="w-full" disabled={sending}>
+          <Button
+            type="submit"
+            size="xl"
+            className="self-center max-sm:w-full sm:min-w-[280px]"
+            disabled={sending}
+          >
             <Traduzir>
               {sending ? "Enviando..." : "Fazer pré-cadastro"}
             </Traduzir>

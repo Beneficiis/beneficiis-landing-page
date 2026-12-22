@@ -3,6 +3,12 @@ import { Section } from "@/components/section";
 import { PreCadastroForm } from "../components/pre-cadastro-form";
 import { PorIdioma, Traduzir } from "@/features/idioma/components/traduzir";
 
+const benefits = [
+  "Nesse período, você poderá realizar análises e explorar gratuitamente as diferentes aplicações das nossas ferramentas.",
+  "Descubra como elas podem ajudar você a tomar decisões mais vantajosas para o seu negócio.",
+  "Tudo isso sem compromisso de contratação futura.",
+];
+
 function CheckIcon() {
   return (
     <svg
@@ -12,10 +18,9 @@ function CheckIcon() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.4"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="mt-0.5 flex-none text-destaque"
     >
       <path d="M20 6 9 17l-5-5" />
     </svg>
@@ -46,31 +51,44 @@ export function PreCadastroScreen() {
   return (
     <Section aria-labelledby="h-hero" className="flex-1">
       <div className="grid items-start gap-espaco-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12">
-        <div className="flex min-w-0 flex-col gap-espaco-6 md:pt-espaco-6">
+        <div className="@container flex min-w-0 flex-col gap-espaco-6 md:pt-espaco-6">
           <span
             aria-hidden="true"
             className="block h-[3px] w-11 rounded-xs bg-destaque"
           />
-          <h1 id="h-hero" className="display text-titulo-destaque">
+          <h1
+            id="h-hero"
+            className="display text-titulo-destaque md:text-[length:min(56px,13cqi)] md:leading-[1.07]"
+          >
             <PorIdioma
               pt={
                 <>
-                  <span className="text-texto">Pré-Cadastro</span>{" "}
-                  <span translate="no">BENEFICIIS</span>
+                  <span className="block whitespace-nowrap text-texto">
+                    Pré-Cadastro
+                  </span>
+                  <span translate="no" className="block">
+                    BENEFICIIS
+                  </span>
                 </>
               }
               en={
                 <>
-                  <span translate="no">BENEFICIIS</span>{" "}
-                  <span className="text-texto">Pre-Registration</span>
+                  <span translate="no" className="block">
+                    BENEFICIIS
+                  </span>
+                  <span className="block whitespace-nowrap text-texto">
+                    Pre-Registration
+                  </span>
                 </>
               }
             />
           </h1>
           <p className="max-w-[36ch] font-display text-lg leading-7 font-medium text-texto-suave">
             <Traduzir>
-              Faça o pré-cadastro da sua empresa para acompanhar o lançamento da
-              plataforma e garantir 30 dias de acesso gratuito.
+              Enquanto os planos de assinatura da BENEFICIIS estão em
+              desenvolvimento, faça o pré-cadastro da sua empresa para
+              acompanhar o lançamento da plataforma e garantir 30 dias de acesso
+              gratuito.
             </Traduzir>
           </p>
 
@@ -83,15 +101,28 @@ export function PreCadastroScreen() {
                 <Traduzir>de acesso gratuito</Traduzir>
               </span>
             </p>
-            <p className="m-0 flex items-start gap-espaco-2 corpo-sm text-texto-suave">
-              <CheckIcon />
-              <span>
-                <Traduzir>
-                  Nesse período, você poderá realizar análises e explorar as
-                  nossas ferramentas, sem compromisso de contratação futura.
-                </Traduzir>
-              </span>
-            </p>
+            <ul className="m-0 flex list-none flex-col gap-espaco-3 p-0">
+              {benefits.map((text, i) => (
+                <li
+                  key={text}
+                  className={`flex items-start gap-espaco-2 corpo-sm ${
+                    i === benefits.length - 1
+                      ? "font-semibold text-texto"
+                      : "text-texto-suave"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid h-[22px] w-5 flex-none place-items-center text-destaque"
+                  >
+                    <CheckIcon />
+                  </span>
+                  <span>
+                    <Traduzir>{text}</Traduzir>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </Card>
 
           <div

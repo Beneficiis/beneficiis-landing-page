@@ -26,7 +26,7 @@ export function SeletorIdioma({
       role="group"
       aria-label={labelledBy ? undefined : "Idioma / Language"}
       aria-labelledby={labelledBy}
-      className={`flex h-11 items-center rounded-md border border-borda-controle bg-superficie-2 p-1 ${className}`.trim()}
+      className={`flex h-11 items-center rounded-md bg-superficie-2 p-1 ${className}`.trim()}
     >
       {opcoes.map((opcao) => (
         <button
