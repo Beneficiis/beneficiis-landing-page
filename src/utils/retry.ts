@@ -1,7 +1,19 @@
-/** Executa `task` até `attempts` vezes, esperando mais a cada falha. */
+export type RetryOptions = {
+  attempts: number;
+  delayMs: number;
+};
+
+export const defaultRetryOptions: RetryOptions = {
+  attempts: 3,
+  delayMs: 500,
+};
+
 export async function retry<T>(
   task: () => Promise<T>,
-  { attempts = 3, delayMs = 500 } = {},
+  {
+    attempts = defaultRetryOptions.attempts,
+    delayMs = defaultRetryOptions.delayMs,
+  }: Partial<RetryOptions> = {},
 ): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     try {

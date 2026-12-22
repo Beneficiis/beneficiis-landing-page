@@ -44,6 +44,13 @@ pré-cadastro não recebe e-mail.
 Copie `.env.example` para `.env.local` e preencha as variáveis `SMTP_*`,
 `MAIL_TO` e, se quiser, `MAIL_FROM`.
 
+Se o envio falhar, a rota tenta de novo antes de desistir. O número de
+tentativas vem de `MAIL_RETRY_ATTEMPTS` (padrão 3) e a espera base entre elas
+de `MAIL_RETRY_DELAY_MS` (padrão 500). A espera cresce a cada falha: com o
+padrão, 500 ms depois da 1ª e 1000 ms depois da 2ª. Valores vazios ou inválidos
+usam o padrão. Se todas as tentativas falharem, o pré-cadastro continua salvo e
+o erro só aparece no log.
+
 ## Banco de dados (Supabase)
 
 O pré-cadastro é gravado no Supabase pela rota `POST /api/pre-cadastro`
