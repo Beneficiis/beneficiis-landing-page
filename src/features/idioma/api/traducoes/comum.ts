@@ -55,4 +55,6 @@ export const comum: Record<string, string> = {
   "Slide anterior": "Previous slide",
   "Próximo slide": "Next slide",
   "Escolher slide": "Choose slide",
+  "Olá! Quero entender como a BENEFICIIS pode ajudar minha empresa a reduzir custos de produção, armazenagem e transporte.":
+    "Hi! I'd like to understand how BENEFICIIS can help my company reduce production, storage and transportation costs.",
 };

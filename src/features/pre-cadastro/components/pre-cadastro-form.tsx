@@ -346,8 +346,8 @@ export function PreCadastroForm() {
         </details>
 
         <div className="flex flex-col gap-espaco-4">
-          <fieldset className="m-0 flex min-w-0 flex-col gap-espaco-3 rounded-md border-0 bg-superficie-2 p-espaco-6">
-            <legend className="float-left mb-espaco-3 w-full p-0 font-sans text-base leading-6 font-semibold text-texto">
+          <fieldset className="m-0 min-w-0 rounded-md border-0 bg-superficie-2 p-espaco-6">
+            <legend className="float-left mb-espaco-6 w-full p-0 font-sans text-base leading-6 font-semibold text-texto">
               <Traduzir>Autorizações para recebimento de conteúdos</Traduzir>
             </legend>
             <div className="clear-both flex flex-col gap-espaco-3">
