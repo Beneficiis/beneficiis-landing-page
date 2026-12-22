@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useId } from "react";
 import { ButtonLink } from "./button";
 import { navLinks, preCadastro } from "./site-navigation";
-import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
+import { SeletorIdioma } from "@/features/idioma/components/seletor-idioma";
+import {
+  PorIdioma,
+  Traduzir,
+  useTraduzir,
+} from "@/features/idioma/components/traduzir";
 
 type MenuMobileProps = {
   open: boolean;
@@ -13,6 +19,7 @@ type MenuMobileProps = {
 
 export function MenuMobile({ open, pathname, onNavigate }: MenuMobileProps) {
   const t = useTraduzir();
+  const idiomaId = useId();
   return (
     <>
       <div
@@ -45,11 +52,17 @@ export function MenuMobile({ open, pathname, onNavigate }: MenuMobileProps) {
               <Traduzir>{label}</Traduzir>
             </Link>
           ))}
+          <div className="mt-espaco-6 flex items-center justify-between px-espaco-4 md:hidden">
+            <span id={idiomaId} className="titulo text-texto-sutil">
+              <PorIdioma pt="Idioma" en="Language" />
+            </span>
+            <SeletorIdioma labelledBy={idiomaId} />
+          </div>
           <ButtonLink
             href={preCadastro.href}
             size="lg"
             onClick={onNavigate}
-            className="mt-espaco-6 min-h-12 w-full max-sm:h-auto max-sm:min-h-13"
+            className="mt-espaco-4 min-h-12 w-full max-sm:h-auto max-sm:min-h-13 md:mt-espaco-6"
           >
             <Traduzir>{preCadastro.label}</Traduzir>
           </ButtonLink>

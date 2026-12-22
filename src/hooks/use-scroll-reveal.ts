@@ -32,7 +32,12 @@ export function useScrollReveal() {
     }
 
     for (const element of elements) {
-      if (element.contains(document.activeElement)) {
+      // Elementos já visíveis na tela ao montar (ex.: ao trocar de página)
+      // aparecem na hora, sem esconder/reanimar. Só o que está abaixo da dobra
+      // é escondido para animar quando entra na tela ao rolar.
+      const rect = element.getBoundingClientRect();
+      const naTela = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (naTela || element.contains(document.activeElement)) {
         reset(element);
         continue;
       }
