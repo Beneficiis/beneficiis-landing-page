@@ -5,9 +5,9 @@ import { perguntas, transicoes } from "../api/solucoes-data";
  * Seção "Algumas perguntas que toda empresa deveria fazer": em duas colunas, o
  * cabeçalho (barra de destaque + título + chamada) à esquerda e a lista de
  * perguntas à direita. Cada pergunta é o cabeçalho clicável de um `<details>`
- * nativo (teclado e leitor de tela já funcionam sem JavaScript) com o rótulo
- * "Pergunta 0X" e a resposta revelada ao expandir. Abaixo, o texto de ponte
- * centralizado leva aos benefícios das soluções. Fundo escuro, como no design.
+ * nativo (teclado e leitor de tela já funcionam sem JavaScript) com a
+ * resposta revelada ao expandir. Abaixo, o texto de ponte centralizado leva aos
+ * benefícios das soluções. Fundo escuro, como no design.
  */
 export function SolucoesPerguntasSection() {
   const ponte = transicoes.perguntas;
@@ -46,7 +46,7 @@ export function SolucoesPerguntasSection() {
         <div className="flex min-w-0 flex-col">
           {perguntas.map((item, i) => (
             <details
-              key={item.numero}
+              key={item.pergunta}
               data-reveal
               data-reveal-pending
               open={i === 0}
@@ -56,9 +56,6 @@ export function SolucoesPerguntasSection() {
             >
               <summary className="flex list-none items-start justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
                 <h3 className="m-0 min-w-0 font-display text-xl leading-[27px] font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque max-sm:text-lg max-sm:leading-6">
-                  <span className="mb-0.5 block text-[13px] leading-[18px] font-semibold tracking-[0.08em] text-destaque-texto uppercase">
-                    <Traduzir>Pergunta</Traduzir> {item.numero}
-                  </span>
                   <Traduzir>{item.pergunta}</Traduzir>
                 </h3>
                 <svg
@@ -84,7 +81,13 @@ export function SolucoesPerguntasSection() {
         </div>
       </div>
 
-      <div className="wrap flex flex-col items-center gap-espaco-4 pt-espaco-8 pb-espaco-12 text-center md:pb-espaco-16">
+      <div className="wrap flex flex-col items-center gap-espaco-4 py-espaco-12 text-center md:py-espaco-16">
+        <span
+          data-reveal
+          data-reveal-pending
+          aria-hidden="true"
+          className="block h-[3px] w-11 flex-none rounded-[2px] bg-destaque"
+        />
         <h2
           data-reveal
           data-reveal-pending

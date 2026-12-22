@@ -17,8 +17,6 @@ export type FeatBloco = {
 };
 
 export type Pergunta = {
-  /** Número exibido no rótulo, ex.: "01". */
-  numero: string;
   /** Pergunta exibida como cabeçalho clicável do card. */
   pergunta: string;
   /** Resposta revelada ao expandir o card. */

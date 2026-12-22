@@ -37,34 +37,29 @@ export const transicoes: Record<"perguntas" | "resultados", Transicao> = {
  */
 export const perguntas: Pergunta[] = [
   {
-    numero: "01",
     pergunta: "Você conhece o custo total dos seus produtos?",
     resposta:
       "O preço de aquisição de um insumo representa apenas uma parte dos custos envolvidos em uma operação. Fornecimento, produção, armazenagem e transporte também podem influenciar esse resultado.",
   },
   {
-    numero: "02",
     pergunta:
       "Seus fornecedores representam as alternativas economicamente mais vantajosas?",
     resposta:
       "O menor preço de compra nem sempre corresponde ao menor custo total. Analisar diferentes condições de fornecimento pode revelar novas possibilidades.",
   },
   {
-    numero: "03",
     pergunta:
       "Todos os seus produtos apresentam um desempenho econômico satisfatório?",
     resposta:
       "Um produto com alto volume de vendas não necessariamente apresenta a melhor relação entre custo e preço de venda. Você conhece essa relação em cada produto?",
   },
   {
-    numero: "04",
     pergunta:
       "Você conhece o desempenho econômico de cada unidade da sua empresa?",
     resposta:
       "Diferentes unidades operacionais podem apresentar diferentes relações entre despesas e receitas. Compreender essas diferenças ajuda a identificar oportunidades de melhoria.",
   },
   {
-    numero: "05",
     pergunta: "Suas decisões consideram a operação como um todo?",
     resposta:
       "Uma escolha vantajosa para determinado setor pode gerar custos adicionais em outra etapa. Analisar essas relações é fundamental para compreender o desempenho econômico do negócio.",

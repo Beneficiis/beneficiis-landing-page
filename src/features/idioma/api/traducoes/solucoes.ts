@@ -5,7 +5,6 @@ export const solucoes: Record<string, string> = {
     "The benefits that put your company ahead through more advantageous decisions with the BENEFICIIS tools.",
 
   // Perguntas
-  Pergunta: "Question",
   "Algumas perguntas que toda empresa deveria fazer.":
     "Some questions every company should ask.",
   "O quanto você conhece o desempenho econômico do seu negócio?":

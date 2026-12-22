@@ -12,10 +12,10 @@ export function SolucoesFinalSection() {
   const traduzir = useTraduzir();
   return (
     <Section
-      tone="profundo"
+      tone="padrao"
       spacing="compacto"
       aria-labelledby="h-fim"
-      className="border-y border-borda"
+      className="border-b border-borda"
     >
       <div className="grid items-start gap-espaco-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] md:gap-espaco-16">
         <div className="flex max-w-[52ch] flex-col items-start gap-espaco-3 max-md:max-w-none max-md:items-stretch">
@@ -61,7 +61,7 @@ export function SolucoesFinalSection() {
               <li key={href} className="border-b border-borda first:border-t">
                 <Link
                   href={href}
-                  className="group flex items-center justify-between gap-espaco-4 py-espaco-3 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-240 hover:text-texto focus-visible:text-destaque-texto"
+                  className="group flex items-center justify-between gap-espaco-4 py-espaco-4 font-display text-[15px] leading-[22px] font-medium text-texto-suave no-underline transition-colors duration-240 hover:text-texto focus-visible:text-destaque-texto"
                 >
                   <Traduzir>{label}</Traduzir>
                   <span className="flex-none text-destaque">
