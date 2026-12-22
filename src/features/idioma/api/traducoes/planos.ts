@@ -1,4 +1,4 @@
-/** Página Planos. Os nomes dos planos (Uno, Despertar...) não são traduzidos. */
+/** Página Planos. */
 export const planos: Record<string, string> = {
   // Hero
   "Inteligência econômica que acompanha as necessidades da sua empresa.":
@@ -11,6 +11,13 @@ export const planos: Record<string, string> = {
     "From first contact to continuous use, find the plan that best suits your operation.",
   "Nossos planos estarão disponíveis em breve.":
     "Our plans will be available soon.",
+
+  // Nomes dos planos ("Uno" fica igual nos dois idiomas)
+  Uno: "Uno",
+  Despertar: "Awakening",
+  Desenvolvimento: "Development",
+  Lapidação: "Refinement",
+  Consolidação: "Consolidation",
 
   // Cartões dos planos
   análise: "analysis",

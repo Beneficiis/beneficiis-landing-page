@@ -30,7 +30,7 @@ export function PlanCard({
       className={`relative row-span-6 grid grid-rows-subgrid gap-espaco-3 rounded-md border border-borda bg-superficie p-espaco-6 transition-[border-color,translate] duration-200 ease-abrir after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-0.75 hover:-translate-y-0.75 hover:border-destaque/40 hover:after:pointer-events-auto motion-reduce:hover:translate-y-0 ${className}`.trim()}
     >
       <h3 className="m-0 font-display text-xl leading-[26px] font-medium text-texto">
-        {name}
+        <Traduzir>{name}</Traduzir>
       </h3>
       <p className="m-0 flex items-baseline gap-1.5">
         <span className="font-display text-[38px] leading-none font-medium tracking-[-0.02em] text-titulo-destaque tabular-nums">
@@ -116,7 +116,7 @@ export function PlansTable({
                   scope="col"
                   className="border-b border-borda-controle p-espaco-3 text-center font-display text-base leading-[22px] font-medium text-texto md:p-espaco-4"
                 >
-                  {column}
+                  <Traduzir>{column}</Traduzir>
                 </th>
               ))}
             </tr>
