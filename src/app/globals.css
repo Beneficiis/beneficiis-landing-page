@@ -229,6 +229,26 @@
   }
 }
 
+/*
+ * Soluções: foto dos blocos de benefícios. Filtro discreto e véu escuro na base
+ * para a imagem integrar ao fundo (como no protótipo), sem moldura.
+ */
+.sol-feat-img img {
+  filter: grayscale(0.12) saturate(0.82) contrast(1.06) brightness(0.9);
+}
+
+.sol-feat-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(18 18 18 / 0.04) 0%,
+    rgb(18 18 18 / 0.3) 100%
+  );
+}
+
 /* Texto selecionado em amarelo, como no protótipo. */
 ::selection {
   background: var(--amarelo-300);

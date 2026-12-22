@@ -4,6 +4,7 @@ import { especificacao } from "./especificacao";
 import { inicio } from "./inicio";
 import { planos } from "./planos";
 import { preCadastro } from "./pre-cadastro";
+import { solucoes } from "./solucoes";
 
 /**
  * Catálogos PT → EN, com o próprio texto em português como chave.
@@ -17,4 +18,5 @@ export const traducoes: Record<string, string> = {
   ...especificacao,
   ...planos,
   ...preCadastro,
+  ...solucoes,
 };
