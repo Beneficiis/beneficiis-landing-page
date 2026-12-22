@@ -1,72 +1,109 @@
-import { Section } from "@/components/section";
 import { Traduzir } from "@/features/idioma/components/traduzir";
-import { perguntas } from "../api/solucoes-data";
+import { perguntas, transicoes } from "../api/solucoes-data";
 
 /**
- * Seção "Algumas perguntas que toda empresa deveria fazer": cada pergunta é o
- * cabeçalho clicável de um card e a resposta é revelada ao expandir, com
- * `<details>` nativo (teclado e leitor de tela já funcionam sem JavaScript),
- * do mesmo modo que os benefícios das soluções.
+ * Seção "Algumas perguntas que toda empresa deveria fazer": em duas colunas, o
+ * cabeçalho (barra de destaque + título + chamada) à esquerda e a lista de
+ * perguntas à direita. Cada pergunta é o cabeçalho clicável de um `<details>`
+ * nativo (teclado e leitor de tela já funcionam sem JavaScript) com o rótulo
+ * "Pergunta 0X" e a resposta revelada ao expandir. Abaixo, o texto de ponte
+ * centralizado leva aos benefícios das soluções. Fundo escuro, como no design.
  */
 export function SolucoesPerguntasSection() {
+  const ponte = transicoes.perguntas;
+
   return (
-    <Section tone="superficie" aria-labelledby="h-perguntas">
-      <div className="flex max-w-[60ch] flex-col gap-espaco-3">
+    <section aria-labelledby="h-perg" className="bg-fundo-profundo">
+      <div className="wrap grid items-start gap-espaco-8 pt-espaco-12 pb-espaco-8 md:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] md:gap-espaco-16 md:pt-espaco-16 md:pb-espaco-12">
+        <div className="flex flex-col gap-espaco-4">
+          <span
+            data-reveal
+            data-reveal-pending
+            aria-hidden="true"
+            className="block h-[3px] w-11 flex-none rounded-[2px] bg-destaque"
+          />
+          <h2
+            data-reveal
+            data-reveal-pending
+            id="h-perg"
+            className="m-0 font-display text-[32px] leading-10 font-medium text-texto max-sm:text-2xl max-sm:leading-[30px]"
+          >
+            <Traduzir>
+              Algumas perguntas que toda empresa deveria fazer.
+            </Traduzir>
+          </h2>
+          <p
+            data-reveal
+            data-reveal-pending
+            className="m-0 max-w-[56ch] text-lg leading-7 text-texto-suave"
+          >
+            <Traduzir>
+              O quanto você conhece o desempenho econômico do seu negócio?
+            </Traduzir>
+          </p>
+        </div>
+
+        <div className="flex min-w-0 flex-col">
+          {perguntas.map((item, i) => (
+            <details
+              key={item.numero}
+              data-reveal
+              data-reveal-pending
+              open={i === 0}
+              className={`group ${
+                i > 0 ? "mt-espaco-3 border-t border-borda pt-espaco-3" : ""
+              }`}
+            >
+              <summary className="flex list-none items-start justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="m-0 min-w-0 font-display text-xl leading-[27px] font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque max-sm:text-lg max-sm:leading-6">
+                  <span className="mb-0.5 block text-[13px] leading-[18px] font-semibold tracking-[0.08em] text-destaque-texto uppercase">
+                    <Traduzir>Pergunta</Traduzir> {item.numero}
+                  </span>
+                  <Traduzir>{item.pergunta}</Traduzir>
+                </h3>
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="ease-abrir mt-1 flex-none text-destaque transition-transform duration-200 group-open:rotate-180"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <p className="m-0 max-w-[60ch] pt-espaco-3 pb-espaco-1 text-[15px] leading-[23px] text-texto-suave">
+                <Traduzir>{item.resposta}</Traduzir>
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div className="wrap flex flex-col items-center gap-espaco-4 pt-espaco-8 pb-espaco-12 text-center md:pb-espaco-16">
         <h2
           data-reveal
           data-reveal-pending
-          id="h-perguntas"
-          className="m-0 font-display text-[26px] leading-[33px] font-medium text-texto sm:text-[30px] sm:leading-[38px]"
+          id={ponte.id}
+          className="m-0 font-display text-[26px] leading-[33px] font-medium text-balance text-texto max-sm:text-[22px] max-sm:leading-7"
         >
-          <Traduzir>Algumas perguntas que toda empresa deveria fazer.</Traduzir>
+          <Traduzir>{ponte.titulo}</Traduzir>
         </h2>
-        <p
-          data-reveal
-          data-reveal-pending
-          className="m-0 font-display text-xl leading-7 font-medium text-texto-suave max-sm:text-lg max-sm:leading-6"
-        >
-          <Traduzir>
-            O quanto você conhece o desempenho econômico do seu negócio?
-          </Traduzir>
-        </p>
-      </div>
-
-      <div className="mt-espaco-8 flex max-w-[52rem] flex-col">
-        {perguntas.map((item, i) => (
-          <details
-            key={item.numero}
+        {[...ponte.esquerda, ...ponte.direita].map((paragrafo) => (
+          <p
+            key={paragrafo}
             data-reveal
             data-reveal-pending
-            open={i === 0}
-            className={`group ${
-              i > 0 ? "mt-espaco-3 border-t border-borda pt-espaco-3" : ""
-            }`}
+            className="m-0 max-w-[64ch] corpo-lg text-texto-suave"
           >
-            <summary className="flex min-h-11 list-none items-center justify-between gap-espaco-4 rounded-sm focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
-              <h3 className="m-0 min-w-0 font-display text-xl leading-[27px] font-medium tracking-[-0.01em] text-texto transition-colors duration-150 group-hover:text-titulo-destaque max-sm:text-lg max-sm:leading-6">
-                <Traduzir>{item.pergunta}</Traduzir>
-              </h3>
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="ease-abrir flex-none text-destaque transition-transform duration-200 group-open:rotate-180"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </summary>
-            <p className="m-0 max-w-[62ch] pt-espaco-3 pb-espaco-1 text-[15px] leading-[23px] text-texto-suave">
-              <Traduzir>{item.resposta}</Traduzir>
-            </p>
-          </details>
+            <Traduzir>{paragrafo}</Traduzir>
+          </p>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }

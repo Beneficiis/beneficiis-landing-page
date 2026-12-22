@@ -11,7 +11,6 @@ export function SolucoesScreen() {
     <>
       <SolucoesHero />
       <SolucoesPerguntasSection />
-      <SolucoesTransicaoSection dados={transicoes.perguntas} />
       <SolucoesBeneficiosSection />
       <SolucoesTransicaoSection dados={transicoes.resultados} />
       <SolucoesFinalSection />

@@ -3,55 +3,40 @@ import { Traduzir } from "@/features/idioma/components/traduzir";
 import type { Transicao } from "../types/solucoes";
 
 /**
- * Texto de transição entre seções: título grande centralizado e, abaixo, duas
- * colunas de apoio (a última linha da direita pode ficar em destaque amarelo),
- * ocupando a largura da tela para não ficar esvaziado.
+ * Texto de transição entre seções, no estilo centralizado do design: barra de
+ * destaque, título e os parágrafos de apoio centralizados, como fecho antes da
+ * chamada final.
  */
 export function SolucoesTransicaoSection({ dados }: { dados: Transicao }) {
-  return (
-    <Section tone="profundo" aria-labelledby={dados.id}>
-      <h2
-        data-reveal
-        data-reveal-pending
-        id={dados.id}
-        className="h1 mx-auto max-w-[24ch] text-center text-balance text-texto"
-      >
-        <Traduzir>{dados.titulo}</Traduzir>
-      </h2>
+  const paragrafos = [...dados.esquerda, ...dados.direita];
 
-      <div className="mx-auto mt-espaco-12 grid max-w-5xl gap-espaco-8 md:grid-cols-2 md:gap-espaco-16">
-        <div className="flex flex-col gap-espaco-4">
-          {dados.esquerda.map((paragrafo) => (
-            <p
-              key={paragrafo}
-              data-reveal
-              data-reveal-pending
-              className="m-0 corpo-lg text-texto-suave"
-            >
-              <Traduzir>{paragrafo}</Traduzir>
-            </p>
-          ))}
-        </div>
-        <div className="flex flex-col gap-espaco-4">
-          {dados.direita.map((paragrafo, i) => {
-            const emDestaque =
-              dados.realceDireita && i === dados.direita.length - 1;
-            return (
-              <p
-                key={paragrafo}
-                data-reveal
-                data-reveal-pending
-                className={`m-0 corpo-lg ${
-                  emDestaque
-                    ? "font-medium text-titulo-destaque"
-                    : "text-texto-suave"
-                }`}
-              >
-                <Traduzir>{paragrafo}</Traduzir>
-              </p>
-            );
-          })}
-        </div>
+  return (
+    <Section tone="padrao" spacing="compacto" aria-labelledby={dados.id}>
+      <div className="flex flex-col items-center gap-espaco-4 text-center">
+        <span
+          data-reveal
+          data-reveal-pending
+          aria-hidden="true"
+          className="block h-[3px] w-11 flex-none rounded-[2px] bg-destaque"
+        />
+        <h2
+          data-reveal
+          data-reveal-pending
+          id={dados.id}
+          className="m-0 max-w-[44ch] font-display text-[26px] leading-[33px] font-medium text-balance text-texto max-sm:text-[22px] max-sm:leading-7"
+        >
+          <Traduzir>{dados.titulo}</Traduzir>
+        </h2>
+        {paragrafos.map((paragrafo) => (
+          <p
+            key={paragrafo}
+            data-reveal
+            data-reveal-pending
+            className="m-0 max-w-[60ch] corpo-lg text-texto-suave"
+          >
+            <Traduzir>{paragrafo}</Traduzir>
+          </p>
+        ))}
       </div>
     </Section>
   );
