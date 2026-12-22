@@ -51,23 +51,34 @@ export function PreCadastroScreen() {
   return (
     <Section aria-labelledby="h-hero" className="flex-1">
       <div className="grid items-start gap-espaco-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-x-12">
-        <div className="flex min-w-0 flex-col gap-espaco-6 md:pt-espaco-6">
+        <div className="@container flex min-w-0 flex-col gap-espaco-6 md:pt-espaco-6">
           <span
             aria-hidden="true"
             className="block h-[3px] w-11 rounded-xs bg-destaque"
           />
-          <h1 id="h-hero" className="display text-titulo-destaque">
+          <h1
+            id="h-hero"
+            className="display text-titulo-destaque md:text-[length:min(56px,13cqi)] md:leading-[1.07]"
+          >
             <PorIdioma
               pt={
                 <>
-                  <span className="text-texto">Pré-Cadastro</span>{" "}
-                  <span translate="no">BENEFICIIS</span>
+                  <span className="block whitespace-nowrap text-texto">
+                    Pré-Cadastro
+                  </span>
+                  <span translate="no" className="block">
+                    BENEFICIIS
+                  </span>
                 </>
               }
               en={
                 <>
-                  <span translate="no">BENEFICIIS</span>{" "}
-                  <span className="text-texto">Pre-Registration</span>
+                  <span translate="no" className="block">
+                    BENEFICIIS
+                  </span>
+                  <span className="block whitespace-nowrap text-texto">
+                    Pre-Registration
+                  </span>
                 </>
               }
             />
