@@ -9,11 +9,13 @@ import { Button, ButtonLink } from "./button";
 import { MenuMobile } from "./menu-mobile";
 import { navLinks, preCadastro } from "./site-navigation";
 import { Traduzir, useTraduzir } from "@/features/idioma/components/traduzir";
+import { useAplicarIdioma } from "@/features/idioma/hooks/use-aplicar-idioma";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const t = useTraduzir();
+  useAplicarIdioma();
 
   useEffect(() => {
     if (!open) return;
@@ -61,8 +63,8 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-espaco-2">
-          <SeletorIdioma />
-          <div className={open ? "hidden" : "max-xs:hidden"}>
+          <SeletorIdioma className="max-md:hidden" />
+          <div className={open ? "hidden" : "max-sm:hidden"}>
             <ButtonLink href={preCadastro.href} className="min-h-11">
               <Traduzir>{preCadastro.label}</Traduzir>
             </ButtonLink>
