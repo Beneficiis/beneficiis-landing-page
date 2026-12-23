@@ -1,3 +1,4 @@
+import { Realce } from "@/components/frase-realce";
 import { Traduzir } from "@/features/idioma/components/traduzir";
 import { perguntas, transicoes } from "../api/solucoes-data";
 
@@ -103,7 +104,13 @@ export function SolucoesPerguntasSection() {
             data-reveal-pending
             className="m-0 max-w-[64ch] corpo-lg text-texto-suave"
           >
-            <Traduzir>{paragrafo}</Traduzir>
+            {paragrafo === ponte.highlighted ? (
+              <Realce>
+                <Traduzir>{paragrafo}</Traduzir>
+              </Realce>
+            ) : (
+              <Traduzir>{paragrafo}</Traduzir>
+            )}
           </p>
         ))}
       </div>

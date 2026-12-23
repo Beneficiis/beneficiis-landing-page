@@ -14,7 +14,8 @@ export const transicoes: Record<"perguntas" | "resultados", Transicao> = {
     direita: [
       "Confira todas elas nos benefícios de cada uma das nossas soluções.",
     ],
-    realceDireita: true,
+    highlighted:
+      "As ferramentas de inteligência econômica desenvolvidas pela BENEFICIIS auxiliam sua empresa a encontrar essas e outras respostas.",
   },
   resultados: {
     id: "h-transicao-resultados",
@@ -26,7 +27,8 @@ export const transicoes: Record<"perguntas" | "resultados", Transicao> = {
     direita: [
       "E sua empresa passa então a reduzir custos e a identificar ineficiências se colocando à frente no mercado.",
     ],
-    realceDireita: true,
+    highlighted:
+      "E sua empresa passa então a reduzir custos e a identificar ineficiências se colocando à frente no mercado.",
   },
 };
 
