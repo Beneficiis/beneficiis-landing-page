@@ -31,8 +31,7 @@ export type Transicao = {
   esquerda: string[];
   /** Parágrafos da coluna da direita. */
   direita: string[];
-  /** Destaca em amarelo o último parágrafo da coluna direita. */
-  realceDireita?: boolean;
+  highlighted?: string;
 };
 
 export type GrupoBeneficios = {

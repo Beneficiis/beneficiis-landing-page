@@ -1,3 +1,4 @@
+import { Realce } from "@/components/frase-realce";
 import { Section } from "@/components/section";
 import { Traduzir } from "@/features/idioma/components/traduzir";
 import type { Transicao } from "../types/solucoes";
@@ -34,7 +35,13 @@ export function SolucoesTransicaoSection({ dados }: { dados: Transicao }) {
             data-reveal-pending
             className="m-0 max-w-[60ch] corpo-lg text-texto-suave"
           >
-            <Traduzir>{paragrafo}</Traduzir>
+            {paragrafo === dados.highlighted ? (
+              <Realce>
+                <Traduzir>{paragrafo}</Traduzir>
+              </Realce>
+            ) : (
+              <Traduzir>{paragrafo}</Traduzir>
+            )}
           </p>
         ))}
       </div>
